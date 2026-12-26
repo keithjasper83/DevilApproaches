@@ -31,15 +31,25 @@ namespace sf {
 
     class View {
     public:
-        View() {}
-        View(const FloatRect& rectangle) {}
+        View() : center(400.f, 300.f), size(800.f, 600.f) {}
+        View(const FloatRect& rectangle)
+            : center(rectangle.left + rectangle.width / 2.f, rectangle.top + rectangle.height / 2.f),
+              size(rectangle.width, rectangle.height) {}
+        Vector2f getCenter() const { return center; }
+        Vector2f getSize() const { return size; }
+    private:
+        Vector2f center;
+        Vector2f size;
     };
 
     class RenderWindow : public Window {
     public:
         void draw(const class Drawable&) {}
         void clear() {}
-        void setView(const View& view) {}
+        void setView(const View& view) { currentView = view; }
+        const View& getView() const { return currentView; }
         View getDefaultView() const { return View(); }
+    private:
+        View currentView;
     };
 }

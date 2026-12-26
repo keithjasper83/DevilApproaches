@@ -1,6 +1,7 @@
 #include "Level.h"
 #include <cmath>
 #include <algorithm>
+#include <cstdlib>
 
 Level::Level(float width, float height) : size(width, height)
 {
@@ -271,6 +272,14 @@ void Level::draw(sf::RenderWindow &window)
     window.draw(background);
 
     sf::RectangleShape tileShape(sf::Vector2f(tileSize, tileSize));
+
+    // Create an inner shape to represent ownership/faction claiming
+    const float claimMargin = 4.0f;
+    sf::RectangleShape claimShape(sf::Vector2f(tileSize - 2 * claimMargin, tileSize - 2 * claimMargin));
+
+    // Create an inner shape to represent rooms
+    const float roomMargin = 8.0f;
+    sf::RectangleShape roomShape(sf::Vector2f(tileSize - 2 * roomMargin, tileSize - 2 * roomMargin));
 
     sf::View view = window.getView();
     sf::Vector2f center = view.getCenter();
