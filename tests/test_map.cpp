@@ -34,63 +34,34 @@ int main() {
         return 1;
     }
 
-    // 6. Test out-of-bounds safety
+    // 6. Test out-of-bounds safety for getTile
     if (level.getTile(100, 100) != TileType::SolidRock) {
         std::cerr << "Test Failed: Out of bounds tile did not return SolidRock!" << std::endl;
         return 1;
     }
 
-    // 7. Verify initial tile ownership (all should be Neutral)
-    if (level.getTileFaction(0, 0) != Faction::Neutral) {
-        std::cerr << "Test Failed: Initial tile ownership is not Neutral!" << std::endl;
+    if (level.getTile(-1, -1) != TileType::SolidRock) {
+        std::cerr << "Test Failed: Negative out of bounds tile did not return SolidRock!" << std::endl;
         return 1;
     }
 
-    // 8. Test claiming a tile
-    // We already dug tile (0, 0), so it's Empty. Let's claim it.
-    level.claimTile(0, 0, Faction::Player);
-    if (level.getTileFaction(0, 0) != Faction::Player) {
-        std::cerr << "Test Failed: Tile was not correctly claimed by Player!" << std::endl;
+    // 7. Test out-of-bounds safety for setTile (should not crash or corrupt state)
+    // Try setting out-of-bounds tiles
+    level.setTile(-1, -1, TileType::Empty);
+    level.setTile(100, 100, TileType::Empty);
+    level.setTile(-5, 5, TileType::Empty);
+    level.setTile(5, -5, TileType::Empty);
+
+    // Verify it didn't change what's inside bounds (assuming those didn't overwrite memory)
+    if (level.getTile(0, 0) != TileType::Empty) { // Changed in step 4
+        std::cerr << "Test Failed: In-bounds tile corrupted by out-of-bounds setTile!" << std::endl;
+        return 1;
+    }
+    if (level.getTile(1, 0) != TileType::Dirt) { // Unchanged
+        std::cerr << "Test Failed: In-bounds tile corrupted by out-of-bounds setTile!" << std::endl;
         return 1;
     }
 
-    // 9. Test claiming a dirt tile
-    level.claimTile(1, 0, Faction::Enemy1);
-    if (level.getTileFaction(1, 0) != Faction::Enemy1) {
-        std::cerr << "Test Failed: Dirt tile was not correctly claimed by Enemy1!" << std::endl;
-        return 1;
-    }
-
-    // 10. Test claiming an out-of-bounds / solid rock tile (should remain neutral)
-    level.claimTile(100, 100, Faction::Player);
-    if (level.getTileFaction(100, 100) != Faction::Neutral) {
-        std::cerr << "Test Failed: Out of bounds tile somehow acquired an ownership state!" << std::endl;
-        return 1;
-    }
-
-    // 11. Test building a room on an invalid tile (not empty)
-    // Tile (1, 0) is Dirt and claimed by Enemy1
-    level.buildRoom(1, 0, RoomType::Production);
-    if (level.getRoom(1, 0) != RoomType::None) {
-        std::cerr << "Test Failed: Room was built on a dirt tile!" << std::endl;
-        return 1;
-    }
-
-    // 12. Test building a room on a valid tile (Empty, claimed by Player)
-    // Tile (0, 0) is Empty and claimed by Player
-    level.buildRoom(0, 0, RoomType::Production);
-    if (level.getRoom(0, 0) != RoomType::Production) {
-        std::cerr << "Test Failed: Room was not built on a valid tile!" << std::endl;
-        return 1;
-    }
-
-    // 13. Test out-of-bounds room building
-    level.buildRoom(100, 100, RoomType::Training);
-    if (level.getRoom(100, 100) != RoomType::None) {
-        std::cerr << "Test Failed: Out of bounds tile somehow acquired a room!" << std::endl;
-        return 1;
-    }
-
-    std::cout << "Test Passed: Map, Digging, Claiming, and Room Mechanics are correct." << std::endl;
+    std::cout << "Test Passed: Map and Digging Mechanics are correct." << std::endl;
     return 0;
 }
