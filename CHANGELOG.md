@@ -1,6 +1,12 @@
 # Changelog
 
 ## [Unreleased]
+- Merged all 11 remote feature/refactor/perf/test branches into `main` (pre-merge safety tag: `pre-merge-baseline-8738f46`).
+- Fixed `run_tests.sh` line endings/includes and mock `SFML/Window.hpp` getters; verified 6/6 legacy tests passing.
+- Added complete `docs/production/` suite (status ledger, migration record, UE 5.7 architecture, GDD, economy/balance, canonical art bible anchored to visual direction reference, story bible with C01–C06 options, test plan, release checklist, ADRs, backlog).
+- Added JSON Schemas, machine-readable manifests (15 rooms × levels 0–10 = 165 states, 8 resources, 11 species, 12-node acyclic research DAG, encounters, 5-act campaign, asset registry, Alfred provider template), and `tools/validate_manifests.py`.
+- Added 10-minute opening cinematic package (`cinematics/intro/`): screenplay, 40×15s standalone shot manifest (14,400 frames @ 24 fps), schema, continuity ledger, audio cue sheet, `intro_en.srt`, and `tools/validate_cinematic.py`.
+- Scaffolded UE 5.7 project (`unreal/DevilApproaches/`) and implemented/tested pure C++20 `DevilCore` (`WorldGrid`, `Economy`, `RoomGraph`, `Creature`, `EncounterDirector`, `SaveSerializer`) with zero warnings under `-Wall -Wextra -Werror`.
 - Implemented View Frustum Culling in `Level.cpp` to optimize tile drawing by only rendering tiles within the visible camera bounds.
 - Initial creation of repository audit.
 - Refactored `Level` to a grid-based tile map system.

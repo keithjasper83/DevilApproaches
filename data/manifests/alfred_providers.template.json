@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "note": "No credentials permitted in this file. Populate authorized endpoints via environment variables or Friday secret store.",
+  "preferred_host": "alfred",
+  "connection_status": "unverified_not_configured",
+  "storage_roots": {
+    "masters_root_env": "DEVIL_MASTERS_ROOT",
+    "recommended_local_drive": "M:\\DevilApproaches_Masters",
+    "min_free_disk_gb": 100
+  },
+  "routes": [
+    {
+      "route_id": "alfred_image_gen",
+      "capability": "concept_and_multiview_image",
+      "endpoint_env": "ALFRED_IMAGE_ENDPOINT",
+      "gpu_lease_required": true,
+      "approved": true
+    },
+    {
+      "route_id": "alfred_3d_recon",
+      "capability": "image_to_3d_or_photogrammetry",
+      "endpoint_env": "ALFRED_3D_ENDPOINT",
+      "local_tools_detected": ["C:\\Program Files\\Epic Games\\RealityScan_2.2", "C:\\Program Files\\Blender Foundation\\Blender 5.3"],
+      "gpu_lease_required": true,
+      "approved": true
+    },
+    {
+      "route_id": "alfred_video_gen",
+      "capability": "keyframe_conditioned_video_10_to_15s",
+      "endpoint_env": "ALFRED_VIDEO_ENDPOINT",
+      "gpu_lease_required": true,
+      "approved": true
+    },
+    {
+      "route_id": "alfred_audio_music",
+      "capability": "original_music_and_sfx_48k_24b",
+      "endpoint_env": "ALFRED_AUDIO_ENDPOINT",
+      "gpu_lease_required": true,
+      "approved": true
+    },
+    {
+      "route_id": "alfred_tts_voice",
+      "capability": "original_character_tts",
+      "endpoint_env": "ALFRED_TTS_ENDPOINT",
+      "gpu_lease_required": true,
+      "approved": true
+    }
+  ],
+  "spending_policy": {
+    "allow_unapproved_cloud_spend": false,
+    "allow_external_private_reference_upload": false,
+    "require_benchmark_before_default_lock": true
+  }
+}

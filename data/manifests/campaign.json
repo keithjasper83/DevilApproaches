@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "acts": [
+    {
+      "act": 1,
+      "title": "Survival",
+      "objectives": [
+        "Restore Dungeon Heart",
+        "Build Treasury & Animal Pen",
+        "Feed and pay 5 creatures",
+        "Repel scout probe"
+      ]
+    },
+    {
+      "act": 2,
+      "title": "Expansion",
+      "objectives": [
+        "Excavate ore vein stratum",
+        "Build Forge & Archive",
+        "Respond to rival tribute demand"
+      ]
+    },
+    {
+      "act": 3,
+      "title": "The Fracture",
+      "objectives": [
+        "Contain first major Nether breach",
+        "Capture Envoy C05",
+        "Decipher ancient ownership glyph"
+      ]
+    },
+    {
+      "act": 4,
+      "title": "Infernal Civil War",
+      "objectives": [
+        "Choose rival alliance/betrayal",
+        "Reach room level 7+",
+        "Unlock Forbidden Seals"
+      ]
+    },
+    {
+      "act": 5,
+      "title": "The Approach",
+      "objectives": [
+        "Weather escalating milestone breaches",
+        "Execute resolution path (Submit/Deceive/Oppose/Usurp)"
+      ]
+    }
+  ],
+  "endings": [
+    "submit",
+    "deceive",
+    "oppose",
+    "usurp"
+  ]
+}

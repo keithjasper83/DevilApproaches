@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Devil Approaches Asset Manifest",
+  "type": "object",
+  "required": ["schema_version", "art_bible_version", "assets"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "art_bible_version": { "type": "string" },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "asset_id", "family", "origin", "status", "provider",
+          "model_version", "seed", "license", "source_sha256",
+          "runtime_format", "target_resolution", "dependencies"
+        ],
+        "properties": {
+          "origin": { "enum": ["inference", "visual_direction_reference_do_not_ship", "engine_primitive_prototype_only"] },
+          "status": { "enum": ["queued", "blocked", "running", "reviewing", "retryable", "failed", "completed", "accepted", "reference_only"] }
+        }
+      }
+    }
+  }
+}

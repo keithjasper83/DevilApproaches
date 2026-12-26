@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0.0",
+  "art_bible_version": "1.0.0",
+  "assets": [
+    {
+      "asset_id": "REF_VISUAL_DIR_GATE_COLOSSUS",
+      "family": "reference",
+      "origin": "visual_direction_reference_do_not_ship",
+      "status": "reference_only",
+      "provider": "user_supplied",
+      "model_version": "n/a",
+      "seed": null,
+      "license": "internal_reference_only_not_for_distribution",
+      "source_sha256": "39432b31a38fe352b8079eadd1d0efb01edfba9c008bbb3963a5a9d8574c8025",
+      "runtime_format": "none",
+      "target_resolution": "reference",
+      "dependencies": []
+    },
+    {
+      "asset_id": "ENV_LIMESTONE_WALL_MOD_01",
+      "family": "terrain_modular",
+      "origin": "inference",
+      "status": "blocked",
+      "provider": "alfred_pending",
+      "model_version": "tbd_after_benchmark",
+      "seed": null,
+      "license": "original_inferred_pending_review",
+      "source_sha256": null,
+      "runtime_format": "glb_or_fbx_nanite_static",
+      "target_resolution": "4k_source_2k_runtime",
+      "dependencies": []
+    },
+    {
+      "asset_id": "CHR_C04_OVERSEER_MASTER",
+      "family": "character_skeletal",
+      "origin": "inference",
+      "status": "blocked",
+      "provider": "alfred_pending",
+      "model_version": "tbd_after_benchmark",
+      "seed": null,
+      "license": "original_inferred_pending_review",
+      "source_sha256": null,
+      "runtime_format": "fbx_skeletal_lod0_3",
+      "target_resolution": "4k_source_2k_4k_runtime",
+      "dependencies": []
+    },
+    {
+      "asset_id": "CHR_C02_COMMANDER_MASTER",
+      "family": "character_skeletal",
+      "origin": "inference",
+      "status": "blocked",
+      "provider": "alfred_pending",
+      "model_version": "tbd_after_benchmark",
+      "seed": null,
+      "license": "original_inferred_pending_review",
+      "source_sha256": null,
+      "runtime_format": "fbx_skeletal_lod0_3",
+      "target_resolution": "4k_source_2k_4k_runtime",
+      "dependencies": []
+    },
+    {
+      "asset_id": "CHR_C03_ARCHIVIST_MASTER",
+      "family": "character_skeletal",
+      "origin": "inference",
+      "status": "blocked",
+      "provider": "alfred_pending",
+      "model_version": "tbd_after_benchmark",
+      "seed": null,
+      "license": "original_inferred_pending_review",
+      "source_sha256": null,
+      "runtime_format": "fbx_skeletal_lod0_3",
+      "target_resolution": "4k_source_2k_4k_runtime",
+      "dependencies": []
+    },
+    {
+      "asset_id": "CHR_C05_ENVOY_MASTER",
+      "family": "character_skeletal",
+      "origin": "inference",
+      "status": "blocked",
+      "provider": "alfred_pending",
+      "model_version": "tbd_after_benchmark",
+      "seed": null,
+      "license": "original_inferred_pending_review",
+      "source_sha256": null,
+      "runtime_format": "fbx_skeletal_lod0_3",
+      "target_resolution": "4k_source_2k_4k_runtime",
+      "dependencies": []
+    },
+    {
+      "asset_id": "CHR_C06_DEVIL_GATE_MASTER",
+      "family": "character_hero_cinematic",
+      "origin": "inference",
+      "status": "blocked",
+      "provider": "alfred_pending",
+      "model_version": "tbd_after_benchmark",
+      "seed": null,
+      "license": "original_inferred_pending_review",
+      "source_sha256": null,
+      "runtime_format": "fbx_skeletal_cinematic",
+      "target_resolution": "8k_source_4k_runtime",
+      "dependencies": [
+        "REF_VISUAL_DIR_GATE_COLOSSUS"
+      ]
+    }
+  ]
+}

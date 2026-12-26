@@ -1,0 +1,304 @@
+{
+  "schema_version": "1.0.0",
+  "species": [
+    {
+      "species_id": "sp_delver",
+      "display_name": "Delver Caste",
+      "role": "worker",
+      "recruitable": true,
+      "height_cm": 145,
+      "diet": "fungal_omnivore",
+      "wage_gold_per_cycle_milli": 45000,
+      "progression_routes": {
+        "xp_sources": [
+          "meaningful_work",
+          "combat",
+          "discovery",
+          "study"
+        ],
+        "training_room": "training_chamber",
+        "education_room": "archive",
+        "research_unlock": "res_deep_excavation",
+        "individual_stat_growth": true
+      },
+      "base_stats": {
+        "hp": 80,
+        "strength": 10,
+        "endurance": 12,
+        "agility": 10,
+        "perception": 11,
+        "intellect": 8,
+        "resilience": 10,
+        "digging": 18,
+        "hauling": 16,
+        "crafting": 10,
+        "research": 4,
+        "combat": 6
+      },
+      "stat_ceilings": {
+        "hp": 180,
+        "digging": 40,
+        "hauling": 36,
+        "crafting": 26,
+        "research": 16,
+        "combat": 18
+      }
+    },
+    {
+      "species_id": "sp_ironclad",
+      "display_name": "Ironclad Brute",
+      "role": "heavy_defender",
+      "recruitable": true,
+      "height_cm": 225,
+      "diet": "meat_ration",
+      "wage_gold_per_cycle_milli": 110000,
+      "progression_routes": {
+        "xp_sources": [
+          "meaningful_work",
+          "combat",
+          "discovery",
+          "study"
+        ],
+        "training_room": "training_chamber",
+        "education_room": "archive",
+        "research_unlock": "res_shield_doctrine",
+        "individual_stat_growth": true
+      },
+      "base_stats": {
+        "hp": 210,
+        "strength": 18,
+        "endurance": 19,
+        "agility": 6,
+        "perception": 8,
+        "intellect": 7,
+        "resilience": 18,
+        "digging": 4,
+        "hauling": 12,
+        "crafting": 8,
+        "research": 2,
+        "combat": 18
+      },
+      "stat_ceilings": {
+        "hp": 460,
+        "strength": 42,
+        "endurance": 44,
+        "resilience": 40,
+        "combat": 42,
+        "research": 10
+      }
+    },
+    {
+      "species_id": "sp_nightrunner",
+      "display_name": "Vein Stalker",
+      "role": "scout",
+      "recruitable": true,
+      "height_cm": 175,
+      "diet": "meat_fungal",
+      "wage_gold_per_cycle_milli": 85000,
+      "progression_routes": {
+        "xp_sources": [
+          "meaningful_work",
+          "combat",
+          "discovery",
+          "study"
+        ],
+        "training_room": "training_chamber",
+        "education_room": "archive",
+        "research_unlock": "res_tunnel_optics",
+        "individual_stat_growth": true
+      },
+      "base_stats": {
+        "hp": 105,
+        "strength": 11,
+        "endurance": 12,
+        "agility": 19,
+        "perception": 18,
+        "intellect": 10,
+        "resilience": 10,
+        "digging": 8,
+        "hauling": 10,
+        "crafting": 6,
+        "research": 6,
+        "combat": 14
+      },
+      "stat_ceilings": {
+        "hp": 230,
+        "agility": 44,
+        "perception": 42,
+        "combat": 34,
+        "research": 18
+      }
+    },
+    {
+      "species_id": "sp_scourge_scribe",
+      "display_name": "Glyph Scribe",
+      "role": "research_support",
+      "recruitable": true,
+      "height_cm": 240,
+      "diet": "fungal_delicacy",
+      "wage_gold_per_cycle_milli": 130000,
+      "progression_routes": {
+        "xp_sources": [
+          "meaningful_work",
+          "combat",
+          "discovery",
+          "study"
+        ],
+        "training_room": "training_chamber",
+        "education_room": "archive",
+        "research_unlock": "res_ritual_engraving",
+        "individual_stat_growth": true
+      },
+      "base_stats": {
+        "hp": 90,
+        "strength": 6,
+        "endurance": 9,
+        "agility": 9,
+        "perception": 14,
+        "intellect": 20,
+        "resilience": 14,
+        "digging": 2,
+        "hauling": 4,
+        "crafting": 12,
+        "research": 20,
+        "combat": 8
+      },
+      "stat_ceilings": {
+        "hp": 195,
+        "intellect": 46,
+        "research": 46,
+        "crafting": 28,
+        "combat": 24
+      }
+    },
+    {
+      "species_id": "sp_bolt_hunter",
+      "display_name": "Cinder Arbalest",
+      "role": "ranged_hunter",
+      "recruitable": true,
+      "height_cm": 185,
+      "diet": "meat_ration",
+      "wage_gold_per_cycle_milli": 100000,
+      "progression_routes": {
+        "xp_sources": [
+          "meaningful_work",
+          "combat",
+          "discovery",
+          "study"
+        ],
+        "training_room": "training_chamber",
+        "education_room": "archive",
+        "research_unlock": "res_ironwork_ii",
+        "individual_stat_growth": true
+      },
+      "base_stats": {
+        "hp": 115,
+        "strength": 12,
+        "endurance": 11,
+        "agility": 15,
+        "perception": 17,
+        "intellect": 10,
+        "resilience": 11,
+        "digging": 4,
+        "hauling": 8,
+        "crafting": 12,
+        "research": 5,
+        "combat": 17
+      },
+      "stat_ceilings": {
+        "hp": 250,
+        "perception": 40,
+        "agility": 34,
+        "crafting": 26,
+        "combat": 40
+      }
+    },
+    {
+      "species_id": "sp_war_marshal",
+      "display_name": "Ash Marshal",
+      "role": "elite_leader",
+      "recruitable": true,
+      "height_cm": 230,
+      "diet": "prime_meat",
+      "wage_gold_per_cycle_milli": 180000,
+      "progression_routes": {
+        "xp_sources": [
+          "meaningful_work",
+          "combat",
+          "discovery",
+          "study"
+        ],
+        "training_room": "training_chamber",
+        "education_room": "archive",
+        "research_unlock": "res_sovereign_architecture",
+        "individual_stat_growth": true
+      },
+      "base_stats": {
+        "hp": 250,
+        "strength": 20,
+        "endurance": 20,
+        "agility": 12,
+        "perception": 15,
+        "intellect": 15,
+        "resilience": 20,
+        "digging": 4,
+        "hauling": 10,
+        "crafting": 10,
+        "research": 12,
+        "combat": 22
+      },
+      "stat_ceilings": {
+        "hp": 520,
+        "strength": 45,
+        "intellect": 35,
+        "resilience": 44,
+        "combat": 46,
+        "research": 28
+      }
+    },
+    {
+      "species_id": "lv_blind_hog",
+      "display_name": "Chasm Shote",
+      "role": "livestock",
+      "recruitable": false,
+      "height_cm": 75,
+      "diet": "fungal_slurry",
+      "maturation_sec": 300,
+      "yield_food_milli": 65000
+    },
+    {
+      "species_id": "lv_shell_grub",
+      "display_name": "Basalt Husk-Mite",
+      "role": "livestock",
+      "recruitable": false,
+      "height_cm": 45,
+      "diet": "fungal_waste",
+      "maturation_sec": 180,
+      "yield_food_milli": 32000
+    },
+    {
+      "species_id": "en_rift_hound",
+      "display_name": "Rift Hound",
+      "role": "hostile_raider",
+      "recruitable": false,
+      "height_cm": 135,
+      "diet": "carnivore"
+    },
+    {
+      "species_id": "en_ash_sapper",
+      "display_name": "Cold-Seam Sapper",
+      "role": "hostile_sapper",
+      "recruitable": false,
+      "height_cm": 165,
+      "diet": "none"
+    },
+    {
+      "species_id": "en_c06_vanguard",
+      "display_name": "Creditor Vanguard",
+      "role": "hostile_siege",
+      "recruitable": false,
+      "height_cm": 290,
+      "diet": "none"
+    }
+  ]
+}

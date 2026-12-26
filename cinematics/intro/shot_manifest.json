@@ -1,0 +1,2152 @@
+{
+  "schema_version": "1.0.0",
+  "film_title": "Devil Approaches \u2014 Opening Cinematic",
+  "editorial_fps": 24,
+  "total_shots": 40,
+  "editorial_duration_sec": 600,
+  "total_editorial_frames": 14400,
+  "delivery_spec": {
+    "resolution": "3840x2160",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "burned_in_captions": false,
+    "master_format": "EXR_or_PNG_sequence_plus_lossless_mezzanine",
+    "audio_format": "WAV_48kHz_24bit_separate_stems",
+    "note": "Record native generation resolution/FPS separately if upscaled/interpolated; never claim upscaled media as native 4K."
+  },
+  "shots": [
+    {
+      "shot_id": "S01",
+      "editorial_start_frame": 0,
+      "editorial_end_frame_exclusive": 360,
+      "duration_sec": 15,
+      "timecode_in": "00:00",
+      "timecode_out": "00:15",
+      "act": 1,
+      "story_beat": "Fade into colossal underground chasm",
+      "location_id": "loc_great_chasm",
+      "lighting": "Pitch black fading into distant ember chasm haze, sparse ash backlight",
+      "cast_ids": [],
+      "approved_asset_ids": [
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "24mm f/4",
+        "movement": "Slow descending crane",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261226,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_great_chasm. Lighting: Pitch black fading into distant ember chasm haze, sparse ash backlight. Camera: 24mm f/4, Slow descending crane. Subjects: No foreground principal characters. Action beats: 0-5s absolute dark with deep sub-bass rumble; 5-15s descending crane reveals sheer stratified basalt cliffs, massive distant hanging chains, faint orange ember vein glowing miles below. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": null,
+      "succeeding_shot": "S02",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "Follow rising ember cluster toward lit mining gallery",
+      "audio_cues": {
+        "sfx": "Hollow wind resonance, distant chain creak",
+        "music": "Sub-bass drone + single bowed contrabass"
+      },
+      "dialogue_lines": [],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S02",
+      "editorial_start_frame": 360,
+      "editorial_end_frame_exclusive": 720,
+      "duration_sec": 15,
+      "timecode_in": "00:15",
+      "timecode_out": "00:30",
+      "act": 1,
+      "story_beat": "Reveal living ore extraction at believable scale",
+      "location_id": "loc_mining_cavern",
+      "lighting": "Warm amber oil lanterns cutting through damp slate dust",
+      "cast_ids": [
+        "C04"
+      ],
+      "approved_asset_ids": [
+        "ENV_LIMESTONE_WALL_MOD_01",
+        "CHR_C04_OVERSEER_MASTER"
+      ],
+      "camera": {
+        "lens": "35mm f/2.8",
+        "movement": "Slow lateral dolly",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261227,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_mining_cavern. Lighting: Warm amber oil lanterns cutting through damp slate dust. Camera: 35mm f/2.8, Slow lateral dolly. Subjects: C04 (overseer): 145 cm compact hunched worker-caste foreman in heavy stitched soot-stained leather apron, iron helmet rim, carrying cracked brass oil mining lamp casting warm amber light Action beats: 0-6s picks strike stratified limestone wall, sparks and dust fall; 6-11s C04 directs Delver workers hauling jagged ore chunks; 11-15s raw vein ore drops heavily into iron rail cart. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S01",
+      "succeeding_shot": "S03",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "Track ore cart rolling into dark claimed corridor",
+      "audio_cues": {
+        "sfx": "Iron pick strikes, wet grit crumble, cart rumble",
+        "music": "Sparse pulse joins contrabass"
+      },
+      "dialogue_lines": [
+        {
+          "dialogue_id": "DLG_S02_01",
+          "speaker": "C04",
+          "start_offset_sec": 3.0,
+          "end_offset_sec": 11.0,
+          "text": "Keep the seam braced. Gold buys stone; stone buys tomorrow.",
+          "voice_ref_id": "VOICE_C04_ORIGINAL",
+          "emotion": "gravelly_practical"
+        }
+      ],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S03",
+      "editorial_start_frame": 720,
+      "editorial_end_frame_exclusive": 1080,
+      "duration_sec": 15,
+      "timecode_in": "00:30",
+      "timecode_out": "00:45",
+      "act": 1,
+      "story_beat": "Active claim corridor showing subterranean society",
+      "location_id": "loc_claim_corridor",
+      "lighting": "Alternating pools of brazier fire and damp soot shadow",
+      "cast_ids": [
+        "C04"
+      ],
+      "approved_asset_ids": [
+        "ENV_LIMESTONE_WALL_MOD_01",
+        "CHR_C04_OVERSEER_MASTER"
+      ],
+      "camera": {
+        "lens": "28mm f/4",
+        "movement": "Low tracking push behind cart",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261228,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_claim_corridor. Lighting: Alternating pools of brazier fire and damp soot shadow. Camera: 28mm f/4, Low tracking push behind cart. Subjects: C04 (overseer): 145 cm compact hunched worker-caste foreman in heavy stitched soot-stained leather apron, iron helmet rim, carrying cracked brass oil mining lamp casting warm amber light Action beats: 0-5s heavy ore cart clatters across flagged claimed tiles beneath ribbed arches; 5-10s workers mortaring walls and passing carrying baskets; 10-15s cart approaches iron-banded doorway of Treasury. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S02",
+      "succeeding_shot": "S04",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "Cart rolls past treasury threshold",
+      "audio_cues": {
+        "sfx": "Iron wheels on stone, echoing hammers, muttered caste cadence",
+        "music": "Low ostinato builds industry rhythm"
+      },
+      "dialogue_lines": [],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S04",
+      "editorial_start_frame": 1080,
+      "editorial_end_frame_exclusive": 1440,
+      "duration_sec": 15,
+      "timecode_in": "00:45",
+      "timecode_out": "01:00",
+      "act": 1,
+      "story_beat": "Gold deposited under silent distant command",
+      "location_id": "loc_treasury_throne",
+      "lighting": "Warm coin glint contrasting towering deep crimson throne backlight",
+      "cast_ids": [
+        "C01"
+      ],
+      "approved_asset_ids": [
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "35mm f/2.8",
+        "movement": "Push across bullion scales then tilt upward",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261229,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_treasury_throne. Lighting: Warm coin glint contrasting towering deep crimson throne backlight. Camera: 35mm f/2.8, Push across bullion scales then tilt upward. Subjects: C01 (the dungeon master): lone dark cloaked sovereign figure seen in hard backlit silhouette from behind, static regal posture overlooking vast subterranean depths Action beats: 0-6s weighed ingots and gold coins dumped into barred vault cages; 6-11s clerk marks slate ledger; 11-15s camera tilts up through tall archway to distant backlit silhouette of C01 on high dais. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S03",
+      "succeeding_shot": "S05",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "Hard audio bridge of heavy pen gates slamming",
+      "audio_cues": {
+        "sfx": "Heavy metal coin pour, iron gate latch, distant chime",
+        "music": "Measured brass swell, restrained imperial tone"
+      },
+      "dialogue_lines": [],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S05",
+      "editorial_start_frame": 1440,
+      "editorial_end_frame_exclusive": 1800,
+      "duration_sec": 15,
+      "timecode_in": "01:00",
+      "timecode_out": "01:15",
+      "act": 1,
+      "story_beat": "Subterranean livestock feeding cycle",
+      "location_id": "loc_animal_pen",
+      "lighting": "Dim spore-lamp moisture sheen over wet gravel pens",
+      "cast_ids": [],
+      "approved_asset_ids": [
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "40mm f/2.8",
+        "movement": "Handheld-steady slow pan",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261230,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_animal_pen. Lighting: Dim spore-lamp moisture sheen over wet gravel pens. Camera: 40mm f/2.8, Handheld-steady slow pan. Subjects: No foreground principal characters. Action beats: 0-5s blind chasm livestock crowd iron hurdles around wooden trough; 5-10s keeper pours wet fungal slurry and bucket of spring water; 10-15s worker hoists covered ration basket and turns toward exit. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S04",
+      "succeeding_shot": "S06",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "Follow worker carrying ration basket down hall",
+      "audio_cues": {
+        "sfx": "Low wet grunts, iron fence rattle, slurry splash",
+        "music": "Muted woodwind-like dark drone, organic dampness"
+      },
+      "dialogue_lines": [],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S06",
+      "editorial_start_frame": 1800,
+      "editorial_end_frame_exclusive": 2160,
+      "duration_sec": 15,
+      "timecode_in": "01:15",
+      "timecode_out": "01:30",
+      "act": 1,
+      "story_beat": "Asymmetric species eating; ration tension visible",
+      "location_id": "loc_feed_hall",
+      "lighting": "Smoky hearth amber light against soot-dark ceiling ribs",
+      "cast_ids": [],
+      "approved_asset_ids": [
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "32mm f/2.8",
+        "movement": "Tracking glide past long stone benches",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261231,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_feed_hall. Lighting: Smoky hearth amber light against soot-dark ceiling ribs. Camera: 32mm f/2.8, Tracking glide past long stone benches. Subjects: No foreground principal characters. Action beats: 0-5s ration basket set onto butcher slab beside cauldron; 5-10s hunched Delvers and massive armored Ironclads eat separate diets side by side; 10-15s two creatures glare over scarce meat portion before heavy boots cut the noise. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S05",
+      "succeeding_shot": "S07",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "Cut sharply on heavy armored footsteps",
+      "audio_cues": {
+        "sfx": "Steam hiss, ceramic clatter, low growl, iron boot thud",
+        "music": "Taut minor drone holds beneath clatter"
+      },
+      "dialogue_lines": [],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S07",
+      "editorial_start_frame": 2160,
+      "editorial_end_frame_exclusive": 2520,
+      "duration_sec": 15,
+      "timecode_in": "01:30",
+      "timecode_out": "01:45",
+      "act": 1,
+      "story_beat": "C02 drills defender unit with lethal precision",
+      "location_id": "loc_training_chamber",
+      "lighting": "Harsh side brazier rim lighting kicking off flying sand",
+      "cast_ids": [
+        "C02"
+      ],
+      "approved_asset_ids": [
+        "CHR_C02_COMMANDER_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "50mm f/2.2",
+        "movement": "Medium-wide orbit settling tight on C02",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261232,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_training_chamber. Lighting: Harsh side brazier rim lighting kicking off flying sand. Camera: 50mm f/2.2, Medium-wide orbit settling tight on C02. Subjects: C02 (veteran commander): 225 cm broad-shouldered subterranean warrior in segmented pitted black iron armor, diagonal healed cleave scar across left brow and cheek, weathered cloak, heavy flanged war-halberd Action beats: 0-6s C02 deflects heavy iron dummy blow and counters with clean halberd sweep; 6-11s Ironclad trainee adjusts stance; 11-15s C02 pauses mid-breath as fine grit vibrates across his pauldron. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S06",
+      "succeeding_shot": "S08",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "C02 tilts head toward faint subterranean tremor",
+      "audio_cues": {
+        "sfx": "Heavy weapon impact, leather creak, low rock groan",
+        "music": "Tight percussive pulse stops abruptly"
+      },
+      "dialogue_lines": [
+        {
+          "dialogue_id": "DLG_S07_01",
+          "speaker": "C02",
+          "start_offset_sec": 3.0,
+          "end_offset_sec": 11.0,
+          "text": "Steel bends before masonry does. Again.",
+          "voice_ref_id": "VOICE_C02_ORIGINAL",
+          "emotion": "gravelly_practical"
+        }
+      ],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S08",
+      "editorial_start_frame": 2520,
+      "editorial_end_frame_exclusive": 2880,
+      "duration_sec": 15,
+      "timecode_in": "01:45",
+      "timecode_out": "02:00",
+      "act": 1,
+      "story_beat": "Tremor dismissed prematurely",
+      "location_id": "loc_training_chamber",
+      "lighting": "Raking orange torchlight exposing drifting dust plumes",
+      "cast_ids": [
+        "C02"
+      ],
+      "approved_asset_ids": [
+        "CHR_C02_COMMANDER_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "85mm f/2.0",
+        "movement": "Macro rack focus from iron chain to falling dust",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261233,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_training_chamber. Lighting: Raking orange torchlight exposing drifting dust plumes. Camera: 85mm f/2.0, Macro rack focus from iron chain to falling dust. Subjects: C02 (veteran commander): 225 cm broad-shouldered subterranean warrior in segmented pitted black iron armor, diagonal healed cleave scar across left brow and cheek, weathered cloak, heavy flanged war-halberd Action beats: 0-5s iron ring and ceiling chain sway subtly, shedding soot; 5-10s warning bell trembles without ringing; 10-15s distant foreman waves alarm lantern down\u2014dust stream match-cuts directly into Archive. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S07",
+      "succeeding_shot": "S09",
+      "transition_type": "match_cut",
+      "handoff_note": "Match-cut falling dust straight into C03's archive",
+      "audio_cues": {
+        "sfx": "Fine pebble trickle, vibrating iron hum",
+        "music": "High dissonant string harmonic enters"
+      },
+      "dialogue_lines": [
+        {
+          "dialogue_id": "DLG_S08_01",
+          "speaker": "C02",
+          "start_offset_sec": 3.0,
+          "end_offset_sec": 11.0,
+          "text": "Settlement noise. Back to the line.",
+          "voice_ref_id": "VOICE_C02_ORIGINAL",
+          "emotion": "gravelly_practical"
+        }
+      ],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S09",
+      "editorial_start_frame": 2880,
+      "editorial_end_frame_exclusive": 3240,
+      "duration_sec": 15,
+      "timecode_in": "02:00",
+      "timecode_out": "02:15",
+      "act": 1,
+      "story_beat": "C03 deciphers an ancient angular glyph",
+      "location_id": "loc_archive",
+      "lighting": "Cold pale dust-shaft light cutting ink-black vaulted stacks",
+      "cast_ids": [
+        "C03"
+      ],
+      "approved_asset_ids": [
+        "CHR_C03_ARCHIVIST_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "50mm f/2.0",
+        "movement": "Slow axial push-in toward ancient tablet",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261234,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_archive. Lighting: Cold pale dust-shaft light cutting ink-black vaulted stacks. Camera: 50mm f/2.0, Slow axial push-in toward ancient tablet. Subjects: C03 (archivist): 240 cm tall gaunt angular scholar in layered ash-slate vestments over skeletal black-iron harness, carrying curved brass glyph-caliper staff, austere cold demeanor Action beats: 0-6s dust drifts past tall slate shelves; 6-11s C03 runs brass glyph-caliper over cracked pre-cataclysm basalt tablet; 11-15s tight push onto angular crown-fracture symbol etched deeply in stone. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S08",
+      "succeeding_shot": "S10",
+      "transition_type": "match_cut",
+      "handoff_note": "Graphic match-cut on angular glyph geometry",
+      "audio_cues": {
+        "sfx": "Brass caliper scrape, parchment rustle, quiet breath",
+        "music": "Sparse glassy choir texture fades in"
+      },
+      "dialogue_lines": [
+        {
+          "dialogue_id": "DLG_S09_01",
+          "speaker": "C03",
+          "start_offset_sec": 3.0,
+          "end_offset_sec": 11.0,
+          "text": "This mark is older than every hold beneath the crust.",
+          "voice_ref_id": "VOICE_C03_ORIGINAL",
+          "emotion": "restrained_grim"
+        }
+      ],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S10",
+      "editorial_start_frame": 3240,
+      "editorial_end_frame_exclusive": 3600,
+      "duration_sec": 15,
+      "timecode_in": "02:15",
+      "timecode_out": "02:30",
+      "act": 1,
+      "story_beat": "Matching symbol exposed in deeper excavated rock",
+      "location_id": "loc_deep_excavation",
+      "lighting": "Warm mining lamp hitting cold newly-exposed basalt seam",
+      "cast_ids": [
+        "C04"
+      ],
+      "approved_asset_ids": [
+        "CHR_C04_OVERSEER_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "35mm f/2.8",
+        "movement": "Low over-the-shoulder reveal behind C04",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261235,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_deep_excavation. Lighting: Warm mining lamp hitting cold newly-exposed basalt seam. Camera: 35mm f/2.8, Low over-the-shoulder reveal behind C04. Subjects: C04 (overseer): 145 cm compact hunched worker-caste foreman in heavy stitched soot-stained leather apron, iron helmet rim, carrying cracked brass oil mining lamp casting warm amber light Action beats: 0-5s pick strikes fresh basalt face; 5-10s slab splits away revealing the exact angular crown-fracture glyph carved cleanly into smooth obsidian; 10-15s C04 raises brass lamp close as faint cold light answers beneath seam. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S09",
+      "succeeding_shot": "S11",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "Follow lamp forward as rock collapses into void",
+      "audio_cues": {
+        "sfx": "Sharp stone fracture, hollow cavity echo",
+        "music": "Choir note drops half-step into dread"
+      },
+      "dialogue_lines": [
+        {
+          "dialogue_id": "DLG_S10_01",
+          "speaker": "C04",
+          "start_offset_sec": 3.0,
+          "end_offset_sec": 11.0,
+          "text": "Hold picks. Nobody touches that seam.",
+          "voice_ref_id": "VOICE_C04_ORIGINAL",
+          "emotion": "gravelly_practical"
+        }
+      ],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S11",
+      "editorial_start_frame": 3600,
+      "editorial_end_frame_exclusive": 3960,
+      "duration_sec": 15,
+      "timecode_in": "02:30",
+      "timecode_out": "02:45",
+      "act": 1,
+      "story_beat": "Corridor opens onto unfamiliar pre-cataclysm chamber",
+      "location_id": "loc_ancient_threshold",
+      "lighting": "Stark cold desaturated blue-violet seam light meeting warm amber lamp",
+      "cast_ids": [
+        "C04"
+      ],
+      "approved_asset_ids": [
+        "CHR_C04_OVERSEER_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "24mm f/4",
+        "movement": "Steadicam glide through freshly opened crack",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261236,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_ancient_threshold. Lighting: Stark cold desaturated blue-violet seam light meeting warm amber lamp. Camera: 24mm f/4, Steadicam glide through freshly opened crack. Subjects: C04 (overseer): 145 cm compact hunched worker-caste foreman in heavy stitched soot-stained leather apron, iron helmet rim, carrying cracked brass oil mining lamp casting warm amber light Action beats: 0-6s C04 steps carefully across rubble threshold; 6-11s lamp warmth dies against towering smooth obsidian ribs bathed in pale violet mineral haze; 11-15s camera frames vast damaged hall ahead. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S10",
+      "succeeding_shot": "S12",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "Follow C04's gaze up toward ruined monument",
+      "audio_cues": {
+        "sfx": "Echoing crunch of gravel, faint crystalline hum",
+        "music": "Cold ambient shimmer replaces industrial pulse"
+      },
+      "dialogue_lines": [],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S12",
+      "editorial_start_frame": 3960,
+      "editorial_end_frame_exclusive": 4320,
+      "duration_sec": 15,
+      "timecode_in": "02:45",
+      "timecode_out": "03:00",
+      "act": 1,
+      "story_beat": "Remnants of fallen earlier empire discovered",
+      "location_id": "loc_ancient_chamber",
+      "lighting": "Underlit cold violet haze piercing soot darkness",
+      "cast_ids": [
+        "C04"
+      ],
+      "approved_asset_ids": [
+        "CHR_C04_OVERSEER_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "28mm f/2.8",
+        "movement": "Slow upward tilt across broken colossal sculpture",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261237,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_ancient_chamber. Lighting: Underlit cold violet haze piercing soot darkness. Camera: 28mm f/2.8, Slow upward tilt across broken colossal sculpture. Subjects: C04 (overseer): 145 cm compact hunched worker-caste foreman in heavy stitched soot-stained leather apron, iron helmet rim, carrying cracked brass oil mining lamp casting warm amber light Action beats: 0-6s fallen iron banners and shattered horned stone effigy tower over tiny C04; 6-11s weathered chisel marks echo ancient empire craft; 11-15s camera locks on cracked sculpted eye socket flaring faint cold ember. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S11",
+      "succeeding_shot": "S13",
+      "transition_type": "match_cut",
+      "handoff_note": "Match sculpted eye to opening hairline rupture",
+      "audio_cues": {
+        "sfx": "Deep stone creak, distant wind rush inside void",
+        "music": "Sub-bass swelling heartbeat begins"
+      },
+      "dialogue_lines": [],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S13",
+      "editorial_start_frame": 4320,
+      "editorial_end_frame_exclusive": 4680,
+      "duration_sec": 15,
+      "timecode_in": "03:00",
+      "timecode_out": "03:15",
+      "act": 1,
+      "story_beat": "Hairline Nether rupture splits the chamber floor",
+      "location_id": "loc_ancient_chamber",
+      "lighting": "Flickering blue-violet fissure overpowering dying amber lantern",
+      "cast_ids": [
+        "C04"
+      ],
+      "approved_asset_ids": [
+        "CHR_C04_OVERSEER_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "35mm f/4",
+        "movement": "Locked-off static frame building claustrophobic pressure",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261238,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_ancient_chamber. Lighting: Flickering blue-violet fissure overpowering dying amber lantern. Camera: 35mm f/4, Locked-off static frame building claustrophobic pressure. Subjects: C04 (overseer): 145 cm compact hunched worker-caste foreman in heavy stitched soot-stained leather apron, iron helmet rim, carrying cracked brass oil mining lamp casting warm amber light Action beats: 0-5s hairline crack rips across obsidian floor venting ash downward; 5-10s pressure wave snaps wooden shoring behind C04 and workers scramble back; 10-15s fissure widens vertically into raw bleeding Nether seam. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S12",
+      "succeeding_shot": "S14",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "Hold exact fixed framing as breach tears open",
+      "audio_cues": {
+        "sfx": "Sub-sonic pressure boom, splintering timber, gravel hiss",
+        "music": "Tense dissonant brass clusters swell"
+      },
+      "dialogue_lines": [
+        {
+          "dialogue_id": "DLG_S13_01",
+          "speaker": "C04",
+          "start_offset_sec": 3.0,
+          "end_offset_sec": 11.0,
+          "text": "Back! Seal the drift\u2014now!",
+          "voice_ref_id": "VOICE_C04_ORIGINAL",
+          "emotion": "gravelly_practical"
+        }
+      ],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S14",
+      "editorial_start_frame": 4680,
+      "editorial_end_frame_exclusive": 5040,
+      "duration_sec": 15,
+      "timecode_in": "03:15",
+      "timecode_out": "03:30",
+      "act": 2,
+      "story_beat": "First hostile Nether attackers emerge",
+      "location_id": "loc_ancient_chamber",
+      "lighting": "Violent strobing violet breach rim light against choking dust",
+      "cast_ids": [],
+      "approved_asset_ids": [
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "24mm f/4",
+        "movement": "Low whip-stabilized pull back as chaos erupts",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261239,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_ancient_chamber. Lighting: Violent strobing violet breach rim light against choking dust. Camera: 24mm f/4, Low whip-stabilized pull back as chaos erupts. Subjects: No foreground principal characters. Action beats: 0-6s jagged silhouetted limbs and Rift Hounds spill out of fissure; 6-11s retreating worker loses mining lamp which rolls spinning on flagstones; 11-15s horn/iron alarm reverberates up shaft toward command. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S13",
+      "succeeding_shot": "S15",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "Alarm echo carries seamlessly to command room",
+      "audio_cues": {
+        "sfx": "Clattering claws, guttural screech, loud iron alarm bell",
+        "music": "Violent percussion hits, aggressive low strings"
+      },
+      "dialogue_lines": [],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S15",
+      "editorial_start_frame": 5040,
+      "editorial_end_frame_exclusive": 5400,
+      "duration_sec": 15,
+      "timecode_in": "03:30",
+      "timecode_out": "03:45",
+      "act": 2,
+      "story_beat": "C02 receives breach report and mobilizes defense",
+      "location_id": "loc_guard_post",
+      "lighting": "Emergency crimson-orange wall braziers flaring bright",
+      "cast_ids": [
+        "C02"
+      ],
+      "approved_asset_ids": [
+        "CHR_C02_COMMANDER_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "40mm f/2.5",
+        "movement": "Fast push-in then sweeping turn following C02",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261240,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_guard_post. Lighting: Emergency crimson-orange wall braziers flaring bright. Camera: 40mm f/2.5, Fast push-in then sweeping turn following C02. Subjects: C02 (veteran commander): 225 cm broad-shouldered subterranean warrior in segmented pitted black iron armor, diagonal healed cleave scar across left brow and cheek, weathered cloak, heavy flanged war-halberd Action beats: 0-5s breathless scout slams hand on map table as alarm clangs overhead; 5-10s C02 grabs war-halberd and strikes bell-chain release; 10-15s C02 strides briskly down corridor barked orders echoing. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S14",
+      "succeeding_shot": "S16",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "Follow C02 through armed corridor into gatehouse",
+      "audio_cues": {
+        "sfx": "Alarm chain crash, heavy armor stride, shouting echo",
+        "music": "Driving martial percussion launches"
+      },
+      "dialogue_lines": [
+        {
+          "dialogue_id": "DLG_S15_01",
+          "speaker": "C02",
+          "start_offset_sec": 3.0,
+          "end_offset_sec": 11.0,
+          "text": "Lock the bulkhead. Ironclads on the choke\u2014no loose flanks.",
+          "voice_ref_id": "VOICE_C02_ORIGINAL",
+          "emotion": "gravelly_practical"
+        }
+      ],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S16",
+      "editorial_start_frame": 5400,
+      "editorial_end_frame_exclusive": 5760,
+      "duration_sec": 15,
+      "timecode_in": "03:45",
+      "timecode_out": "04:00",
+      "act": 2,
+      "story_beat": "Defenders assemble; mechanical gates slam shut",
+      "location_id": "loc_gatehouse",
+      "lighting": "Stark orange-amber forge reflection against oiled iron portcullis",
+      "cast_ids": [
+        "C02"
+      ],
+      "approved_asset_ids": [
+        "CHR_C02_COMMANDER_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "28mm f/4",
+        "movement": "Low symmetrical frame looking down kill-corridor",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261241,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_gatehouse. Lighting: Stark orange-amber forge reflection against oiled iron portcullis. Camera: 28mm f/4, Low symmetrical frame looking down kill-corridor. Subjects: C02 (veteran commander): 225 cm broad-shouldered subterranean warrior in segmented pitted black iron armor, diagonal healed cleave scar across left brow and cheek, weathered cloak, heavy flanged war-halberd Action beats: 0-6s counterweight chains haul secondary iron portcullis down with thunderous clang; 6-11s Ironclad shields lock shoulder-to-shoulder across narrow 200 cm doorway; 11-15s bolts draw back revealing ember smoke ahead. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S15",
+      "succeeding_shot": "S17",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "Cut directly through opening gate slit to combat",
+      "audio_cues": {
+        "sfx": "Massive iron chain winch, slamming gate, locking spears",
+        "music": "Heavy brass horn stabs over marching snare"
+      },
+      "dialogue_lines": [],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S17",
+      "editorial_start_frame": 5760,
+      "editorial_end_frame_exclusive": 6120,
+      "duration_sec": 15,
+      "timecode_in": "04:00",
+      "timecode_out": "04:15",
+      "act": 2,
+      "story_beat": "Multi-role creature combat in excavation chamber",
+      "location_id": "loc_deep_excavation",
+      "lighting": "Clashing warm torch amber and cold violet breach sparks",
+      "cast_ids": [
+        "C02"
+      ],
+      "approved_asset_ids": [
+        "CHR_C02_COMMANDER_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "35mm f/2.8",
+        "movement": "Kinetic lateral tracking across choke-point battle",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261242,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_deep_excavation. Lighting: Clashing warm torch amber and cold violet breach sparks. Camera: 35mm f/2.8, Kinetic lateral tracking across choke-point battle. Subjects: C02 (veteran commander): 225 cm broad-shouldered subterranean warrior in segmented pitted black iron armor, diagonal healed cleave scar across left brow and cheek, weathered cloak, heavy flanged war-halberd Action beats: 0-5s Ironclad brutes absorb furious Rift Hound lunge on locked shields; 5-10s Cinder Arbalest bolts hiss over shoulders skewering attackers; 10-15s C02 advances brutally through thick coal-smoke wielding halberd. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S16",
+      "succeeding_shot": "S18",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "C02 vanishes momentarily inside swirling smoke bank",
+      "audio_cues": {
+        "sfx": "Crossbow twang, shield crunch, steel scrape, beast roar",
+        "music": "Full dark orchestral combat cue peaks"
+      },
+      "dialogue_lines": [],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S18",
+      "editorial_start_frame": 6120,
+      "editorial_end_frame_exclusive": 6480,
+      "duration_sec": 15,
+      "timecode_in": "04:15",
+      "timecode_out": "04:30",
+      "act": 2,
+      "story_beat": "Counterattack drives raiders back; tunnel collapses",
+      "location_id": "loc_deep_excavation",
+      "lighting": "Dying violet glow fading beneath hot debris embers",
+      "cast_ids": [
+        "C02",
+        "C05"
+      ],
+      "approved_asset_ids": [
+        "CHR_C02_COMMANDER_MASTER",
+        "CHR_C05_ENVOY_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "50mm f/2.2",
+        "movement": "Slow-push stabilization out of chaotic dust",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261243,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_deep_excavation. Lighting: Dying violet glow fading beneath hot debris embers. Camera: 50mm f/2.2, Slow-push stabilization out of chaotic dust. Subjects: C02 (veteran commander): 225 cm broad-shouldered subterranean warrior in segmented pitted black iron armor, diagonal healed cleave scar across left brow and cheek, weathered cloak, heavy flanged war-halberd C05 (captured Nether envoy): 205 cm slender scarred humanoid in fractured obsidian-slate armor veined with cold desaturated blue-violet ember cracks, asymmetric broken left horn stub, iron restraint chains Action beats: 0-5s explosive timber collapse seals rear half of Nether fissure burying attackers; 5-10s heavy stone dust slowly settles around battered defenders; 10-15s pinned beneath broken vault beam, C05 stirs faintly. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S17",
+      "succeeding_shot": "S19",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "Smoke clears to reveal trapped envoy's cold ember glow",
+      "audio_cues": {
+        "sfx": "Thunderous rockfall, coughs, metallic groan",
+        "music": "Orchestra cuts sharply to hollow ringing echo"
+      },
+      "dialogue_lines": [],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S19",
+      "editorial_start_frame": 6480,
+      "editorial_end_frame_exclusive": 6840,
+      "duration_sec": 15,
+      "timecode_in": "04:30",
+      "timecode_out": "04:45",
+      "act": 2,
+      "story_beat": "C05 emerges alive among wreckage and is restrained",
+      "location_id": "loc_deep_excavation",
+      "lighting": "Stark cold violet crack-light illuminating C05's fractured armor",
+      "cast_ids": [
+        "C02",
+        "C05"
+      ],
+      "approved_asset_ids": [
+        "CHR_C02_COMMANDER_MASTER",
+        "CHR_C05_ENVOY_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "65mm f/2.0",
+        "movement": "Tight stalking dolly wrapping around chained envoy",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261244,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_deep_excavation. Lighting: Stark cold violet crack-light illuminating C05's fractured armor. Camera: 65mm f/2.0, Tight stalking dolly wrapping around chained envoy. Subjects: C02 (veteran commander): 225 cm broad-shouldered subterranean warrior in segmented pitted black iron armor, diagonal healed cleave scar across left brow and cheek, weathered cloak, heavy flanged war-halberd C05 (captured Nether envoy): 205 cm slender scarred humanoid in fractured obsidian-slate armor veined with cold desaturated blue-violet ember cracks, asymmetric broken left horn stub, iron restraint chains Action beats: 0-6s Ironclads heave collapsed beam clear and bind C05 in thick iron shackles; 6-11s C05 lifts scarred head with asymmetric broken horn stub locking eyes calmly with C02; 11-15s push tight to cold glowing crest etched on C05's chestplate. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S18",
+      "succeeding_shot": "S20",
+      "transition_type": "match_cut",
+      "handoff_note": "Match-cut insignia straight into aftermath rubble",
+      "audio_cues": {
+        "sfx": "Heavy iron shackles clinking, faint resonant armor hum",
+        "music": "Single mournful low cello sustains"
+      },
+      "dialogue_lines": [
+        {
+          "dialogue_id": "DLG_S19_01",
+          "speaker": "C05",
+          "start_offset_sec": 3.0,
+          "end_offset_sec": 11.0,
+          "text": "Kill me now if it buys you sleep. It won't hold.",
+          "voice_ref_id": "VOICE_C05_ORIGINAL",
+          "emotion": "restrained_grim"
+        }
+      ],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S20",
+      "editorial_start_frame": 6840,
+      "editorial_end_frame_exclusive": 7200,
+      "duration_sec": 15,
+      "timecode_in": "04:45",
+      "timecode_out": "05:00",
+      "act": 2,
+      "story_beat": "Brutal aftermath: dead, wounded, wrecked infrastructure",
+      "location_id": "loc_deep_excavation",
+      "lighting": "Bleak low lantern glow over blood-slick ash and broken carts",
+      "cast_ids": [
+        "C04"
+      ],
+      "approved_asset_ids": [
+        "CHR_C04_OVERSEER_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "35mm f/2.8",
+        "movement": "Slow melancholic crane drift across wreckage",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261245,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_deep_excavation. Lighting: Bleak low lantern glow over blood-slick ash and broken carts. Camera: 35mm f/2.8, Slow melancholic crane drift across wreckage. Subjects: C04 (overseer): 145 cm compact hunched worker-caste foreman in heavy stitched soot-stained leather apron, iron helmet rim, carrying cracked brass oil mining lamp casting warm amber light Action beats: 0-6s silent Delvers pull tarp over fallen comrade beside snapped timber supports; 6-11s shattered gold cart sits tilted in soot; 11-15s C04 bends down, lifts intact glowing angular relic fragment from ash. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S19",
+      "succeeding_shot": "S21",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "Follow C04 carrying recovered object toward archive",
+      "audio_cues": {
+        "sfx": "Quiet dripping water, distant groan, ash underfoot",
+        "music": "Minimal bleak solo strings, zero percussion"
+      },
+      "dialogue_lines": [],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S21",
+      "editorial_start_frame": 7200,
+      "editorial_end_frame_exclusive": 7560,
+      "duration_sec": 15,
+      "timecode_in": "05:00",
+      "timecode_out": "05:15",
+      "act": 3,
+      "story_beat": "C03 compares recovered object against ancient record",
+      "location_id": "loc_archive",
+      "lighting": "Tight overhead cool slate spotlight isolating artifact on table",
+      "cast_ids": [
+        "C03",
+        "C04"
+      ],
+      "approved_asset_ids": [
+        "CHR_C03_ARCHIVIST_MASTER",
+        "CHR_C04_OVERSEER_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "50mm f/2.0",
+        "movement": "Overhead crane slowly rotating into tight macro",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261246,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_archive. Lighting: Tight overhead cool slate spotlight isolating artifact on table. Camera: 50mm f/2.0, Overhead crane slowly rotating into tight macro. Subjects: C03 (archivist): 240 cm tall gaunt angular scholar in layered ash-slate vestments over skeletal black-iron harness, carrying curved brass glyph-caliper staff, austere cold demeanor C04 (overseer): 145 cm compact hunched worker-caste foreman in heavy stitched soot-stained leather apron, iron helmet rim, carrying cracked brass oil mining lamp casting warm amber light Action beats: 0-6s C04 places soot-dusted fragment onto Archive slate table; 6-11s C03 slides ancient tablet beside it\u2014every jagged edge and crown rune locks precisely into matching slot; 11-15s cold light flares across etched pattern filling frame. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S20",
+      "succeeding_shot": "S22",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "Pattern fills frame transitioning smoothly to flashback",
+      "audio_cues": {
+        "sfx": "Heavy stone-on-slate clack, rising metallic ring",
+        "music": "Glassy ancient choir swells into flashback"
+      },
+      "dialogue_lines": [
+        {
+          "dialogue_id": "DLG_S21_01",
+          "speaker": "C03",
+          "start_offset_sec": 3.0,
+          "end_offset_sec": 11.0,
+          "text": "Not broken armor. A seal key\u2014stripped from the old gate.",
+          "voice_ref_id": "VOICE_C03_ORIGINAL",
+          "emotion": "restrained_grim"
+        }
+      ],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S22",
+      "editorial_start_frame": 7560,
+      "editorial_end_frame_exclusive": 7920,
+      "duration_sec": 15,
+      "timecode_in": "05:15",
+      "timecode_out": "05:30",
+      "act": 3,
+      "story_beat": "Flashback visualizing ancient infernal empire's fall",
+      "location_id": "loc_ancient_chamber",
+      "lighting": "Monochromatic burnt-amber ash-storm flashback palette",
+      "cast_ids": [],
+      "approved_asset_ids": [
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "24mm f/4",
+        "movement": "Sweeping panoramic glide over falling ancient city",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261247,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_ancient_chamber. Lighting: Monochromatic burnt-amber ash-storm flashback palette. Camera: 24mm f/4, Sweeping panoramic glide over falling ancient city. Subjects: No foreground principal characters. Action beats: 0-6s vast ancient subterranean vaults burn beneath cascading ash; 6-11s tiny legionnaires fall before colossal shadows sweeping past giant arched gate; 11-15s blinding ember wave closes ancient iron portcullis matching present-day gatehouse. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S21",
+      "succeeding_shot": "S23",
+      "transition_type": "match_cut",
+      "handoff_note": "Match-cut ancient closing gate to present prison gate",
+      "audio_cues": {
+        "sfx": "Muffled cavernous roar, collapsing stone echo, wind howl",
+        "music": "Tragic cathedral brass motif plays slowly"
+      },
+      "dialogue_lines": [],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S23",
+      "editorial_start_frame": 7920,
+      "editorial_end_frame_exclusive": 8280,
+      "duration_sec": 15,
+      "timecode_in": "05:30",
+      "timecode_out": "05:45",
+      "act": 3,
+      "story_beat": "C05 delivers restrained cryptic warning in containment",
+      "location_id": "loc_prison",
+      "lighting": "Hard single-bar ceiling grate shaft cutting dark iron cell",
+      "cast_ids": [
+        "C03",
+        "C05"
+      ],
+      "approved_asset_ids": [
+        "CHR_C03_ARCHIVIST_MASTER",
+        "CHR_C05_ENVOY_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "65mm f/2.0",
+        "movement": "Locked medium two-shot alternating subtle push-in",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261248,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_prison. Lighting: Hard single-bar ceiling grate shaft cutting dark iron cell. Camera: 65mm f/2.0, Locked medium two-shot alternating subtle push-in. Subjects: C03 (archivist): 240 cm tall gaunt angular scholar in layered ash-slate vestments over skeletal black-iron harness, carrying curved brass glyph-caliper staff, austere cold demeanor C05 (captured Nether envoy): 205 cm slender scarred humanoid in fractured obsidian-slate armor veined with cold desaturated blue-violet ember cracks, asymmetric broken left horn stub, iron restraint chains Action beats: 0-6s C05 sits utterly still beneath heavy dampener chains, violet cracks dim; 6-11s C05 speaks softly toward iron bars; 11-15s cut reaction onto C03's tightening grip on glyph-caliper staff. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S22",
+      "succeeding_shot": "S24",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "C03 reacts sharply to exact phrase",
+      "audio_cues": {
+        "sfx": "Distant chain clink, dripping cell floor, echoing whisper",
+        "music": "Low sub-bass pulse creeps beneath silence"
+      },
+      "dialogue_lines": [
+        {
+          "dialogue_id": "DLG_S23_01",
+          "speaker": "C05",
+          "start_offset_sec": 3.0,
+          "end_offset_sec": 11.0,
+          "text": "We didn't march to take your ore. We ran from the landlord.",
+          "voice_ref_id": "VOICE_C05_ORIGINAL",
+          "emotion": "restrained_grim"
+        }
+      ],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S24",
+      "editorial_start_frame": 8280,
+      "editorial_end_frame_exclusive": 8640,
+      "duration_sec": 15,
+      "timecode_in": "05:45",
+      "timecode_out": "06:00",
+      "act": 3,
+      "story_beat": "C02 rejects prophecy; C03 forces physical proof",
+      "location_id": "loc_prison",
+      "lighting": "Split cold blue cell spill vs warm corridor torch behind C02",
+      "cast_ids": [
+        "C02",
+        "C03"
+      ],
+      "approved_asset_ids": [
+        "CHR_C02_COMMANDER_MASTER",
+        "CHR_C03_ARCHIVIST_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "40mm f/2.5",
+        "movement": "Reverse angle push bridging conflict between C02 and C03",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261249,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_prison. Lighting: Split cold blue cell spill vs warm corridor torch behind C02. Camera: 40mm f/2.5, Reverse angle push bridging conflict between C02 and C03. Subjects: C02 (veteran commander): 225 cm broad-shouldered subterranean warrior in segmented pitted black iron armor, diagonal healed cleave scar across left brow and cheek, weathered cloak, heavy flanged war-halberd C03 (archivist): 240 cm tall gaunt angular scholar in layered ash-slate vestments over skeletal black-iron harness, carrying curved brass glyph-caliper staff, austere cold demeanor Action beats: 0-5s C02 scoffs stepping beside bars; 5-10s C03 holds up interlocking stone seal fragments right under C02's lantern light; 10-15s C02's expression hardens\u2014cut sharply onto sprawling map slate. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S23",
+      "succeeding_shot": "S25",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "Hard cut to subterranean survey map table",
+      "audio_cues": {
+        "sfx": "Heavy gauntleted fist striking stone rail",
+        "music": "Sharp string staccato punctuates argument"
+      },
+      "dialogue_lines": [
+        {
+          "dialogue_id": "DLG_S24_01",
+          "speaker": "C02",
+          "start_offset_sec": 3.0,
+          "end_offset_sec": 11.0,
+          "text": "Fairy tales don't plug breaches.",
+          "voice_ref_id": "VOICE_C02_ORIGINAL",
+          "emotion": "gravelly_practical"
+        }
+      ],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S25",
+      "editorial_start_frame": 8640,
+      "editorial_end_frame_exclusive": 9000,
+      "duration_sec": 15,
+      "timecode_in": "06:00",
+      "timecode_out": "06:15",
+      "act": 3,
+      "story_beat": "Multiple breach markers accumulate across carved map",
+      "location_id": "loc_guard_post",
+      "lighting": "Warm map lamps casting long shadows across carved stone relief",
+      "cast_ids": [
+        "C02",
+        "C03"
+      ],
+      "approved_asset_ids": [
+        "CHR_C02_COMMANDER_MASTER",
+        "CHR_C03_ARCHIVIST_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "35mm f/2.8",
+        "movement": "Top-down slow push toward distant red marker",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261250,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_guard_post. Lighting: Warm map lamps casting long shadows across carved stone relief. Camera: 35mm f/2.8, Top-down slow push toward distant red marker. Subjects: C02 (veteran commander): 225 cm broad-shouldered subterranean warrior in segmented pitted black iron armor, diagonal healed cleave scar across left brow and cheek, weathered cloak, heavy flanged war-halberd C03 (archivist): 240 cm tall gaunt angular scholar in layered ash-slate vestments over skeletal black-iron harness, carrying curved brass glyph-caliper staff, austere cold demeanor Action beats: 0-6s carved stone relief map of subterranean holds laid under lamps; 6-11s scouts slide six new jagged obsidian fracture pins across neighboring territories; 11-15s camera dives swiftly toward blinking ember marker at rival hold. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S24",
+      "succeeding_shot": "S26",
+      "transition_type": "match_cut",
+      "handoff_note": "Seamless match-push into distant burning citadel",
+      "audio_cues": {
+        "sfx": "Obsidian tokens clicking harshly onto stone",
+        "music": "Urgent repeating bass figure accelerates"
+      },
+      "dialogue_lines": [
+        {
+          "dialogue_id": "DLG_S25_01",
+          "speaker": "C03",
+          "start_offset_sec": 3.0,
+          "end_offset_sec": 11.0,
+          "text": "Six fractures in four watches. Every hold along the seam.",
+          "voice_ref_id": "VOICE_C03_ORIGINAL",
+          "emotion": "restrained_grim"
+        }
+      ],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S26",
+      "editorial_start_frame": 9000,
+      "editorial_end_frame_exclusive": 9360,
+      "duration_sec": 15,
+      "timecode_in": "06:15",
+      "timecode_out": "06:30",
+      "act": 3,
+      "story_beat": "Distant rival stronghold burning and falling",
+      "location_id": "loc_rival_citadel",
+      "lighting": "Towering volcanic firestorm silhouette across pitch-black chasm",
+      "cast_ids": [],
+      "approved_asset_ids": [
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "24mm f/4",
+        "movement": "High aerial dolly past collapsing vaulted bridge",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261251,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_rival_citadel. Lighting: Towering volcanic firestorm silhouette across pitch-black chasm. Camera: 24mm f/4, High aerial dolly past collapsing vaulted bridge. Subjects: No foreground principal characters. Action beats: 0-6s vast rival stone bastion silhouetted against choking smoke and bright magma jets; 6-11s massive archway collapses dropping screaming tiny silhouettes into abyssal chasm; 11-15s rushing orange fire blast fills lens. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S25",
+      "succeeding_shot": "S27",
+      "transition_type": "match_cut",
+      "handoff_note": "Fire flare match-cuts straight into Forge furnace",
+      "audio_cues": {
+        "sfx": "Roaring firestorm, cracking colossal masonry, distant cries",
+        "music": "Apocalyptic low brass + distant choir hits"
+      },
+      "dialogue_lines": [],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S27",
+      "editorial_start_frame": 9360,
+      "editorial_end_frame_exclusive": 9720,
+      "duration_sec": 15,
+      "timecode_in": "06:30",
+      "timecode_out": "06:45",
+      "act": 4,
+      "story_beat": "Forge & workshop ramp up war defenses",
+      "location_id": "loc_forge",
+      "lighting": "Blinding orange molten crucible lighting pitted black iron",
+      "cast_ids": [
+        "C04"
+      ],
+      "approved_asset_ids": [
+        "CHR_C04_OVERSEER_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "35mm f/2.8",
+        "movement": "Rhythmic mechanical dolly across roaring workshop",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261252,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_forge. Lighting: Blinding orange molten crucible lighting pitted black iron. Camera: 35mm f/2.8, Rhythmic mechanical dolly across roaring workshop. Subjects: C04 (overseer): 145 cm compact hunched worker-caste foreman in heavy stitched soot-stained leather apron, iron helmet rim, carrying cracked brass oil mining lamp casting warm amber light Action beats: 0-5s blinding slag pours into spiked gatehouse molds; 5-10s trip-hammer slams white-hot iron spraying sparks across damp stone floor; 10-15s fresh iron bulkhead plate swung by overhead gantry chain toward breach corridor. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S26",
+      "succeeding_shot": "S28",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "Track finished reinforcement plate moving right-to-left",
+      "audio_cues": {
+        "sfx": "Bellows roar, deafening anvil clang, boiling quench hiss",
+        "music": "Heavy rhythmic industrial percussion drives cue"
+      },
+      "dialogue_lines": [],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S28",
+      "editorial_start_frame": 9720,
+      "editorial_end_frame_exclusive": 10080,
+      "duration_sec": 15,
+      "timecode_in": "06:45",
+      "timecode_out": "07:00",
+      "act": 4,
+      "story_beat": "War cost visible in ration queue and fresh recruits",
+      "location_id": "loc_feed_hall",
+      "lighting": "Dusty harsh amber lantern light amid crowded grim queue",
+      "cast_ids": [
+        "C04"
+      ],
+      "approved_asset_ids": [
+        "CHR_C04_OVERSEER_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "40mm f/2.8",
+        "movement": "Tracking shoulder-height shot moving through crowd",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261253,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_feed_hall. Lighting: Dusty harsh amber lantern light amid crowded grim queue. Camera: 40mm f/2.8, Tracking shoulder-height shot moving through crowd. Subjects: C04 (overseer): 145 cm compact hunched worker-caste foreman in heavy stitched soot-stained leather apron, iron helmet rim, carrying cracked brass oil mining lamp casting warm amber light Action beats: 0-6s exhausted bandage-wrapped workers queue silently for reduced fungal rations; 6-11s newly recruited armored Ironclads step past carrying crude spears; 11-15s single battered worker exits through arched hall toward deeper gloom. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S27",
+      "succeeding_shot": "S29",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "Worker exits straight into dark archway of Archive",
+      "audio_cues": {
+        "sfx": "Coughing crowd, tin ladle scraping empty cauldron, boots",
+        "music": "Somber pulsing strings underscore attrition"
+      },
+      "dialogue_lines": [],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S29",
+      "editorial_start_frame": 10080,
+      "editorial_end_frame_exclusive": 10440,
+      "duration_sec": 15,
+      "timecode_in": "07:00",
+      "timecode_out": "07:15",
+      "act": 4,
+      "story_beat": "Research confirms returning sovereign\u2014not ordinary raid",
+      "location_id": "loc_archive",
+      "lighting": "Stark cold rim light slicing deep soot darkness",
+      "cast_ids": [
+        "C03"
+      ],
+      "approved_asset_ids": [
+        "CHR_C03_ARCHIVIST_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "50mm f/2.0",
+        "movement": "Slow orbit behind C03 closing iron-bound ledger",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261254,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_archive. Lighting: Stark cold rim light slicing deep soot darkness. Camera: 50mm f/2.0, Slow orbit behind C03 closing iron-bound ledger. Subjects: C03 (archivist): 240 cm tall gaunt angular scholar in layered ash-slate vestments over skeletal black-iron harness, carrying curved brass glyph-caliper staff, austere cold demeanor Action beats: 0-6s C03 aligns brass caliper over ancient strata map matching deep-level heat spikes to exact concentric circle; 6-11s realizes center sits directly beneath their own Dungeon Heart; 11-15s C03 slams ledger shut and turns decisively to iron doors. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S28",
+      "succeeding_shot": "S30",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "C03 strides toward door bridging to command approach",
+      "audio_cues": {
+        "sfx": "Heavy brass book latch snap, swift echoing footsteps",
+        "music": "Music strips down to cold ticking percussion"
+      },
+      "dialogue_lines": [
+        {
+          "dialogue_id": "DLG_S29_01",
+          "speaker": "C03",
+          "start_offset_sec": 3.0,
+          "end_offset_sec": 11.0,
+          "text": "It isn't an invasion. It's a foreclosure.",
+          "voice_ref_id": "VOICE_C03_ORIGINAL",
+          "emotion": "restrained_grim"
+        }
+      ],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S30",
+      "editorial_start_frame": 10440,
+      "editorial_end_frame_exclusive": 10800,
+      "duration_sec": 15,
+      "timecode_in": "07:15",
+      "timecode_out": "07:30",
+      "act": 4,
+      "story_beat": "C02 and C03 walk together toward throne command",
+      "location_id": "loc_claim_corridor",
+      "lighting": "Long rhythmic pools of brazier light down grand vaulted hall",
+      "cast_ids": [
+        "C02",
+        "C03"
+      ],
+      "approved_asset_ids": [
+        "CHR_C02_COMMANDER_MASTER",
+        "CHR_C03_ARCHIVIST_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "35mm f/2.8",
+        "movement": "Back-tracking steadicam leading both characters",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261255,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_claim_corridor. Lighting: Long rhythmic pools of brazier light down grand vaulted hall. Camera: 35mm f/2.8, Back-tracking steadicam leading both characters. Subjects: C02 (veteran commander): 225 cm broad-shouldered subterranean warrior in segmented pitted black iron armor, diagonal healed cleave scar across left brow and cheek, weathered cloak, heavy flanged war-halberd C03 (archivist): 240 cm tall gaunt angular scholar in layered ash-slate vestments over skeletal black-iron harness, carrying curved brass glyph-caliper staff, austere cold demeanor Action beats: 0-6s tall gaunt C03 and armored broad C02 stride side-by-side through fortified ribbed corridors; 6-11s nervous workers flatten against walls watching silently; 11-15s massive double iron doors swing ponderously inward on lit throne dais. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S29",
+      "succeeding_shot": "S31",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "Doors open wide framing C01 silhouette",
+      "audio_cues": {
+        "sfx": "Synchronized armored and staff footsteps, groaning bronze hinges",
+        "music": "Foreboding drumbeat slowly rises in volume"
+      },
+      "dialogue_lines": [],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S31",
+      "editorial_start_frame": 10800,
+      "editorial_end_frame_exclusive": 11160,
+      "duration_sec": 15,
+      "timecode_in": "07:30",
+      "timecode_out": "07:45",
+      "act": 4,
+      "story_beat": "Warning delivered to C01; choices framed sparsely",
+      "location_id": "loc_treasury_throne",
+      "lighting": "Monumental crimson hearth glow rimming C01 in center frame",
+      "cast_ids": [
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "approved_asset_ids": [
+        "CHR_C02_COMMANDER_MASTER",
+        "CHR_C03_ARCHIVIST_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "28mm f/4",
+        "movement": "Low symmetrical wide framing all three silhouettes",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261256,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_treasury_throne. Lighting: Monumental crimson hearth glow rimming C01 in center frame. Camera: 28mm f/4, Low symmetrical wide framing all three silhouettes. Subjects: C01 (the dungeon master): lone dark cloaked sovereign figure seen in hard backlit silhouette from behind, static regal posture overlooking vast subterranean depths C02 (veteran commander): 225 cm broad-shouldered subterranean warrior in segmented pitted black iron armor, diagonal healed cleave scar across left brow and cheek, weathered cloak, heavy flanged war-halberd C03 (archivist): 240 cm tall gaunt angular scholar in layered ash-slate vestments over skeletal black-iron harness, carrying curved brass glyph-caliper staff, austere cold demeanor Action beats: 0-6s C02 and C03 halt cleanly at foot of dais before C01's looming back silhouette; 6-11s C03 lays glowing seal key down; 11-15s C01 does not flinch as deep booming subterranean rumble shakes suspended chains. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S30",
+      "succeeding_shot": "S32",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "Cut sharply on deep resonant seismic rumble",
+      "audio_cues": {
+        "sfx": "Stone slam, massive resonant seismic bass boom",
+        "music": "All upper notes vanish into cavernous rumble"
+      },
+      "dialogue_lines": [
+        {
+          "dialogue_id": "DLG_S31_01",
+          "speaker": "C03",
+          "start_offset_sec": 3.0,
+          "end_offset_sec": 11.0,
+          "text": "Hold the line, bend the knee, or take the chain yourself.",
+          "voice_ref_id": "VOICE_C03_ORIGINAL",
+          "emotion": "restrained_grim"
+        }
+      ],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S32",
+      "editorial_start_frame": 11160,
+      "editorial_end_frame_exclusive": 11520,
+      "duration_sec": 15,
+      "timecode_in": "07:45",
+      "timecode_out": "08:00",
+      "act": 4,
+      "story_beat": "Ancient monolithic gate awakens far below the dungeon",
+      "location_id": "loc_deep_gate",
+      "lighting": "Pitch obsidian blackness cracked by molten crimson-orange slit",
+      "cast_ids": [],
+      "approved_asset_ids": [
+        "CHR_C06_DEVIL_GATE_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "24mm f/4",
+        "movement": "Slow ominous axial push-in toward giant spiked bars",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261257,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_deep_gate. Lighting: Pitch obsidian blackness cracked by molten crimson-orange slit. Camera: 24mm f/4, Slow ominous axial push-in toward giant spiked bars. Subjects: No foreground principal characters. Action beats: 0-6s towering spiked wrought-iron portcullis gate suspended on colossal vertical chains appears out of falling ash; 6-11s hairline magma seams flare behind bars illuminating carved fictional glyphs; 11-15s slow push into blazing shadow behind bars. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S31",
+      "succeeding_shot": "S33",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "Push slowly straight into fiery shadowed cavity",
+      "audio_cues": {
+        "sfx": "Gigantic groaning iron chains, furnace roar echoing far away",
+        "music": "Abyssal sub-bass brass blast (distant warning)"
+      },
+      "dialogue_lines": [],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S33",
+      "editorial_start_frame": 11520,
+      "editorial_end_frame_exclusive": 11880,
+      "duration_sec": 15,
+      "timecode_in": "08:00",
+      "timecode_out": "08:15",
+      "act": 4,
+      "story_beat": "First unmistakable silhouette fragment of C06",
+      "location_id": "loc_deep_gate",
+      "lighting": "Colossal blistering crimson-orange backlight silhouetting vast form",
+      "cast_ids": [
+        "C06"
+      ],
+      "approved_asset_ids": [
+        "CHR_C06_DEVIL_GATE_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "21mm f/4",
+        "movement": "Ultra-low static awe frame dwarfed by portcullis",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261258,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_deep_gate. Lighting: Colossal blistering crimson-orange backlight silhouetting vast form. Camera: 21mm f/4, Ultra-low static awe frame dwarfed by portcullis. Subjects: C06 (the Devil): colossal 18-to-24 meter upper torso silhouette of an ancient horned sovereign concealed behind smoke, ash, and a towering spiked wrought-iron portcullis gate suspended on massive vertical chains, molten crimson-orange backlight silhouetting sweeping curved horns and vast shadowed chest Action beats: 0-6s blazing ash swirls upward behind monumental iron bars; 6-11s titanic shadowed chest and wide sweeping curved horns of C06 emerge half-obscured behind molten smoke, dwarfing 30-meter gatehouse; 11-15s glowing ember crest between horns flares once like furnace eye. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S32",
+      "succeeding_shot": "S34",
+      "transition_type": "match_cut",
+      "handoff_note": "Match colossal silhouette horn curve to ancient statue",
+      "audio_cues": {
+        "sfx": "Colossal low magma inhale, vibrating iron spikes",
+        "music": "Deep demonic choir unison sustains single dread chord"
+      },
+      "dialogue_lines": [],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S34",
+      "editorial_start_frame": 11880,
+      "editorial_end_frame_exclusive": 12240,
+      "duration_sec": 15,
+      "timecode_in": "08:15",
+      "timecode_out": "08:30",
+      "act": 5,
+      "story_beat": "Present-day army prepares behind fortified choke works",
+      "location_id": "loc_gatehouse",
+      "lighting": "Warm disciplined torchlight lining rows of gleaming dark iron",
+      "cast_ids": [
+        "C02"
+      ],
+      "approved_asset_ids": [
+        "CHR_C02_COMMANDER_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "35mm f/2.8",
+        "movement": "Crane rising over braced battle-ready ranks",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261259,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_gatehouse. Lighting: Warm disciplined torchlight lining rows of gleaming dark iron. Camera: 35mm f/2.8, Crane rising over braced battle-ready ranks. Subjects: C02 (veteran commander): 225 cm broad-shouldered subterranean warrior in segmented pitted black iron armor, diagonal healed cleave scar across left brow and cheek, weathered cloak, heavy flanged war-halberd Action beats: 0-6s C02 stands overlooking double-tiered gatehouse and armed squads of Ironclads, Arbalests, and Stalkers; 6-11s traps armed, oil cauldrons lit, engineers tightening chain winches; 11-15s C02 shifts focus sharply down silent dark outer corridor. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S33",
+      "succeeding_shot": "S35",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "Focus pull down outer corridor toward warning flare",
+      "audio_cues": {
+        "sfx": "Hundreds of armor plates shifting in unison, winch ticks",
+        "music": "Relentless war ostinato builds tightly"
+      },
+      "dialogue_lines": [
+        {
+          "dialogue_id": "DLG_S34_01",
+          "speaker": "C02",
+          "start_offset_sec": 3.0,
+          "end_offset_sec": 11.0,
+          "text": "No ground given without blood paid.",
+          "voice_ref_id": "VOICE_C02_ORIGINAL",
+          "emotion": "gravelly_practical"
+        }
+      ],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S35",
+      "editorial_start_frame": 12240,
+      "editorial_end_frame_exclusive": 12600,
+      "duration_sec": 15,
+      "timecode_in": "08:30",
+      "timecode_out": "08:45",
+      "act": 5,
+      "story_beat": "Nether pressure builds; stone bends; scouts fall back",
+      "location_id": "loc_claim_corridor",
+      "lighting": "Violent flickering amber warning lamp meeting cold rising haze",
+      "cast_ids": [],
+      "approved_asset_ids": [
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "32mm f/2.8",
+        "movement": "Tense tracking retreat beside fleeing scout",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261260,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_claim_corridor. Lighting: Violent flickering amber warning lamp meeting cold rising haze. Camera: 32mm f/2.8, Tense tracking retreat beside fleeing scout. Subjects: No foreground principal characters. Action beats: 0-6s dust dances vertically off flagstones as subtle thermal shimmer warps dark masonry; 6-11s distant torch banks extinguish in sudden negative pressure wave; 11-15s scout runs past camera chasing bright red warning flare back to Archive. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S34",
+      "succeeding_shot": "S36",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "Follow red warning flare straight into Archive doorway",
+      "audio_cues": {
+        "sfx": "Extinguishing flame whoosh, whining wind through stone cracks",
+        "music": "Rising microtonal string cluster escalates tension"
+      },
+      "dialogue_lines": [],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S36",
+      "editorial_start_frame": 12600,
+      "editorial_end_frame_exclusive": 12960,
+      "duration_sec": 15,
+      "timecode_in": "08:45",
+      "timecode_out": "09:00",
+      "act": 5,
+      "story_beat": "C03 realizes ancient glyph is a deed of ownership",
+      "location_id": "loc_archive",
+      "lighting": "Harsh low-angle candle/ember glow casting gaunt shadow upward",
+      "cast_ids": [
+        "C03"
+      ],
+      "approved_asset_ids": [
+        "CHR_C03_ARCHIVIST_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "50mm f/2.0",
+        "movement": "Tight circling dolly revealing horrifying realization",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261261,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_archive. Lighting: Harsh low-angle candle/ember glow casting gaunt shadow upward. Camera: 50mm f/2.0, Tight circling dolly revealing horrifying realization. Subjects: C03 (archivist): 240 cm tall gaunt angular scholar in layered ash-slate vestments over skeletal black-iron harness, carrying curved brass glyph-caliper staff, austere cold demeanor Action beats: 0-6s C03 overlays glowing breach pins over ancient deed tablet; 6-11s exact shape traces colossal collar and chain seal claiming every dungeon layer; 11-15s C03 backs away trembling slightly\u2014cut abruptly on slamming command doors. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S35",
+      "succeeding_shot": "S37",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "Hard cut on bursting iron doors",
+      "audio_cues": {
+        "sfx": "Whispered brittle paper drop, thunderous door slam",
+        "music": "Choir fractures into piercing discordant chord"
+      },
+      "dialogue_lines": [
+        {
+          "dialogue_id": "DLG_S36_01",
+          "speaker": "C03",
+          "start_offset_sec": 3.0,
+          "end_offset_sec": 11.0,
+          "text": "We read it backward. It never warned us to flee. It marked us owned.",
+          "voice_ref_id": "VOICE_C03_ORIGINAL",
+          "emotion": "restrained_grim"
+        }
+      ],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S37",
+      "editorial_start_frame": 12960,
+      "editorial_end_frame_exclusive": 13320,
+      "duration_sec": 15,
+      "timecode_in": "09:00",
+      "timecode_out": "09:15",
+      "act": 5,
+      "story_beat": "C05 delivers terrified final warning as iron shakes",
+      "location_id": "loc_prison",
+      "lighting": "Pulsing cold violet cracks flickering wildly inside trembling cell",
+      "cast_ids": [
+        "C05"
+      ],
+      "approved_asset_ids": [
+        "CHR_C05_ENVOY_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "85mm f/1.8",
+        "movement": "Extreme close-up slowly pulling back to iron bars",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261262,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_prison. Lighting: Pulsing cold violet cracks flickering wildly inside trembling cell. Camera: 85mm f/1.8, Extreme close-up slowly pulling back to iron bars. Subjects: C05 (captured Nether envoy): 205 cm slender scarred humanoid in fractured obsidian-slate armor veined with cold desaturated blue-violet ember cracks, asymmetric broken left horn stub, iron restraint chains Action beats: 0-6s C05 presses trembling shoulder against vibrating pitted iron bars; 6-11s cold violet energy sputters erratically across fractured armor as C05 stares past camera in raw fear; 11-15s iron rivets groan and dust shakes violently loose from ceiling. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S36",
+      "succeeding_shot": "S38",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "Trembling black iron cuts directly to throne scale",
+      "audio_cues": {
+        "sfx": "Screaming stressed metal rivets, shuddering heavy chains",
+        "music": "Total musical silence except trembling iron drone"
+      },
+      "dialogue_lines": [
+        {
+          "dialogue_id": "DLG_S37_01",
+          "speaker": "C05",
+          "start_offset_sec": 3.0,
+          "end_offset_sec": 11.0,
+          "text": "Count your chains. Every one of them remembers his hand.",
+          "voice_ref_id": "VOICE_C05_ORIGINAL",
+          "emotion": "restrained_grim"
+        }
+      ],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S38",
+      "editorial_start_frame": 13320,
+      "editorial_end_frame_exclusive": 13680,
+      "duration_sec": 15,
+      "timecode_in": "09:15",
+      "timecode_out": "09:30",
+      "act": 5,
+      "story_beat": "C01 faces the scale of the impending awakening",
+      "location_id": "loc_deep_gate",
+      "lighting": "Visual direction centerpiece: colossal crimson ember glow behind towering spiked iron gate",
+      "cast_ids": [
+        "C01",
+        "C06"
+      ],
+      "approved_asset_ids": [
+        "CHR_C06_DEVIL_GATE_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "24mm f/4",
+        "movement": "Slow majestic push past lone silhouette of C01 toward gate",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261263,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_deep_gate. Lighting: Visual direction centerpiece: colossal crimson ember glow behind towering spiked iron gate. Camera: 24mm f/4, Slow majestic push past lone silhouette of C01 toward gate. Subjects: C01 (the dungeon master): lone dark cloaked sovereign figure seen in hard backlit silhouette from behind, static regal posture overlooking vast subterranean depths C06 (the Devil): colossal 18-to-24 meter upper torso silhouette of an ancient horned sovereign concealed behind smoke, ash, and a towering spiked wrought-iron portcullis gate suspended on massive vertical chains, molten crimson-orange backlight silhouetting sweeping curved horns and vast shadowed chest Action beats: 0-6s lone dark cloaked figure of C01 stands tiny on ash-covered flagstones before towering vertical chain-hung spiked portcullis; 6-11s molten red-orange mist billows upward outlining colossal horned upper torso of C06 looming directly behind bars; 11-15s camera begins inexorable slow vertical rise into swirling ember darkness. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S37",
+      "succeeding_shot": "S39",
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "Rise steadily upward into gathered blazing darkness",
+      "audio_cues": {
+        "sfx": "Colossal roaring heat haze, taut massive iron chain groaning",
+        "music": "Full somber dark choir + brass reaches awe climax"
+      },
+      "dialogue_lines": [],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S39",
+      "editorial_start_frame": 13680,
+      "editorial_end_frame_exclusive": 14040,
+      "duration_sec": 15,
+      "timecode_in": "09:30",
+      "timecode_out": "09:45",
+      "act": 5,
+      "story_beat": "Definitive announcement: The Devil approaches.",
+      "location_id": "loc_deep_gate",
+      "lighting": "Blazing ember core flaring bright behind iron bars then plunging into shadow",
+      "cast_ids": [
+        "C03",
+        "C06"
+      ],
+      "approved_asset_ids": [
+        "CHR_C06_DEVIL_GATE_MASTER",
+        "CHR_C03_ARCHIVIST_MASTER",
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "28mm f/4",
+        "movement": "Hold towering symmetrical silhouette then fade swiftly to black",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261264,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_deep_gate. Lighting: Blazing ember core flaring bright behind iron bars then plunging into shadow. Camera: 28mm f/4, Hold towering symmetrical silhouette then fade swiftly to black. Subjects: C03 (archivist): 240 cm tall gaunt angular scholar in layered ash-slate vestments over skeletal black-iron harness, carrying curved brass glyph-caliper staff, austere cold demeanor C06 (the Devil): colossal 18-to-24 meter upper torso silhouette of an ancient horned sovereign concealed behind smoke, ash, and a towering spiked wrought-iron portcullis gate suspended on massive vertical chains, molten crimson-orange backlight silhouetting sweeping curved horns and vast shadowed chest Action beats: 0-6s ash streaks past lens as monumental horned crown between massive chains pulses molten crimson; 6-11s low measured authoritative voice of C03 delivers final verdict over rising roar; 11-15s hard breath-hold silence then seamless fade to pure darkness. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S38",
+      "succeeding_shot": "S40",
+      "transition_type": "fade_black",
+      "handoff_note": "Hold absolute black into original title card",
+      "audio_cues": {
+        "sfx": "One colossal iron bar strike + booming sub-bass tail",
+        "music": "Single devastating brass/choir chord cuts cleanly to black"
+      },
+      "dialogue_lines": [
+        {
+          "dialogue_id": "DLG_S39_01",
+          "speaker": "C03",
+          "start_offset_sec": 3.0,
+          "end_offset_sec": 11.0,
+          "text": "The Devil approaches.",
+          "voice_ref_id": "VOICE_C03_ORIGINAL",
+          "emotion": "restrained_grim"
+        }
+      ],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    },
+    {
+      "shot_id": "S40",
+      "editorial_start_frame": 14040,
+      "editorial_end_frame_exclusive": 14400,
+      "duration_sec": 15,
+      "timecode_in": "09:45",
+      "timecode_out": "10:00",
+      "act": 5,
+      "story_beat": "Original title treatment resolving into gameplay ambience",
+      "location_id": "loc_title_transition",
+      "lighting": "Stark obsidian black with restrained molten-iron title relief",
+      "cast_ids": [],
+      "approved_asset_ids": [
+        "ENV_LIMESTONE_WALL_MOD_01"
+      ],
+      "camera": {
+        "lens": "35mm f/4",
+        "movement": "Static lock evolving seamlessly into starting cavern ambush",
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "target_resolution": "3840x2160",
+        "color_profile": "ACEScg_working_Rec709_delivery_preview"
+      },
+      "provider_target": "alfred_video_gen_or_ue5_sequencer",
+      "seed": 20261265,
+      "positive_prompt": "Dark gothic subterranean civilization, eroded stratified charcoal basalt and warm ash-slate limestone, obsidian veins, pitted forged black iron, heavy suspended chains, damp soot-stained ribbed masonry, physically based cinematic lighting with realistic micro-roughness, ember magma orange-red rim light contrasted sparsely against cold desaturated blue-violet Nether fissures, drifting ash, adult mature horror tone, UHD 16:9 photoreal 3D render, original fictional architecture and iconography, zero modern or borrowed symbols. Location: loc_title_transition. Lighting: Stark obsidian black with restrained molten-iron title relief. Camera: 35mm f/4, Static lock evolving seamlessly into starting cavern ambush. Subjects: No foreground principal characters. Action beats: 0-6s sculpted forged-iron title 'DEVIL APPROACHES' emerges briefly through dying crimson ember smoke with zero clutter; 6-11s embers drift down and fade gently; 11-15s sustained wind/chain rumble dissolves directly into starter Dungeon Heart gameplay ambience with zero world-canon jump. Physical contact, scale, material wear, soot, lighting direction, and camera axis remain physically consistent throughout all 15 seconds.",
+      "negative_constraints": "No cartoon or stylized plastic shading, no neon fantasy glow, no real-world religious iconography, no copyrighted or recognizable franchise armor/creatures, no extra limbs or malformed fingers, no floating teeth or horns, no costume swaps, no teleporting or frame flicker, no unrequested text overlays or malformed AI lettering, no burned-in subtitles, no modern hardware.",
+      "first_keyframe_hash": null,
+      "final_keyframe_hash": null,
+      "preceding_shot": "S39",
+      "succeeding_shot": null,
+      "transition_type": "continuous_or_motivated_cut",
+      "handoff_note": "Seamless transition to main menu / Act 1 starting cavern",
+      "audio_cues": {
+        "sfx": "Dying hearth crackle, faint distant mining pick, deep cave wind",
+        "music": "Final resonant contrabass harmonic resolves to game ambient bed"
+      },
+      "dialogue_lines": [],
+      "acceptance_tests": [
+        "exact_360_editorial_frames_24fps",
+        "canonical_anatomy_armor_silhouette_match",
+        "no_flicker_teleport_or_malformed_text",
+        "color_and_lighting_direction_continuity"
+      ],
+      "status": "blocked_awaiting_alfred_and_ue5"
+    }
+  ]
+}

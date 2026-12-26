@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "early_grace_period_sec": 900,
+  "minor_probe_earliest_sec": 480,
+  "max_concurrent_threats": 2,
+  "min_recovery_window_sec": 240,
+  "telegraph_lead_time_sec": 60,
+  "forbid_unbreached_interior_spawns": true,
+  "encounter_types": [
+    {
+      "id": "enc_scout_probe",
+      "min_act": 1,
+      "threat_cost": 10,
+      "target_priority": "perimeter"
+    },
+    {
+      "id": "enc_treasury_raid",
+      "min_act": 2,
+      "threat_cost": 25,
+      "target_priority": "treasury"
+    },
+    {
+      "id": "enc_food_raid",
+      "min_act": 2,
+      "threat_cost": 22,
+      "target_priority": "feed_hall"
+    },
+    {
+      "id": "enc_tunnel_sapper",
+      "min_act": 3,
+      "threat_cost": 35,
+      "target_priority": "fortified_wall"
+    },
+    {
+      "id": "enc_nether_breach",
+      "min_act": 3,
+      "threat_cost": 45,
+      "target_priority": "nearest_chamber"
+    },
+    {
+      "id": "enc_rival_column",
+      "min_act": 4,
+      "threat_cost": 60,
+      "target_priority": "dungeon_heart"
+    },
+    {
+      "id": "enc_siege_boss",
+      "min_act": 5,
+      "threat_cost": 100,
+      "target_priority": "gatehouse"
+    }
+  ]
+}

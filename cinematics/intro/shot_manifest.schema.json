@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Devil Approaches 10-Minute Intro Shot Manifest",
+  "type": "object",
+  "required": [
+    "schema_version", "film_title", "editorial_fps", "total_shots",
+    "editorial_duration_sec", "total_editorial_frames", "delivery_spec", "shots"
+  ],
+  "properties": {
+    "editorial_fps": { "const": 24 },
+    "total_shots": { "const": 40 },
+    "editorial_duration_sec": { "const": 600 },
+    "total_editorial_frames": { "const": 14400 },
+    "shots": {
+      "type": "array",
+      "minItems": 40,
+      "maxItems": 40,
+      "items": {
+        "type": "object",
+        "required": [
+          "shot_id", "editorial_start_frame", "editorial_end_frame_exclusive",
+          "duration_sec", "timecode_in", "timecode_out", "act", "story_beat",
+          "location_id", "lighting", "cast_ids", "approved_asset_ids",
+          "camera", "positive_prompt", "negative_constraints",
+          "first_keyframe_hash", "final_keyframe_hash", "preceding_shot",
+          "succeeding_shot", "transition_type", "audio_cues",
+          "dialogue_lines", "acceptance_tests", "status"
+        ]
+      }
+    }
+  }
+}

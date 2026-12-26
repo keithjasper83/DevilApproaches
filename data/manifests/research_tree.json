@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0.0",
+  "branches": [
+    "excavation",
+    "agriculture",
+    "economy",
+    "fortification",
+    "tactical_doctrine",
+    "forbidden_knowledge",
+    "creature_development"
+  ],
+  "nodes": [
+    {
+      "id": "res_deep_excavation",
+      "branch": "excavation",
+      "knowledge_cost": 120,
+      "prerequisites": []
+    },
+    {
+      "id": "res_masonry_i",
+      "branch": "fortification",
+      "knowledge_cost": 160,
+      "prerequisites": []
+    },
+    {
+      "id": "res_fungal_husbandry",
+      "branch": "agriculture",
+      "knowledge_cost": 140,
+      "prerequisites": []
+    },
+    {
+      "id": "res_ledger_accounting",
+      "branch": "economy",
+      "knowledge_cost": 130,
+      "prerequisites": []
+    },
+    {
+      "id": "res_tunnel_optics",
+      "branch": "excavation",
+      "knowledge_cost": 200,
+      "prerequisites": [
+        "res_deep_excavation"
+      ]
+    },
+    {
+      "id": "res_shield_doctrine",
+      "branch": "tactical_doctrine",
+      "knowledge_cost": 210,
+      "prerequisites": [
+        "res_masonry_i"
+      ]
+    },
+    {
+      "id": "res_ironwork_ii",
+      "branch": "economy",
+      "knowledge_cost": 260,
+      "prerequisites": [
+        "res_ledger_accounting",
+        "res_deep_excavation"
+      ]
+    },
+    {
+      "id": "res_creature_curricula",
+      "branch": "creature_development",
+      "knowledge_cost": 240,
+      "prerequisites": [
+        "res_fungal_husbandry",
+        "res_ledger_accounting"
+      ]
+    },
+    {
+      "id": "res_ritual_engraving",
+      "branch": "forbidden_knowledge",
+      "knowledge_cost": 320,
+      "prerequisites": [
+        "res_masonry_i"
+      ]
+    },
+    {
+      "id": "res_forbidden_seals",
+      "branch": "forbidden_knowledge",
+      "knowledge_cost": 420,
+      "prerequisites": [
+        "res_ritual_engraving"
+      ]
+    },
+    {
+      "id": "res_sovereign_architecture",
+      "branch": "fortification",
+      "knowledge_cost": 520,
+      "prerequisites": [
+        "res_ironwork_ii",
+        "res_ritual_engraving"
+      ]
+    },
+    {
+      "id": "res_apex_engineering",
+      "branch": "economy",
+      "knowledge_cost": 680,
+      "prerequisites": [
+        "res_sovereign_architecture",
+        "res_creature_curricula"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Devil Approaches Room Catalog (Levels 0-10)",
+  "type": "object",
+  "required": ["schema_version", "tile_size_cm", "max_level", "rooms"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "tile_size_cm": { "type": "integer", "minimum": 100 },
+    "max_level": { "type": "integer", "const": 10 },
+    "rooms": {
+      "type": "array",
+      "minItems": 15,
+      "items": {
+        "type": "object",
+        "required": ["room_id", "display_name", "purpose", "min_tiles", "protected", "levels"],
+        "properties": {
+          "room_id": { "type": "string" },
+          "display_name": { "type": "string" },
+          "purpose": { "type": "string" },
+          "min_tiles": { "type": "integer", "minimum": 1 },
+          "protected": { "type": "boolean" },
+          "levels": {
+            "type": "array",
+            "minItems": 11,
+            "maxItems": 11,
+            "items": {
+              "type": "object",
+              "required": [
+                "level", "visual_stage", "silhouette_kit", "material_tier",
+                "prerequisite_research", "upgrade_cost_milli", "upgrade_duration_sec",
+                "staff_required", "capacity_per_tile", "throughput_multiplier",
+                "maintenance_gold_per_cycle", "functional_unlock", "damage_behavior", "sfx_vfx_profile"
+              ],
+              "properties": {
+                "level": { "type": "integer", "minimum": 0, "maximum": 10 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

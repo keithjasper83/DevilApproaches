@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Devil Approaches Inference Job Record",
+  "type": "object",
+  "required": [
+    "job_id", "asset_id", "workstream", "priority", "state",
+    "attempts", "dependencies", "input_hash", "provider",
+    "model_version", "seed", "license", "output_hash",
+    "failure_category", "qa_result", "compute_seconds", "cost_usd"
+  ],
+  "properties": {
+    "state": { "enum": ["queued", "blocked", "running", "reviewing", "retryable", "failed", "completed", "accepted"] },
+    "failure_category": {
+      "enum": [
+        null,
+        "geometry_divergence",
+        "invalid_reconstruction",
+        "texture_artifacts",
+        "style_drift",
+        "rig_failure",
+        "animation_defect",
+        "cinematic_discontinuity",
+        "provider_error",
+        "resource_exhaustion",
+        "build_test_regression"
+      ]
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "scale": "milli_units_1000",
+  "resources": [
+    {
+      "id": "gold",
+      "category": "currency",
+      "default_cap_milli": 5000000,
+      "storable_in": [
+        "treasury"
+      ]
+    },
+    {
+      "id": "stone",
+      "category": "construction",
+      "default_cap_milli": 2000000,
+      "storable_in": [
+        "stockpile"
+      ]
+    },
+    {
+      "id": "ore",
+      "category": "industrial",
+      "default_cap_milli": 1000000,
+      "storable_in": [
+        "stockpile",
+        "forge"
+      ]
+    },
+    {
+      "id": "fungal_timber",
+      "category": "organic",
+      "default_cap_milli": 1000000,
+      "storable_in": [
+        "stockpile"
+      ]
+    },
+    {
+      "id": "food",
+      "category": "sustenance",
+      "default_cap_milli": 800000,
+      "storable_in": [
+        "feed_hall",
+        "stockpile"
+      ]
+    },
+    {
+      "id": "water",
+      "category": "sustenance",
+      "default_cap_milli": 800000,
+      "storable_in": [
+        "feed_hall",
+        "animal_pen"
+      ]
+    },
+    {
+      "id": "arcane_essence",
+      "category": "arcane",
+      "default_cap_milli": 400000,
+      "storable_in": [
+        "ritual_chamber",
+        "archive"
+      ]
+    },
+    {
+      "id": "knowledge",
+      "category": "research",
+      "default_cap_milli": -1,
+      "storable_in": [
+        "archive"
+      ]
+    }
+  ]
+}
