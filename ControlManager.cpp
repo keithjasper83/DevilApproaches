@@ -71,6 +71,7 @@ sf::Vector2f ControlManager::getControllerMovement(unsigned int joystickId)
         // Get the position of the left joystick
         float x = sf::Joystick::getAxisPosition(joystickId, sf::Joystick::X);
         float y = sf::Joystick::getAxisPosition(joystickId, sf::Joystick::Y);
+
         // Apply deadzone to avoid slight drift
         const float deadzone = 5.f;
         if (std::abs(x) < deadzone)
@@ -78,14 +79,16 @@ sf::Vector2f ControlManager::getControllerMovement(unsigned int joystickId)
         if (std::abs(y) < deadzone)
             y = 0.f;
 
-        float speed = 1.0f;
+        //  Normalize the values to get movement direction
+        sf::Vector2f movement(x / 100.f, y / 100.f);
+
         if (shifting(joystickId))
         {
-            speed = 0.5f;
+            movement.x *= 0.5f;
+            movement.y *= 0.5f;
         }
 
-        //  Normalize the values to get movement direction and apply speed
-        return sf::Vector2f((x / 100.f) * speed, (y / 100.f) * speed);
+        return movement;
     }
     // Return zero movement if the joystick is not connected
     return sf::Vector2f(0.f, 0.f);
@@ -96,7 +99,7 @@ bool ControlManager::shouldExitGame(unsigned int joystickId)
     // Check if the joystick is connected
     if (sf::Joystick::isConnected(joystickId))
     {
-        // Check if the exit button is pressed
+        // Check if the button is pressed (Start Key on xbox controller)
         return sf::Joystick::isButtonPressed(joystickId, ControllerButton::ButtonExit);
     }
     // Return false if the joystick is not connected
@@ -109,7 +112,7 @@ bool ControlManager::shouldResetGame(unsigned int joystickId)
     // Check if the joystick is connected
     if (sf::Joystick::isConnected(joystickId))
     {
-        // Check if the reset button is pressed
+        // Check if the button is pressed (Select Key on xbox controller)
         return sf::Joystick::isButtonPressed(joystickId, ControllerButton::ButtonReset);
     }
     // Return false if the joystick is not connected
