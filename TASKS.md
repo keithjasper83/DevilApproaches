@@ -2,12 +2,12 @@
 
 ## Phase 1: Technical Foundation
 - [x] Map and Tile System (Digging)
-- [ ] Claiming/Ownership
-- [ ] 3 Room Types
-- [ ] Multi-resource Economy
-- [ ] 2 Unit Types with AI needs/jobs
-- [ ] Combat
-- [ ] 1 Enemy AI
+- [x] Claiming/Ownership
+- [x] 3 Room Types
+- [x] Multi-resource Economy
+- [x] 2 Unit Types with AI needs/jobs
+- [x] Combat
+- [x] 1 Enemy AI
 - [ ] Save/Load
 - [ ] UI
 - [ ] Docs/Tests Update

@@ -7,3 +7,35 @@
 - Implemented `Level::dig` to modify tile states in the game world.
 - Implemented rendering logic for the tile grid in `Level::draw`.
 - Added `test_map.cpp` to the test suite and updated `run_tests.sh`.
+- Introduced `Faction` enum (`Neutral`, `Player`, `Enemy1`) to represent ownership domains.
+- Implemented `Level::claimTile` to assign ownership.
+- Updated `Level::draw` to overlay faction-colored squares on claimed tiles.
+- Added tile claiming unit tests to `tests/test_map.cpp`.
+- Introduced `RoomType` enum and `Room` struct in `Room.h` and `Room.cpp`.
+- Extended `Level` class to support a `roomGrid` mapping.
+- Implemented `Level::buildRoom` enforcing that rooms can only be built on empty, player-claimed tiles.
+- Updated `Level::draw` to render rooms with specific colors layered over the grid.
+- Added room placement unit tests in `tests/test_map.cpp` and updated `run_tests.sh`.
+- Created `CONTENT_SCHEMA.md` to document data structures.
+- Introduced `Economy` class and `ResourceType` enum (`Ore`, `Essence`, `Influence`).
+- Added capacity and balance tracking to `Economy`.
+- Integrated `Economy` into the `Player` class.
+- Updated `Level::dig` to return a success boolean.
+- Added unit tests for economy mechanics in `tests/test_economy.cpp`.
+- Introduced `UnitType`, `JobType` enums and `Unit` class.
+- Added basic state tracking (Morale, Jobs) for `Unit`.
+- Integrated `Unit` array into `Level` and added naive wandering logic in `updateUnits`.
+- Added unit rendering as distinct `sf::CircleShape` primitives.
+- Added unit tests to verify logic and clamping in `tests/test_unit.cpp`.
+- Added combat stats (`hp`, `maxHp`, `attackDamage`) to `Unit` class.
+- Implemented `takeDamage` and `isDead` methods.
+- Integrated a discrete proximity-based combat simulation in `Level::updateUnits`.
+- Added `tests/test_combat.cpp` to verify combat models and boundary conditions.
+- Refactored O(N^2) combat loop to a scalable spatial partitioning grid mapping units to tile indices.
+- Introduced `UnitType::Ranger`, `attackRange`, and `attackCooldown` logic to `Unit` class.
+- Created `Projectile` struct and implemented `Level::updateProjectiles` with collision logic mapped against the spatial grid.
+- Added rendering for `Projectile` in `Level::draw`.
+- Addressed documented risks and updated tests/docs to reflect performance and ranged combat upgrades.
+- Added `AIPlayer` class to handle basic opponent logic (expanding territory, building rooms).
+- Instantiated `AIPlayer` in the main game loop inside `GameManager`.
+- Added AI mechanics tests to `tests/test_ai.cpp`.
