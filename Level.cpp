@@ -1,7 +1,6 @@
 #include "Level.h"
 #include <cmath>
 #include <algorithm>
-#include <cstdlib>
 
 Level::Level(float width, float height) : size(width, height)
 {
@@ -273,19 +272,14 @@ void Level::draw(sf::RenderWindow &window)
 
     sf::RectangleShape tileShape(sf::Vector2f(tileSize, tileSize));
 
-    // Create an inner shape to represent ownership/faction claiming
-    const float claimMargin = 4.0f;
-    sf::RectangleShape claimShape(sf::Vector2f(tileSize - 2 * claimMargin, tileSize - 2 * claimMargin));
+    sf::View view = window.getView();
+    sf::Vector2f center = view.getCenter();
+    sf::Vector2f size = view.getSize();
 
-    // Create an inner shape to represent rooms
-    const float roomMargin = 8.0f;
-    sf::RectangleShape roomShape(sf::Vector2f(tileSize - 2 * roomMargin, tileSize - 2 * roomMargin));
-
-    // Drawing all tiles for now, as mock headers lack view getter methods
-    int startX = 0;
-    int startY = 0;
-    int endX = gridWidth;
-    int endY = gridHeight;
+    int startX = std::max(0, static_cast<int>((center.x - size.x / 2) / tileSize));
+    int startY = std::max(0, static_cast<int>((center.y - size.y / 2) / tileSize));
+    int endX = std::min(gridWidth, static_cast<int>((center.x + size.x / 2) / tileSize) + 1);
+    int endY = std::min(gridHeight, static_cast<int>((center.y + size.y / 2) / tileSize) + 1);
 
     for (int y = startY; y < endY; ++y)
     {
