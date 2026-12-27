@@ -1,18 +1,13 @@
-#!/bin/bash
-g++ -o test_player tests/test_player.cpp Player.cpp Level.cpp -I.
-if [ $? -eq 0 ]; then
-    ./test_player
-    rm test_player
-else
-    echo "test_player compilation failed"
-    exit 1
-fi
+#!/usr/bin/env bash
+set -euo pipefail
 
-g++ -o test_map tests/test_map.cpp Level.cpp -I.
-if [ $? -eq 0 ]; then
-    ./test_map
-    rm test_map
-else
-    echo "test_map compilation failed"
-    exit 1
-fi
+cd "$(dirname "$0")"
+build_dir=$(mktemp -d)
+trap 'rm -rf -- "$build_dir"' EXIT
+
+compiler=${CXX:-g++}
+"$compiler" -I. -o "$build_dir/test_player" tests/test_player.cpp Player.cpp Level.cpp
+"$build_dir/test_player"
+
+"$compiler" -I. -o "$build_dir/test_map" tests/test_map.cpp Level.cpp
+"$build_dir/test_map"
