@@ -11,7 +11,7 @@ struct Reservation {
     FixedMilli amount = 0;
 };
 
-class Economy {
+class DEVILCORE_API Economy {
 public:
     Economy();
 

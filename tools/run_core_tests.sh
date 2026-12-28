@@ -6,7 +6,7 @@ CORE_PRIV="unreal/DevilApproaches/Source/DevilCore/Private/Core"
 TEST_SRC="unreal/DevilApproaches/Tests/DevilCoreTests.cpp"
 
 # Compile pure DevilCore modules under strict -Wall -Wextra -Werror
-for src in WorldGrid Economy RoomGraph Creature EncounterDirector SaveSerializer; do
+for src in WorldGrid Economy RoomGraph Creature RosterUtils EncounterDirector SaveSerializer Pathfinder JobScheduler PenSimulation CampaignSim; do
     g++ -std=c++20 -O2 -Wall -Wextra -Werror -I"$CORE_PUB" -c "$CORE_PRIV/$src.cpp" -o "/tmp/dc_$src.o"
 done
 

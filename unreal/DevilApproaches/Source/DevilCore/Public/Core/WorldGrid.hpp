@@ -15,6 +15,7 @@ struct CellState {
     uint16_t condition = 1000; // 0..1000
     int32_t reserve = 0;       // finite extractable units
     Hazard hazard = Hazard::None;
+    uint8_t wallLevel = 0;     // 0 = unfortified, 1..10 = fortified wall stage
 };
 
 struct WorldGenReport {
@@ -25,7 +26,7 @@ struct WorldGenReport {
     int32_t reachableWaterCells = 0;
 };
 
-class WorldGrid {
+class DEVILCORE_API WorldGrid {
 public:
     WorldGrid(int32_t width, int32_t height, int32_t tileSizeCm = kDefaultTileSizeCm);
 
@@ -45,13 +46,18 @@ public:
     RoomId getRoomId(int32_t x, int32_t y) const noexcept;
     void setRoomId(int32_t x, int32_t y, RoomId roomId);
 
+    Visibility getVisibility(int32_t x, int32_t y) const noexcept;
+    void revealRadius(int32_t cx, int32_t cy, int32_t radius);
+
     const CellState* getCell(int32_t x, int32_t y) const noexcept;
+    void setCell(int32_t x, int32_t y, const CellState& cell);
 
     // Domain rules (legacy-equivalent dig & claim semantics)
     bool digTile(int32_t x, int32_t y, int32_t* outExtractedReserve = nullptr);
     bool digWorldCm(float worldXCm, float worldYCm, int32_t* outExtractedReserve = nullptr);
     bool claimTile(int32_t x, int32_t y, FactionId faction, bool requireAdjacency = true);
     bool fortifyTile(int32_t x, int32_t y, FactionId faction);
+    bool upgradeWallTile(int32_t x, int32_t y, FactionId faction);
 
     // Dirty chunk tracking
     std::set<ChunkCoord> consumeDirtyChunks();

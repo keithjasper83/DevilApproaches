@@ -1,0 +1,8 @@
+{
+	"BuildId": "61469031",
+	"Modules": 
+	{
+		"DevilApproaches": "UnrealEditor-DevilApproaches.dll",
+		"DevilCore": "UnrealEditor-DevilCore.dll"
+	}
+}

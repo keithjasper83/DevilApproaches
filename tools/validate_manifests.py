@@ -78,8 +78,8 @@ def main() -> None:
     # 3. Creatures
     creatures_doc = json.loads((MANIFESTS / "creatures.json").read_text())
     recruitable = [c for c in creatures_doc["species"] if c["recruitable"]]
-    if len(recruitable) < 6:
-        fail(f"Expected >= 6 recruitable species, got {len(recruitable)}")
+    if len(recruitable) < 15:
+        fail(f"Expected >= 15 recruitable species, got {len(recruitable)}")
     for c in recruitable:
         pr = c["progression_routes"]
         if not pr["individual_stat_growth"] or pr["research_unlock"] not in research_ids:
@@ -87,6 +87,77 @@ def main() -> None:
         for stat, val in c["base_stats"].items():
             if stat in c["stat_ceilings"] and val > c["stat_ceilings"][stat]:
                 fail(f"{c['species_id']}.{stat} base exceeds ceiling")
+
+    # 3b. Unit Portraits manifest & mirrored UFS stage copy
+    portraits_path = MANIFESTS / "unit_portraits.json"
+    if not portraits_path.is_file():
+        fail(f"Missing {portraits_path}")
+    portraits_raw = portraits_path.read_text(encoding="utf-8")
+    portraits_doc = json.loads(portraits_raw)
+    units = portraits_doc.get("units", [])
+    if len(units) < 15:
+        fail(f"Expected >= 15 unit_portraits entries, got {len(units)}")
+
+    held_tokens = ("CHR_C06_DEVIL_GATE_MASTER", "C06_DEVIL_GATE", "CIN_INTRO_S39_KF")
+    cleared_rigs = {
+        "CHR_C02_COMMANDER_MASTER",
+        "CHR_C03_ARCHIVIST_MASTER",
+        "CHR_C04_OVERSEER_MASTER",
+        "CHR_C05_ENVOY_MASTER",
+    }
+    recruitable_ids = {c["species_id"] for c in recruitable}
+    seen_species_ids = set()
+    seen_enums = set()
+    seen_tokens = set()
+    seen_assets = set()
+    req_fields = (
+        "species_id", "species_enum", "spawn_token", "display_name", "short_label",
+        "role", "hotkey_badge", "hire_cost_gold", "move_speed_working_cm",
+        "move_speed_idle_cm", "target_height_cm", "combat_defender",
+        "rig_archetype", "rig_folder", "accent_color", "ring_template",
+        "breakout_fx_style", "portrait_asset", "inner_asset", "ring_asset",
+        "breakout_asset", "frame_cols", "frame_rows", "fps", "breakout_margin_pct",
+    )
+    for u in units:
+        for f in req_fields:
+            if f not in u:
+                fail(f"unit_portraits entry {u.get('species_id')} missing field '{f}'")
+        sid = u["species_id"]
+        if sid not in recruitable_ids:
+            fail(f"unit_portraits species_id '{sid}' not found among recruitable species in creatures.json")
+        if sid in seen_species_ids:
+            fail(f"Duplicate species_id '{sid}' in unit_portraits.json")
+        seen_species_ids.add(sid)
+        enum_val = u["species_enum"]
+        if not isinstance(enum_val, int) or enum_val in seen_enums:
+            fail(f"Invalid or duplicate species_enum '{enum_val}' in unit_portraits.json")
+        seen_enums.add(enum_val)
+        tok = u["spawn_token"]
+        if not tok or tok in seen_tokens:
+            fail(f"Invalid or duplicate spawn_token '{tok}' in unit_portraits.json")
+        seen_tokens.add(tok)
+        if u["rig_folder"] not in cleared_rigs:
+            fail(f"unit_portraits '{sid}' uses un-cleared rig_folder '{u['rig_folder']}'")
+        for k in ("portrait_asset", "inner_asset", "ring_asset", "breakout_asset"):
+            av = u[k]
+            if av in seen_assets:
+                fail(f"Duplicate asset name '{av}' in unit_portraits.json")
+            seen_assets.add(av)
+        if sid == "sp_ironclad" and u["portrait_asset"] != "ICO_ANIM_Unit_Brute":
+            fail("sp_ironclad must preserve portrait_asset == 'ICO_ANIM_Unit_Brute'")
+        serialized_u = json.dumps(u).upper()
+        for h in held_tokens:
+            if h in serialized_u:
+                fail(f"Provenance hold violation '{h}' in unit_portraits.json entry '{sid}'")
+    if len(seen_species_ids) != len(recruitable_ids):
+        missing = sorted(recruitable_ids - seen_species_ids)
+        fail(f"unit_portraits.json missing recruitable species: {missing}")
+
+    ufs_portraits_path = ROOT / "unreal" / "DevilApproaches" / "Content" / "DevilApproaches" / "Data" / "unit_portraits.json"
+    if not ufs_portraits_path.is_file():
+        fail(f"Missing mirrored UFS stage copy at {ufs_portraits_path}")
+    if json.loads(ufs_portraits_path.read_text(encoding="utf-8")) != portraits_doc:
+        fail(f"Mirrored {ufs_portraits_path} is out of sync with {portraits_path}")
 
     # 4. Encounters & Campaign
     enc = json.loads((MANIFESTS / "encounters.json").read_text())

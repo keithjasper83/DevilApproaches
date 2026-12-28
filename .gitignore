@@ -367,3 +367,6 @@ test_economy
 test_unit
 test_combat
 test_ai
+
+# UnrealBuildTool compilation database contains local engine and compiler paths.
+/compile_commands.json

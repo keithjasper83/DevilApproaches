@@ -206,4 +206,9 @@ bool RoomGraph::verifyInvariants() const {
     return true;
 }
 
+void RoomGraph::restoreState(const std::map<RoomId, RoomInstance>& rooms, RoomId nextRoomId) {
+    rooms_ = rooms;
+    nextRoomId_ = (nextRoomId == 0) ? 1 : nextRoomId;
+}
+
 } // namespace devil::core

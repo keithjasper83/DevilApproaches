@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "wall_upgrade_base_seconds_lv1": 60.0,
+  "wall_upgrade_base_seconds_lv10": 600.0,
+  "shared_work_rate_coeff": 0.33,
+  "delver_gold_capacity_lv1": 100,
+  "delver_gold_capacity_lv10": 2000,
+  "delver_capacity_curve_exponent": 1.35,
+  "gold_delivery_xp": 1,
+  "xp_lv9_to_10_target": 100000
+}

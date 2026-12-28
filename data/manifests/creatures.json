@@ -257,6 +257,379 @@
       }
     },
     {
+      "species_id": "sp_deep_sapper",
+      "display_name": "Deep Sapper",
+      "role": "demolition_worker",
+      "recruitable": true,
+      "height_cm": 176,
+      "diet": "fungal_omnivore",
+      "wage_gold_per_cycle_milli": 75000,
+      "progression_routes": {
+        "xp_sources": [
+          "meaningful_work",
+          "combat",
+          "discovery",
+          "study"
+        ],
+        "training_room": "training_chamber",
+        "education_room": "archive",
+        "research_unlock": "res_deep_excavation",
+        "individual_stat_growth": true
+      },
+      "base_stats": {
+        "hp": 95,
+        "strength": 12,
+        "endurance": 13,
+        "agility": 12,
+        "perception": 14,
+        "intellect": 11,
+        "resilience": 11,
+        "digging": 16,
+        "hauling": 12,
+        "crafting": 15,
+        "research": 7,
+        "combat": 12
+      },
+      "stat_ceilings": {
+        "hp": 215,
+        "digging": 38,
+        "crafting": 36,
+        "combat": 28
+      }
+    },
+    {
+      "species_id": "sp_runesmith",
+      "display_name": "Runesmith",
+      "role": "forge_artificer",
+      "recruitable": true,
+      "height_cm": 186,
+      "diet": "meat_ration",
+      "wage_gold_per_cycle_milli": 120000,
+      "progression_routes": {
+        "xp_sources": [
+          "meaningful_work",
+          "combat",
+          "discovery",
+          "study"
+        ],
+        "training_room": "training_chamber",
+        "education_room": "archive",
+        "research_unlock": "res_ironwork_ii",
+        "individual_stat_growth": true
+      },
+      "base_stats": {
+        "hp": 155,
+        "strength": 16,
+        "endurance": 16,
+        "agility": 8,
+        "perception": 12,
+        "intellect": 15,
+        "resilience": 16,
+        "digging": 8,
+        "hauling": 12,
+        "crafting": 20,
+        "research": 14,
+        "combat": 15
+      },
+      "stat_ceilings": {
+        "hp": 340,
+        "strength": 36,
+        "crafting": 46,
+        "research": 32,
+        "combat": 34
+      }
+    },
+    {
+      "species_id": "sp_blight_alchemist",
+      "display_name": "Blight Alchemist",
+      "role": "alchemical_support",
+      "recruitable": true,
+      "height_cm": 182,
+      "diet": "fungal_delicacy",
+      "wage_gold_per_cycle_milli": 115000,
+      "progression_routes": {
+        "xp_sources": [
+          "meaningful_work",
+          "combat",
+          "discovery",
+          "study"
+        ],
+        "training_room": "training_chamber",
+        "education_room": "archive",
+        "research_unlock": "res_fungal_husbandry",
+        "individual_stat_growth": true
+      },
+      "base_stats": {
+        "hp": 100,
+        "strength": 8,
+        "endurance": 10,
+        "agility": 12,
+        "perception": 15,
+        "intellect": 18,
+        "resilience": 12,
+        "digging": 4,
+        "hauling": 8,
+        "crafting": 16,
+        "research": 18,
+        "combat": 13
+      },
+      "stat_ceilings": {
+        "hp": 220,
+        "intellect": 42,
+        "crafting": 38,
+        "research": 42,
+        "combat": 30
+      }
+    },
+    {
+      "species_id": "sp_crypt_warden",
+      "display_name": "Crypt Warden",
+      "role": "bastion_sentinel",
+      "recruitable": true,
+      "height_cm": 196,
+      "diet": "meat_ration",
+      "wage_gold_per_cycle_milli": 140000,
+      "progression_routes": {
+        "xp_sources": [
+          "meaningful_work",
+          "combat",
+          "discovery",
+          "study"
+        ],
+        "training_room": "training_chamber",
+        "education_room": "archive",
+        "research_unlock": "res_shield_doctrine",
+        "individual_stat_growth": true
+      },
+      "base_stats": {
+        "hp": 220,
+        "strength": 17,
+        "endurance": 20,
+        "agility": 7,
+        "perception": 11,
+        "intellect": 11,
+        "resilience": 20,
+        "digging": 4,
+        "hauling": 10,
+        "crafting": 8,
+        "research": 6,
+        "combat": 19
+      },
+      "stat_ceilings": {
+        "hp": 480,
+        "endurance": 45,
+        "resilience": 44,
+        "combat": 42
+      }
+    },
+    {
+      "species_id": "sp_hound_master",
+      "display_name": "Hound Master",
+      "role": "beast_handler",
+      "recruitable": true,
+      "height_cm": 184,
+      "diet": "meat_fungal",
+      "wage_gold_per_cycle_milli": 95000,
+      "progression_routes": {
+        "xp_sources": [
+          "meaningful_work",
+          "combat",
+          "discovery",
+          "study"
+        ],
+        "training_room": "training_chamber",
+        "education_room": "archive",
+        "research_unlock": "res_creature_curricula",
+        "individual_stat_growth": true
+      },
+      "base_stats": {
+        "hp": 125,
+        "strength": 13,
+        "endurance": 13,
+        "agility": 16,
+        "perception": 18,
+        "intellect": 10,
+        "resilience": 12,
+        "digging": 6,
+        "hauling": 11,
+        "crafting": 8,
+        "research": 5,
+        "combat": 16
+      },
+      "stat_ceilings": {
+        "hp": 275,
+        "agility": 36,
+        "perception": 42,
+        "combat": 36
+      }
+    },
+    {
+      "species_id": "sp_veil_weaver",
+      "display_name": "Veil Weaver",
+      "role": "nether_arcanist",
+      "recruitable": true,
+      "height_cm": 188,
+      "diet": "fungal_delicacy",
+      "wage_gold_per_cycle_milli": 135000,
+      "progression_routes": {
+        "xp_sources": [
+          "meaningful_work",
+          "combat",
+          "discovery",
+          "study"
+        ],
+        "training_room": "training_chamber",
+        "education_room": "archive",
+        "research_unlock": "res_forbidden_seals",
+        "individual_stat_growth": true
+      },
+      "base_stats": {
+        "hp": 95,
+        "strength": 7,
+        "endurance": 9,
+        "agility": 13,
+        "perception": 16,
+        "intellect": 20,
+        "resilience": 13,
+        "digging": 2,
+        "hauling": 5,
+        "crafting": 13,
+        "research": 19,
+        "combat": 14
+      },
+      "stat_ceilings": {
+        "hp": 205,
+        "intellect": 45,
+        "research": 44,
+        "combat": 32
+      }
+    },
+    {
+      "species_id": "sp_iron_pionier",
+      "display_name": "Iron Pionier",
+      "role": "siege_engineer",
+      "recruitable": true,
+      "height_cm": 180,
+      "diet": "fungal_omnivore",
+      "wage_gold_per_cycle_milli": 90000,
+      "progression_routes": {
+        "xp_sources": [
+          "meaningful_work",
+          "combat",
+          "discovery",
+          "study"
+        ],
+        "training_room": "training_chamber",
+        "education_room": "archive",
+        "research_unlock": "res_masonry_i",
+        "individual_stat_growth": true
+      },
+      "base_stats": {
+        "hp": 135,
+        "strength": 15,
+        "endurance": 15,
+        "agility": 9,
+        "perception": 12,
+        "intellect": 11,
+        "resilience": 15,
+        "digging": 19,
+        "hauling": 15,
+        "crafting": 16,
+        "research": 6,
+        "combat": 13
+      },
+      "stat_ceilings": {
+        "hp": 300,
+        "digging": 42,
+        "hauling": 34,
+        "crafting": 36,
+        "combat": 30
+      }
+    },
+    {
+      "species_id": "sp_omen_seer",
+      "display_name": "Omen Seer",
+      "role": "ritual_augur",
+      "recruitable": true,
+      "height_cm": 186,
+      "diet": "fungal_delicacy",
+      "wage_gold_per_cycle_milli": 125000,
+      "progression_routes": {
+        "xp_sources": [
+          "meaningful_work",
+          "combat",
+          "discovery",
+          "study"
+        ],
+        "training_room": "training_chamber",
+        "education_room": "archive",
+        "research_unlock": "res_ritual_engraving",
+        "individual_stat_growth": true
+      },
+      "base_stats": {
+        "hp": 105,
+        "strength": 8,
+        "endurance": 10,
+        "agility": 11,
+        "perception": 20,
+        "intellect": 19,
+        "resilience": 14,
+        "digging": 2,
+        "hauling": 6,
+        "crafting": 11,
+        "research": 20,
+        "combat": 12
+      },
+      "stat_ceilings": {
+        "hp": 230,
+        "perception": 46,
+        "intellect": 44,
+        "research": 46,
+        "combat": 28
+      }
+    },
+    {
+      "species_id": "sp_pyre_executioner",
+      "display_name": "Pyre Executioner",
+      "role": "shock_executioner",
+      "recruitable": true,
+      "height_cm": 198,
+      "diet": "prime_meat",
+      "wage_gold_per_cycle_milli": 170000,
+      "progression_routes": {
+        "xp_sources": [
+          "meaningful_work",
+          "combat",
+          "discovery",
+          "study"
+        ],
+        "training_room": "training_chamber",
+        "education_room": "archive",
+        "research_unlock": "res_apex_engineering",
+        "individual_stat_growth": true
+      },
+      "base_stats": {
+        "hp": 235,
+        "strength": 21,
+        "endurance": 18,
+        "agility": 11,
+        "perception": 13,
+        "intellect": 10,
+        "resilience": 17,
+        "digging": 4,
+        "hauling": 9,
+        "crafting": 9,
+        "research": 4,
+        "combat": 24
+      },
+      "stat_ceilings": {
+        "hp": 500,
+        "strength": 46,
+        "resilience": 38,
+        "combat": 48
+      }
+    },
+    {
       "species_id": "lv_blind_hog",
       "display_name": "Chasm Shote",
       "role": "livestock",

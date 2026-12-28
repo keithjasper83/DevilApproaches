@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Devil Approaches — Gothic UI Style Sheet &amp; Design System</title>
+<style>
+  :root {
+    --obsidian: #08090C;
+    --obsidian-deep: #040507;
+    --obsidian-card: #0F1117;
+    --iron-trim: #333640;
+    --iron-hi: #555866;
+    --ember: #F27324;
+    --gold: #F2C74D;
+    --crimson: #B81D18;
+    --crimson-bright: #E2362C;
+    --ivory: #EDE8DE;
+    --muted: #A8A39E;
+    --arcane: #579EFA;
+    --moss: #5CD157;
+    --font-display: "Cinzel", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --font-ui: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+    --font-mono: "Cascadia Code", "Consolas", monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at 50% 0%, #141722 0%, var(--obsidian-deep) 70%);
+    color: var(--ivory);
+    font-family: var(--font-ui);
+    line-height: 1.45;
+  }
+
+  .page-wrap {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 28px 28px 72px;
+  }
+
+  header.hero {
+    border: 1px solid var(--iron-trim);
+    background: linear-gradient(180deg, rgba(22, 24, 34, 0.96), rgba(8, 9, 12, 0.98)),
+                url('./assets/UI_Panel_Frame.png') center/100% 100% no-repeat;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    position: relative;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.75);
+  }
+  header.hero::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -22px; height: 24px;
+    background: url('./assets/UI_BloodPool_Divider.png') repeat-x top left / 512px 24px;
+    pointer-events: none;
+    opacity: 0.9;
+  }
+  .hero-kicker {
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ember);
+    font-weight: 700;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 3vw, 38px);
+    letter-spacing: 0.06em;
+    margin: 6px 0 8px;
+    color: var(--gold);
+    text-shadow: 0 2px 10px rgba(242, 199, 77, 0.22);
+  }
+  .hero-sub {
+    color: var(--muted);
+    max-width: 900px;
+    margin: 0;
+    font-size: 14px;
+  }
+
+  section.block {
+    margin-top: 38px;
+    background: rgba(11, 13, 19, 0.92);
+    border: 1px solid var(--iron-trim);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 12px 32px rgba(0,0,0,0.55);
+    padding: 22px 24px 26px;
+  }
+  section.block h2 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    letter-spacing: 0.07em;
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--iron-trim);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  section.block h2 span.tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* 1. Palette */
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+  }
+  .swatch {
+    background: var(--obsidian-card);
+    border: 1px solid var(--iron-trim);
+    padding: 10px;
+  }
+  .swatch-color {
+    height: 44px;
+    border: 1px solid rgba(255,255,255,0.12);
+    margin-bottom: 8px;
+  }
+  .swatch-name { font-weight: 700; font-size: 13px; color: var(--ivory); }
+  .swatch-hex { font-family: var(--font-mono); font-size: 12px; color: var(--gold); }
+  .swatch-role { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+  /* 2. Typography */
+  .typo-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 20px;
+  }
+  .typo-sample {
+    background: var(--obsidian-deep);
+    border: 1px solid var(--iron-trim);
+    padding: 16px 18px;
+  }
+  .typo-row { padding: 8px 0; border-bottom: 1px dashed rgba(255,255,255,0.08); }
+  .typo-row:last-child { border-bottom: none; }
+  .typo-meta { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+  /* 3. Chrome & Buttons */
+  .chrome-row {
+    display: grid;
+    grid-template-columns: 280px 1fr 140px;
+    gap: 18px;
+    align-items: center;
+  }
+  .panel-preview {
+    height: 220px;
+    background: url('./assets/UI_Panel_Frame.png') center/100% 100% no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+  }
+  .btn-stack { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .g-btn {
+    width: 220px;
+    height: 54px;
+    border: none;
+    background: url('./assets/UI_Button_Normal.png') center/100% 100% no-repeat;
+    color: var(--ivory);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: transform 0.08s ease;
+  }
+  .g-btn:hover, .g-btn.demo-hover {
+    background-image: url('./assets/UI_Button_Hover.png');
+    color: var(--gold);
+  }
+  .g-btn:active, .g-btn.demo-active {
+    background-image: url('./assets/UI_Button_Active.png');
+    color: #FFF4D2;
+    transform: translateY(1px);
+  }
+  .clasp-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .clasp-preview {
+    width: 64px;
+    height: 128px;
+    background: url('./assets/UI_Sidebar_Clasp.png') center/contain no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--gold);
+    text-shadow: 0 1px 4px #000;
+    cursor: pointer;
+  }
+
+  /* 4. Continuous Top Bar */
+  .topbar-wrap {
+    position: relative;
+    margin-bottom: 34px;
+  }
+  .topbar-sim {
+    width: 100%;
+    min-height: 58px;
+    background: url('./assets/UI_TopBar_Gothic.png') center/100% 100% no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 14px;
+    gap: 8px;
+    overflow-x: auto;
+  }
+  .res-strip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  .res-niche {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(6, 7, 10, 0.72);
+    border: 1px solid rgba(90, 92, 106, 0.55);
+    padding: 4px 9px 4px 6px;
+    min-width: 82px;
+  }
+  .res-niche img { width: 24px; height: 24px; image-rendering: auto; }
+  .res-niche .lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; display: block; line-height: 1; }
+  .res-niche .val { font-size: 13px; font-weight: 700; color: var(--ivory); line-height: 1.15; }
+  .heart-gauge {
+    min-width: 170px;
+    background: rgba(10, 6, 8, 0.85);
+    border: 1px solid rgba(184, 29, 24, 0.7);
+    padding: 5px 10px;
+  }
+  .heart-bar-bg { height: 7px; background: #1A0B0B; margin-top: 3px; border: 1px solid #4A1414; }
+  .heart-bar-fill { width: 88%; height: 100%; background: linear-gradient(90deg, #8F1110, #E2362C); }
+  .clock-box {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--gold);
+    background: rgba(6, 7, 10, 0.76);
+    border: 1px solid var(--iron-trim);
+    padding: 7px 10px;
+    white-space: nowrap;
+  }
+  .menu-trigger {
+    background: url('./assets/UI_Button_Normal.png') center/100% 100% no-repeat;
+    border: none;
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 9px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .topbar-drip-edge {
+    position: absolute;
+    left: 0; right: 0; bottom: -22px; height: 24px;
+    background: url('./assets/UI_BloodPool_Divider.png') repeat-x top left / 512px 24px;
+    pointer-events: none;
+  }
+
+  /* 5. Blood Drip ON vs OFF */
+  .blood-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .blood-card {
+    background: var(--obsidian-deep);
+    border: 1px solid var(--iron-trim);
+    padding: 14px;
+    position: relative;
+  }
+  .blood-header-demo {
+    height: 44px;
+    background: url('./assets/UI_TopBar_Gothic.png') center/100% 100% no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    font-family: var(--font-display);
+    color: var(--gold);
+    font-size: 13px;
+    position: relative;
+  }
+  .blood-pool-strip {
+    height: 24px;
+    background: url('./assets/UI_BloodPool_Divider.png') repeat-x top left / 512px 24px;
+  }
+  .blood-drips-row {
+    display: flex;
+    justify-content: space-around;
+    height: 76px;
+    margin-top: -8px;
+    pointer-events: none;
+  }
+  .blood-sprite {
+    width: 72px;
+    height: 72px;
+    background-image: url('./assets/UI_BloodDrip_Sheet.png');
+    background-size: 288px 144px; /* 4x2 of 72px */
+    background-repeat: no-repeat;
+  }
+
+  /* 6. Animated 2D Icon Galleries */
+  .icon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 12px;
+  }
+  .anim-card {
+    background: var(--obsidian-card);
+    border: 1px solid var(--iron-trim);
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .anim-sprite {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    background-size: 224px 56px; /* 4x1 frames of 56px */
+    background-repeat: no-repeat;
+  }
+  .anim-card .title { font-weight: 700; font-size: 13px; color: var(--ivory); }
+  .anim-card .sub { font-size: 11px; color: var(--muted); }
+  .badge-build {
+    display: inline-block;
+    font-size: 9.5px;
+    padding: 1px 5px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    margin-top: 3px;
+    text-transform: uppercase;
+  }
+  .badge-ref {
+    display: inline-block;
+    font-size: 9.5px;
+    padding: 1px 5px;
+    border: 1px solid var(--iron-hi);
+    color: var(--muted);
+    margin-top: 3px;
+    text-transform: uppercase;
+  }
+
+  /* 7. Crew Roster & Unit Inspector */
+  .roster-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 18px;
+  }
+  table.roster-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    background: var(--obsidian-deep);
+    border: 1px solid var(--iron-trim);
+  }
+  table.roster-tbl th {
+    background: #14161E;
+    color: var(--gold);
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--iron-trim);
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+  }
+  table.roster-tbl th:hover { color: var(--ember); }
+  table.roster-tbl td {
+    padding: 7px 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    vertical-align: middle;
+  }
+  table.roster-tbl tr { cursor: pointer; }
+  table.roster-tbl tbody tr:hover { background: rgba(242, 115, 36, 0.12); }
+  table.roster-tbl tbody tr.selected { background: rgba(242, 199, 77, 0.14); outline: 1px solid var(--gold); }
+  .mini-anim {
+    width: 28px; height: 28px;
+    display: inline-block; vertical-align: middle;
+    background-size: 112px 28px;
+    margin-right: 6px;
+  }
+  .inspector-card {
+    background: url('./assets/UI_Panel_Frame.png') center/100% 100% no-repeat;
+    padding: 22px;
+    min-height: 320px;
+  }
+  .insp-head { display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--iron-trim); padding-bottom: 12px; }
+  .insp-portrait { width: 72px; height: 72px; background-size: 288px 72px; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .stat-cell {
+    background: rgba(6, 7, 10, 0.72);
+    border: 1px solid var(--iron-trim);
+    padding: 6px 8px;
+    font-size: 11.5px;
+  }
+  .stat-cell strong { color: var(--gold); float: right; }
+
+  /* 8. Options & Debug */
+  .dual-panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .modal-card {
+    background: url('./assets/UI_Panel_Frame.png') center/100% 100% no-repeat;
+    padding: 22px 24px;
+  }
+  .opt-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .pill-btn {
+    background: rgba(16, 18, 26, 0.9);
+    border: 1px solid var(--iron-hi);
+    color: var(--ivory);
+    padding: 5px 12px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .pill-btn.active {
+    border-color: var(--ember);
+    color: var(--gold);
+    background: rgba(90, 26, 16, 0.85);
+  }
+  .debug-terminal {
+    background: #050609;
+    border: 1px solid var(--iron-trim);
+    padding: 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .debug-log {
+    height: 150px;
+    overflow-y: auto;
+    color: #C4CED8;
+    border-bottom: 1px solid var(--iron-trim);
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+  }
+  .debug-input-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    color: var(--gold);
+  }
+  .debug-input-row code { color: var(--ivory); }
+
+  @media (max-width: 980px) {
+    .typo-grid, .chrome-row, .blood-compare, .roster-layout, .dual-panels {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <header class="hero">
+    <div class="hero-kicker">Devil Approaches &bull; UE 5.9 Permanent Design System</div>
+    <h1>DARK GOTHIC UI STYLE SHEET</h1>
+    <p class="hero-sub">
+      Offline-ready visual specification and interactive component reference for <code>ADevilApproachesHUD</code>.
+      All chrome textures, resource glyphs, blood-drip sprites, and 2D animated unit/room sprite sheets are loaded directly from
+      <code>./assets/*.png</code> (zero 3D viewport widgets).
+    </p>
+  </header>
+
+  <!-- 1. PALETTE -->
+  <section class="block">
+    <h2>1. Color Palette &amp; Material Tokens <span class="tag">Palette / Canvas Constants</span></h2>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-color" style="background:#08090C;"></div><div class="swatch-name">Obsidian</div><div class="swatch-hex">#08090C</div><div class="swatch-role">Primary panel plate &amp; top bar core</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#040507;"></div><div class="swatch-name">Obsidian Deep</div><div class="swatch-hex">#040507</div><div class="swatch-role">Table wells, terminal &amp; recessed niches</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#333640;"></div><div class="swatch-name">Iron Trim</div><div class="swatch-hex">#333640</div><div class="swatch-role">Wrought-iron bevels &amp; divider rules</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#F27324;"></div><div class="swatch-name">Ember</div><div class="swatch-hex">#F27324</div><div class="swatch-role">Active build tool &amp; hover accent</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#F2C74D;"></div><div class="swatch-name">Antique Gold</div><div class="swatch-hex">#F2C74D</div><div class="swatch-role">Headings, rivets, active labels &amp; treasury</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#B81D18;"></div><div class="swatch-name">Blood Crimson</div><div class="swatch-hex">#B81D18</div><div class="swatch-role">Heart HP, blood drips &amp; raid alerts</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#EDE8DE;"></div><div class="swatch-name">Ivory Ink</div><div class="swatch-hex">#EDE8DE</div><div class="swatch-role">Primary body copy &amp; numeric readouts</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#A8A39E;"></div><div class="swatch-name">Muted Slate</div><div class="swatch-hex">#A8A39E</div><div class="swatch-role">Secondary labels, hotkeys &amp; metadata</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#579EFA;"></div><div class="swatch-name">Arcane</div><div class="swatch-hex">#579EFA</div><div class="swatch-role">Archive, Water &amp; Essence accents</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#5CD157;"></div><div class="swatch-name">Moss</div><div class="swatch-hex">#5CD157</div><div class="swatch-role">Animal Pen, morale &amp; healthy status</div></div>
+    </div>
+  </section>
+
+  <!-- 2. TYPOGRAPHY -->
+  <section class="block">
+    <h2>2. Typography Hierarchy &amp; Responsive Scale <span class="tag">1280x720 &ndash; 3840x2160</span></h2>
+    <div class="typo-grid">
+      <div class="typo-sample">
+        <div class="typo-row">
+          <div style="font-family:var(--font-display);font-size:24px;color:var(--gold);letter-spacing:0.06em;">DEEPWOOD CITADEL &mdash; OVERLORD</div>
+          <div class="typo-meta">Modal / Banner Display &bull; Scale 1.35x &ndash; 1.85x &bull; Antique Gold #F2C74D</div>
+        </div>
+        <div class="typo-row">
+          <div style="font-family:var(--font-display);font-size:16px;color:var(--ivory);letter-spacing:0.05em;">ACTIVE CREW ROSTER &amp; ROLES [C]</div>
+          <div class="typo-meta">Section Header &bull; Scale 1.00x &ndash; 1.30x &bull; Ivory Ink #EDE8DE</div>
+        </div>
+        <div class="typo-row">
+          <div style="font-size:13.5px;font-weight:600;color:var(--ivory);">Gold: 1,250 &nbsp;|&nbsp; Crew: 6 / 12 &nbsp;|&nbsp; Vespera Ironpick (Lv.2)</div>
+          <div class="typo-meta">Primary HUD Readout &bull; Scale 0.78x &ndash; 1.15x (1600x900 baseline 13&ndash;15px)</div>
+        </div>
+        <div class="typo-row">
+          <div style="font-size:11.5px;color:var(--muted);">[1] Dig/Claim &bull; [TAB] Collapse Sidebar &bull; [O] Options &bull; [F12] Debug Console</div>
+          <div class="typo-meta">Sub-label / Keybind Hint &bull; Clamped &ge; 0.64x for crisp 720p legibility</div>
+        </div>
+      </div>
+      <div class="typo-sample">
+        <div style="font-weight:700;color:var(--gold);margin-bottom:8px;">Resolution Clamping Formula</div>
+        <pre style="margin:0;font-family:var(--font-mono);font-size:12px;color:#C9D2DF;white-space:pre-wrap;">ScaleW = Clamp(W / 1600.0, 0.80, 1.85)
+ScaleH = Clamp(H / 900.0, 0.80, 1.85)
+Scale  = Min(ScaleW, ScaleH)
+TopBarH = Clamp(54 * Scale, 48, 78)
+PillW   = Clamp(W * 0.056, 68, 118)
+CrewW   = Clamp(W * 0.078, 94, 148)
+HeartW  = Clamp(W * 0.135, 142, 250)</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. GOTHIC FRAMES, BUTTONS & CLASP -->
+  <section class="block">
+    <h2>3. Gothic Frames, Beveled Buttons &amp; Floating Sidebar Clasp <span class="tag">./assets/UI_*.png</span></h2>
+    <div class="chrome-row">
+      <div class="panel-preview">
+        <div style="font-family:var(--font-display);color:var(--gold);font-size:15px;">UI_Panel_Frame.png</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px;">512&times;512 hammered iron &amp; basalt plate with corner brackets and brass studs.</div>
+      </div>
+      <div class="btn-stack">
+        <button class="g-btn">Normal State</button>
+        <button class="g-btn demo-hover">Hover State</button>
+        <button class="g-btn demo-active">Active / Armed</button>
+      </div>
+      <div class="clasp-box">
+        <div class="clasp-preview" title="[TAB] Toggle Sidebar">&#9664;</div>
+        <div style="font-size:11px;color:var(--muted);text-align:center;">UI_Sidebar_Clasp<br/>[TAB] Collapse</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CONTINUOUS TOP RESOURCE BAR -->
+  <section class="block">
+    <h2>4. Continuous Stylized Top Resource Bar <span class="tag">UI_TopBar_Gothic.png + 8 Resource Icons</span></h2>
+    <div class="topbar-wrap">
+      <div class="topbar-sim">
+        <div class="res-strip">
+          <div class="res-niche"><img src="./assets/ICO_Gold.png" alt="Gold" /><div><span class="lbl">Gold</span><span class="val" style="color:var(--gold);">1,420</span></div></div>
+          <div class="res-niche"><img src="./assets/ICO_Stone.png" alt="Stone" /><div><span class="lbl">Stone</span><span class="val">540</span></div></div>
+          <div class="res-niche"><img src="./assets/ICO_Ore.png" alt="Ore" /><div><span class="lbl">Ore</span><span class="val" style="color:var(--ember);">185</span></div></div>
+          <div class="res-niche"><img src="./assets/ICO_Wood.png" alt="Timber" /><div><span class="lbl">Timber</span><span class="val">260</span></div></div>
+          <div class="res-niche"><img src="./assets/ICO_Food.png" alt="Food" /><div><span class="lbl">Food</span><span class="val" style="color:var(--moss);">310</span></div></div>
+          <div class="res-niche"><img src="./assets/ICO_Water.png" alt="Water" /><div><span class="lbl">Water</span><span class="val" style="color:var(--arcane);">290</span></div></div>
+          <div class="res-niche"><img src="./assets/ICO_Essence.png" alt="Essence" /><div><span class="lbl">Essence</span><span class="val" style="color:#8CB6FF;">95</span></div></div>
+          <div class="res-niche" style="min-width:102px;"><img src="./assets/ICO_Crew.png" alt="Crew" /><div><span class="lbl">Crew</span><span class="val">6 / 12</span></div></div>
+        </div>
+        <div class="heart-gauge">
+          <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;">
+            <span style="color:var(--crimson-bright);">HEART</span>
+            <span>880 / 1000</span>
+          </div>
+          <div class="heart-bar-bg"><div class="heart-bar-fill"></div></div>
+        </div>
+        <div class="clock-box">T+04:12 [1x]</div>
+        <button class="menu-trigger">MENU &#9660;</button>
+      </div>
+      <div class="topbar-drip-edge"></div>
+    </div>
+  </section>
+
+  <!-- 5. BLOOD-DRIP ON vs OFF -->
+  <section class="block">
+    <h2>5. Blood-Drip System: ON (Default) vs OFF (Censor Mode) <span class="tag">8-Frame 4&times;2 Sheet @ 6 FPS</span></h2>
+    <div class="blood-compare">
+      <div class="blood-card">
+        <div style="font-size:12px;font-weight:700;color:var(--crimson-bright);margin-bottom:8px;">BLOOD DRIPS: ON (Default Launch State)</div>
+        <div class="blood-header-demo">
+          <span>DUNGEON HEART &amp; TOP RIM</span>
+          <span style="color:var(--crimson-bright);">bBloodDripsEnabled = true</span>
+        </div>
+        <div class="blood-pool-strip"></div>
+        <div class="blood-drips-row">
+          <div class="blood-sprite" data-drip-phase="0"></div>
+          <div class="blood-sprite" data-drip-phase="3"></div>
+          <div class="blood-sprite" data-drip-phase="5"></div>
+        </div>
+      </div>
+      <div class="blood-card">
+        <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px;">BLOOD DRIPS: OFF (Options Toggle / <code>blood off</code>)</div>
+        <div class="blood-header-demo">
+          <span>DUNGEON HEART &amp; TOP RIM</span>
+          <span style="color:var(--moss);">bBloodDripsEnabled = false</span>
+        </div>
+        <div style="height:100px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;border:1px dashed var(--iron-trim);margin-top:8px;">
+          Crimson drip strips &amp; animated droplet sprites suppressed immediately.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ANIMATED 2D ICON GALLERY -->
+  <section class="block">
+    <h2>6. 2D Animated Sprite-Sheet Icons (6 Units + 15 Rooms) <span class="tag">256&times;64 (4&times;1) @ 6 FPS</span></h2>
+    <div style="font-size:12px;color:var(--gold);font-weight:700;margin-bottom:8px;">HIREABLE UNIT SPECIES (6)</div>
+    <div class="icon-grid" id="unitGallery"></div>
+
+    <div style="font-size:12px;color:var(--gold);font-weight:700;margin:20px 0 8px;">ALL DUNGEON ROOM TYPES (15)</div>
+    <div class="icon-grid" id="roomGallery"></div>
+  </section>
+
+  <!-- 7. SORTABLE CREW ROSTER + UNIT INSPECTOR -->
+  <section class="block">
+    <h2>7. Sortable Crew Roster &amp; Selected Unit Inspector <span class="tag">Interactive Table + Deterministic Gothic Names</span></h2>
+    <div class="roster-layout">
+      <div>
+        <table class="roster-tbl" id="rosterTable">
+          <thead>
+            <tr>
+              <th data-col="name">Name &#9650;</th>
+              <th data-col="species">Species</th>
+              <th data-col="role">Role</th>
+              <th data-col="lvl">Lvl</th>
+              <th data-col="hp">HP</th>
+              <th data-col="morale">Morale</th>
+              <th data-col="hunger">Hunger</th>
+              <th data-col="status">Status</th>
+            </tr>
+          </thead>
+          <tbody id="rosterBody"></tbody>
+        </table>
+      </div>
+      <div class="inspector-card" id="inspectorCard"></div>
+    </div>
+  </section>
+
+  <!-- 8. OPTIONS & DEBUG PANEL -->
+  <section class="block">
+    <h2>8. Pausing Options Modal &amp; Collapsible Debug Panel + Runtime API <span class="tag">[O] Options &bull; [F12] Console &bull; :18765</span></h2>
+    <div class="dual-panels">
+      <div class="modal-card">
+        <div style="font-family:var(--font-display);color:var(--gold);font-size:16px;margin-bottom:4px;">OPTIONS &amp; SETTINGS (GAME PAUSED)</div>
+        <div style="font-size:11.5px;color:var(--crimson-bright);margin-bottom:10px;">Opening Options locks Speed=0 (units, wander &amp; skeletal anims frozen).</div>
+        <div class="opt-row">
+          <span>Blood Drips Overlay</span>
+          <div>
+            <button class="pill-btn active" id="optBloodOn">ON</button>
+            <button class="pill-btn" id="optBloodOff">OFF</button>
+          </div>
+        </div>
+        <div class="opt-row">
+          <span>Resume Speed Multiplier</span>
+          <div>
+            <button class="pill-btn active">1x</button>
+            <button class="pill-btn">2x</button>
+            <button class="pill-btn">4x</button>
+          </div>
+        </div>
+        <div class="opt-row">
+          <span>Master Audio Volume</span>
+          <div>
+            <button class="pill-btn">-</button>
+            <span style="padding:0 10px;font-family:var(--font-mono);">100%</span>
+            <button class="pill-btn">+</button>
+            <button class="pill-btn">Mute</button>
+          </div>
+        </div>
+        <div style="margin-top:14px;text-align:right;">
+          <button class="g-btn" style="width:180px;height:42px;font-size:12px;">Close &amp; Resume [ESC]</button>
+        </div>
+      </div>
+
+      <div class="debug-terminal">
+        <div style="color:var(--gold);font-weight:700;margin-bottom:6px;">DEBUG CONSOLE [F12] &mdash; HTTP API http://127.0.0.1:18765</div>
+        <div class="debug-log">
+          <div>&gt; status</div>
+          <div style="color:var(--moss);">[OK] Tick=1420 | Speed=1x | Heart=880/1000 | BloodDrips=ON | Crew=6/12</div>
+          <div>&gt; blood off</div>
+          <div style="color:var(--moss);">[OK] Blood drips disabled.</div>
+          <div>&gt; inspect 3</div>
+          <div style="color:var(--moss);">[OK] #3 Vespera Ironpick (Delver, Miner) STR:14 DIG:24 CMB:11</div>
+          <div>&gt; fortify</div>
+          <div style="color:var(--moss);">[OK] Auto-Fortify queued 1 wall segment.</div>
+        </div>
+        <div class="debug-input-row">
+          <span>[ &gt;</span>
+          <code>spawn delver free _</code>
+          <span style="margin-left:auto;color:var(--muted);">GET /api/health &bull; GET /api/state &bull; POST /api/command</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  const UNITS = [
+    { name: "Delver", sprite: "ICO_ANIM_Unit_Delver.png", role: "Excavation & Claiming (C04)" },
+    { name: "Ironclad Brute", sprite: "ICO_ANIM_Unit_Brute.png", role: "Heavy Frontline Bruiser (C02)" },
+    { name: "Vein Stalker", sprite: "ICO_ANIM_Unit_VeinStalker.png", role: "Swift Ambush Striker (C04)" },
+    { name: "Glyph Scribe", sprite: "ICO_ANIM_Unit_GlyphScribe.png", role: "Arcane Archive Researcher (C03)" },
+    { name: "Cinder Arbalest", sprite: "ICO_ANIM_Unit_CinderArbalest.png", role: "Ranged Ember Marksman (C05)" },
+    { name: "Ash Marshal", sprite: "ICO_ANIM_Unit_AshMarshal.png", role: "Command & Rally Officer (C05)" }
+  ];
+
+  const ROOMS = [
+    { name: "Dungeon Heart", sprite: "ICO_ANIM_Room_DungeonHeart.png", buildable: false },
+    { name: "Treasury", sprite: "ICO_ANIM_Room_Treasury.png", buildable: true },
+    { name: "Stockpile", sprite: "ICO_ANIM_Room_Stockpile.png", buildable: false },
+    { name: "Lair", sprite: "ICO_ANIM_Room_Lair.png", buildable: true },
+    { name: "Animal Pen", sprite: "ICO_ANIM_Room_AnimalPen.png", buildable: true },
+    { name: "Feed Hall", sprite: "ICO_ANIM_Room_FeedHall.png", buildable: false },
+    { name: "Training Chamber", sprite: "ICO_ANIM_Room_TrainingChamber.png", buildable: true },
+    { name: "Archive", sprite: "ICO_ANIM_Room_Archive.png", buildable: true },
+    { name: "Forge", sprite: "ICO_ANIM_Room_Forge.png", buildable: false },
+    { name: "Infirmary", sprite: "ICO_ANIM_Room_Infirmary.png", buildable: false },
+    { name: "Guard Post", sprite: "ICO_ANIM_Room_GuardPost.png", buildable: false },
+    { name: "Ritual Chamber", sprite: "ICO_ANIM_Room_RitualChamber.png", buildable: false },
+    { name: "Gatehouse", sprite: "ICO_ANIM_Room_Gatehouse.png", buildable: false },
+    { name: "Recruitment Portal", sprite: "ICO_ANIM_Room_RecruitmentPortal.png", buildable: false },
+    { name: "Prison", sprite: "ICO_ANIM_Room_Prison.png", buildable: false }
+  ];
+
+  const CREW = [
+    { id: 1, name: "Vespera Ironpick", species: "Delver", sprite: "ICO_ANIM_Unit_Delver.png", role: "Miner", lvl: 2, hp: 145, maxHp: 150, morale: 92, hunger: 14, status: "Digging (18,12)", stats: { STR: 14, END: 16, AGI: 13, PER: 15, INT: 10, RES: 11, DIG: 24, HAUL: 18, CRAFT: 12, RESCH: 6, CMB: 11 } },
+    { id: 2, name: "Morgath Ashshield", species: "Ironclad Brute", sprite: "ICO_ANIM_Unit_Brute.png", role: "Vanguard", lvl: 3, hp: 310, maxHp: 320, morale: 88, hunger: 22, status: "Guarding Heart", stats: { STR: 24, END: 26, AGI: 9, PER: 10, INT: 8, RES: 18, DIG: 8, HAUL: 14, CRAFT: 10, RESCH: 4, CMB: 28 } },
+    { id: 3, name: "Kaelen Runebinder", species: "Glyph Scribe", sprite: "ICO_ANIM_Unit_GlyphScribe.png", role: "Scholar", lvl: 2, hp: 118, maxHp: 120, morale: 95, hunger: 9, status: "Researching", stats: { STR: 7, END: 10, AGI: 12, PER: 16, INT: 25, RES: 22, DIG: 5, HAUL: 8, CRAFT: 14, RESCH: 29, CMB: 10 } },
+    { id: 4, name: "Nyx Shadowvein", species: "Vein Stalker", sprite: "ICO_ANIM_Unit_VeinStalker.png", role: "Scout", lvl: 1, hp: 130, maxHp: 130, morale: 84, hunger: 18, status: "Claiming Tile", stats: { STR: 13, END: 12, AGI: 24, PER: 21, INT: 12, RES: 13, DIG: 16, HAUL: 15, CRAFT: 11, RESCH: 8, CMB: 20 } },
+    { id: 5, name: "Dorian Cinderbolt", species: "Cinder Arbalest", sprite: "ICO_ANIM_Unit_CinderArbalest.png", role: "Marksman", lvl: 2, hp: 140, maxHp: 140, morale: 90, hunger: 16, status: "Patrolling", stats: { STR: 12, END: 14, AGI: 18, PER: 22, INT: 13, RES: 14, DIG: 6, HAUL: 10, CRAFT: 15, RESCH: 9, CMB: 23 } },
+    { id: 6, name: "Seraphina Pyrebanner", species: "Ash Marshal", sprite: "ICO_ANIM_Unit_AshMarshal.png", role: "Commander", lvl: 4, hp: 280, maxHp: 280, morale: 98, hunger: 11, status: "Rallying Crew", stats: { STR: 20, END: 21, AGI: 14, PER: 17, INT: 18, RES: 21, DIG: 9, HAUL: 12, CRAFT: 13, RESCH: 14, CMB: 26 } }
+  ];
+
+  // Populate 6 Units & 15 Rooms
+  const unitGal = document.getElementById("unitGallery");
+  UNITS.forEach(u => {
+    const el = document.createElement("div");
+    el.className = "anim-card";
+    el.innerHTML = `<div class="anim-sprite" data-anim-sheet="${u.sprite}" style="background-image:url('./assets/${u.sprite}');"></div>
+      <div><div class="title">${u.name}</div><div class="sub">${u.role}</div><span class="badge-build">Hireable Unit</span></div>`;
+    unitGal.appendChild(el);
+  });
+
+  const roomGal = document.getElementById("roomGallery");
+  ROOMS.forEach(r => {
+    const el = document.createElement("div");
+    el.className = "anim-card";
+    el.innerHTML = `<div class="anim-sprite" data-anim-sheet="${r.sprite}" style="background-image:url('./assets/${r.sprite}');"></div>
+      <div><div class="title">${r.name}</div><div class="sub">${r.buildable ? "Sidebar Build Tool" : "Glossary Reference"}</div>
+      <span class="${r.buildable ? "badge-build" : "badge-ref"}">${r.buildable ? "Buildable" : "Reference"}</span></div>`;
+    roomGal.appendChild(el);
+  });
+
+  // Sortable Roster & Inspector
+  let sortCol = "name";
+  let sortAsc = true;
+  let selectedId = 1;
+
+  function renderRoster() {
+    const rows = [...CREW].sort((a, b) => {
+      const va = a[sortCol], vb = b[sortCol];
+      if (typeof va === "number") return sortAsc ? va - vb : vb - va;
+      return sortAsc ? String(va).localeCompare(String(vb)) : String(vb).localeCompare(String(va));
+    });
+    const tbody = document.getElementById("rosterBody");
+    tbody.innerHTML = "";
+    rows.forEach(r => {
+      const tr = document.createElement("tr");
+      if (r.id === selectedId) tr.className = "selected";
+      tr.innerHTML = `
+        <td><span class="mini-anim" data-anim-sheet="${r.sprite}" style="background-image:url('./assets/${r.sprite}');"></span><strong>${r.name}</strong></td>
+        <td>${r.species}</td>
+        <td>${r.role}</td>
+        <td>${r.lvl}</td>
+        <td>${r.hp}/${r.maxHp}</td>
+        <td style="color:var(--moss);">${r.morale}%</td>
+        <td>${r.hunger}%</td>
+        <td style="color:var(--muted);">${r.status}</td>`;
+      tr.onclick = () => { selectedId = r.id; renderRoster(); renderInspector(); };
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderInspector() {
+    const u = CREW.find(c => c.id === selectedId) || CREW[0];
+    const card = document.getElementById("inspectorCard");
+    const statCells = Object.entries(u.stats).map(([k, v]) => `<div class="stat-cell">${k}<strong>${v}</strong></div>`).join("");
+    card.innerHTML = `
+      <div class="insp-head">
+        <div class="insp-portrait" data-anim-sheet="${u.sprite}" style="background-image:url('./assets/${u.sprite}');"></div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:17px;color:var(--gold);">${u.name}</div>
+          <div style="font-size:12px;color:var(--muted);">#${u.id} &bull; ${u.species} (${u.role}) &bull; Lv.${u.lvl}</div>
+          <div style="font-size:12px;color:var(--ivory);margin-top:3px;">HP ${u.hp}/${u.maxHp} &bull; Morale ${u.morale}% &bull; ${u.status}</div>
+        </div>
+      </div>
+      <div class="stat-grid">${statCells}</div>`;
+  }
+
+  document.querySelectorAll("#rosterTable th[data-col]").forEach(th => {
+    th.onclick = () => {
+      const col = th.getAttribute("data-col");
+      if (sortCol === col) sortAsc = !sortAsc;
+      else { sortCol = col; sortAsc = true; }
+      renderRoster();
+    };
+  });
+
+  renderRoster();
+  renderInspector();
+
+  // Interactive Options Blood Toggle
+  document.getElementById("optBloodOn").onclick = function() {
+    this.classList.add("active");
+    document.getElementById("optBloodOff").classList.remove("active");
+  };
+  document.getElementById("optBloodOff").onclick = function() {
+    this.classList.add("active");
+    document.getElementById("optBloodOn").classList.remove("active");
+  };
+
+  // 6 FPS Sprite-Sheet Step Animation for all 4x1 icons & 4x2 blood drips
+  let tick = 0;
+  setInterval(() => {
+    tick = (tick + 1) % 240;
+    const f4 = tick % 4;
+    document.querySelectorAll("[data-anim-sheet]").forEach(el => {
+      const w = el.clientWidth || 56;
+      el.style.backgroundPosition = `-${f4 * w}px 0px`;
+    });
+    document.querySelectorAll(".blood-sprite").forEach(el => {
+      const phase = parseInt(el.getAttribute("data-drip-phase") || "0", 10);
+      const f8 = (tick + phase) % 8;
+      const col = f8 % 4;
+      const row = Math.floor(f8 / 4);
+      el.style.backgroundPosition = `-${col * 72}px -${row * 72}px`;
+    });
+  }, 166);
+</script>
+</body>
+</html>

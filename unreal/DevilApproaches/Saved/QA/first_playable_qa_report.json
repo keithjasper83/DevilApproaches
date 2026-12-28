@@ -1,0 +1,179 @@
+{
+  "suite": "first_playable_qa",
+  "timestamp_utc": "2026-12-26T17:46:46.544990+00:00",
+  "repo_root": "C:\\Dev\\DevilApproaches",
+  "overall_status": "PASS",
+  "passed_count": 8,
+  "total_count": 8,
+  "checks": [
+    {
+      "name": "validate_manifests",
+      "passed": true,
+      "exit_code": 0,
+      "duration_s": 0.047,
+      "command": "C:\\Users\\Keith\\AppData\\Local\\Programs\\Python\\Python311\\python.exe tools/validate_manifests.py",
+      "stdout_tail": "MANIFEST VALIDATION PASS: 15 rooms x 11 levels (165 states), 8 resources, 20 species (15 recruitable), 12 research nodes (acyclic), 7 encounter types, 5 acts, 15 asset registry records.",
+      "stderr_tail": ""
+    },
+    {
+      "name": "validate_cinematic",
+      "passed": true,
+      "exit_code": 0,
+      "duration_s": 0.047,
+      "command": "C:\\Users\\Keith\\AppData\\Local\\Programs\\Python\\Python311\\python.exe tools/validate_cinematic.py",
+      "stdout_tail": "CINEMATIC VALIDATION PASS: 40/40 standalone shots, 600.0s, 14,400 exact frames @ 24 fps, valid asset refs, SRT present, S39 culminates with 'The Devil approaches.'",
+      "stderr_tail": ""
+    },
+    {
+      "name": "validate_audio",
+      "passed": true,
+      "exit_code": 0,
+      "duration_s": 0.141,
+      "command": "C:\\Users\\Keith\\AppData\\Local\\Programs\\Python\\Python311\\python.exe tools/validate_audio.py",
+      "stdout_tail": "Validating audio root: M:\\DevilApproaches_Masters\\audio\nACE-Step contract:     /generation_wrapper (72 params, 38 returns)\nCatalog counts:        SFX=8, VO=4, Music=8\n\n  [OK] SFX_DIG_STRIKE_01    48000 Hz / 24-bit / 1ch / 0.350s / peak=-0.18 dBFS / sha256=0d0559b687d5\n  [OK] SFX_ORE_DROP_01      48000 Hz / 24-bit / 1ch / 0.450s / peak=-1.40 dBFS / sha256=2eb4a2270af7\n  [OK] SFX_CLAIM_CHIME_01   48000 Hz / 24-bit / 1ch / 0.850s / peak=-3.49 dBFS / sha256=0a22b29c0583\n  [OK] SFX_ROOM_BUILD_01    48000 Hz / 24-bit / 1ch / 0.550s / peak=-0.18 dBFS / sha256=0d82447e1a01\n  [OK] SFX_COIN_DEPOSIT_01  48000 Hz / 24-bit / 1ch / 0.300s / peak=-2.86 dBFS / sha256=77bf6206a9d0\n  [OK] SFX_RAID_HORN_01     48000 Hz / 24-bit / 1ch / 2.600s / peak=-2.92 dBFS / sha256=a2163ea82a1c\n  [OK] SFX_UI_CLICK_01      48000 Hz / 24-bit / 1ch / 0.090s / peak=-3.49 dBFS / sha256=cbf3e4e70737\n  [OK] SFX_ERROR_BUZZ_01    48000 Hz / 24-bit / 1ch / 0.280s / peak=-1.57 dBFS / sha256=c309cad8cbc7\n\nVALIDATION PASSED: 8 SFX WAV masters (48 kHz / 24-bit pcm_s24le, SHA-256 verified), 4 VO pilots staged, 8 music states catalogued, ACE-Step 72-param contract verified.",
+      "stderr_tail": ""
+    },
+    {
+      "name": "test_alfred_batch",
+      "passed": true,
+      "exit_code": 0,
+      "duration_s": 0.125,
+      "command": "C:\\Users\\Keith\\AppData\\Local\\Programs\\Python\\Python311\\python.exe tests/test_alfred_batch.py",
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "name": "run_core_tests_wsl",
+      "passed": true,
+      "exit_code": 0,
+      "duration_s": 20.046,
+      "command": "wsl bash -lc cd /mnt/c/Dev/DevilApproaches && bash tools/run_core_tests.sh",
+      "stdout_tail": "[PASS] Legacy equivalence\n[PASS] Seeded generation connectivity (120/120 seeds valid)\n[PASS] Dirty chunk tracking\n[PASS] Economy invariants & 2,000-op fuzz\n[PASS] RoomGraph levels 0-10, merge/split, damage/repair & 500-op fuzz\n[PASS] All 15 recruitable creature species progression & caps\n[PASS] EncounterDirector determinism & SaveSerializer v3 round-trip + corruption reject\n[PASS] Pathfinder hierarchical cluster A* & dirty-chunk rebuild\n[PASS] JobScheduler priority, release/cancel & 1,000-op fuzz\n[PASS] PenSimulation feeding, hygiene, growth, breeding & harvest\n[PASS] CampaignSim 10,600-tick end-to-end soak + v3 save/load round-trip\n[PASS] Playthrough Victory, Defeat, combat wave spawning & restart reset\n[PASS] Gold seepage, AnimalPen crew cap, desertion & return\n[PASS] Minion priority (Dig>Haul>Claim>Fortify), floor gold, fog of war & two-step claim\n[PASS] New digs preempt hauling, and held crew drop only on owned walkable floor\n[PASS] Reachable job skips blocked #1 and sub-second dt float accumulator\n[PASS] Starting 5x5 Heart cavern (3x3 Heart + 16-tile Player ring, outer Neutral)\n[PASS] Auto-Fortify idle queueing & WorldGrid::fortifyTile rules\n[PASS] Speed multiplier 0 freezes all tick, economy & job progress\n[PASS] RosterUtils sorting (all 9 columns asc/desc) & 15 species / 15 room catalogs\n[PASS] Deterministic gothic naming, SaveSerializer v3 round-trip & v2 backwards compat\n[PASS] Blood drips state, toggle, restart preservation & save persistence\n[PASS] SaveSerializer rejects truncated huge vector counts without OOM\n[PASS] SaveSerializer strictly rejects out-of-range SpeciesId (>= Count)\n=== ALL DEVILCORE TESTS PASSED ===",
+      "stderr_tail": ""
+    },
+    {
+      "name": "sfx_wavs_presence",
+      "passed": true,
+      "duration_s": 0.0,
+      "expected_count": 8,
+      "found_count": 8,
+      "audio_root": "M:\\DevilApproaches_Masters\\audio",
+      "missing": [],
+      "empty": [],
+      "items": [
+        {
+          "id": "SFX_DIG_STRIKE_01",
+          "path": "M:\\DevilApproaches_Masters\\audio\\delivery\\sfx\\SFX_DIG_STRIKE_01.wav",
+          "exists": true,
+          "size_bytes": 50502,
+          "passed": true
+        },
+        {
+          "id": "SFX_ORE_DROP_01",
+          "path": "M:\\DevilApproaches_Masters\\audio\\delivery\\sfx\\SFX_ORE_DROP_01.wav",
+          "exists": true,
+          "size_bytes": 64902,
+          "passed": true
+        },
+        {
+          "id": "SFX_CLAIM_CHIME_01",
+          "path": "M:\\DevilApproaches_Masters\\audio\\delivery\\sfx\\SFX_CLAIM_CHIME_01.wav",
+          "exists": true,
+          "size_bytes": 122502,
+          "passed": true
+        },
+        {
+          "id": "SFX_ROOM_BUILD_01",
+          "path": "M:\\DevilApproaches_Masters\\audio\\delivery\\sfx\\SFX_ROOM_BUILD_01.wav",
+          "exists": true,
+          "size_bytes": 79302,
+          "passed": true
+        },
+        {
+          "id": "SFX_COIN_DEPOSIT_01",
+          "path": "M:\\DevilApproaches_Masters\\audio\\delivery\\sfx\\SFX_COIN_DEPOSIT_01.wav",
+          "exists": true,
+          "size_bytes": 43302,
+          "passed": true
+        },
+        {
+          "id": "SFX_RAID_HORN_01",
+          "path": "M:\\DevilApproaches_Masters\\audio\\delivery\\sfx\\SFX_RAID_HORN_01.wav",
+          "exists": true,
+          "size_bytes": 374502,
+          "passed": true
+        },
+        {
+          "id": "SFX_UI_CLICK_01",
+          "path": "M:\\DevilApproaches_Masters\\audio\\delivery\\sfx\\SFX_UI_CLICK_01.wav",
+          "exists": true,
+          "size_bytes": 13062,
+          "passed": true
+        },
+        {
+          "id": "SFX_ERROR_BUZZ_01",
+          "path": "M:\\DevilApproaches_Masters\\audio\\delivery\\sfx\\SFX_ERROR_BUZZ_01.wav",
+          "exists": true,
+          "size_bytes": 40422,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "rigged_fbxs_presence",
+      "passed": true,
+      "duration_s": 0.0,
+      "expected_count": 4,
+      "found_count": 4,
+      "rigged_root": "M:\\DevilApproaches_Masters\\rigged",
+      "missing": [],
+      "empty": [],
+      "items": [
+        {
+          "id": "C02",
+          "filename": "CHR_C02_COMMANDER_MASTER.fbx",
+          "path": "M:\\DevilApproaches_Masters\\rigged\\CHR_C02_COMMANDER_MASTER.fbx",
+          "exists": true,
+          "size_bytes": 2764988,
+          "passed": true
+        },
+        {
+          "id": "C03",
+          "filename": "CHR_C03_ARCHIVIST_MASTER.fbx",
+          "path": "M:\\DevilApproaches_Masters\\rigged\\CHR_C03_ARCHIVIST_MASTER.fbx",
+          "exists": true,
+          "size_bytes": 2976412,
+          "passed": true
+        },
+        {
+          "id": "C04",
+          "filename": "CHR_C04_OVERSEER_MASTER.fbx",
+          "path": "M:\\DevilApproaches_Masters\\rigged\\CHR_C04_OVERSEER_MASTER.fbx",
+          "exists": true,
+          "size_bytes": 2961964,
+          "passed": true
+        },
+        {
+          "id": "C05",
+          "filename": "CHR_C05_ENVOY_MASTER.fbx",
+          "path": "M:\\DevilApproaches_Masters\\rigged\\CHR_C05_ENVOY_MASTER.fbx",
+          "exists": true,
+          "size_bytes": 2765324,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "provenance_c06_excluded",
+      "passed": true,
+      "duration_s": 0.0,
+      "script": "C:\\Dev\\DevilApproaches\\tools\\ue5_import_alfred_glbs.py",
+      "glb_files_count": 8,
+      "active_matches": [],
+      "held_assets": [
+        "CHR_C06_DEVIL_GATE_MASTER.glb"
+      ],
+      "note": "CHR_C06_DEVIL_GATE_MASTER is excluded from active GLB_FILES import list (explicitly listed in HELD_ASSETS guard set)"
+    }
+  ]
+}

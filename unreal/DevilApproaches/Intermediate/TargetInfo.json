@@ -1,0 +1,14 @@
+{
+	"Targets": [
+		{
+			"Name": "DevilApproaches",
+			"Path": "..\\Source\\DevilApproaches.Target.cs",
+			"Type": "Game"
+		},
+		{
+			"Name": "DevilApproachesEditor",
+			"Path": "..\\Source\\DevilApproachesEditor.Target.cs",
+			"Type": "Editor"
+		}
+	]
+}

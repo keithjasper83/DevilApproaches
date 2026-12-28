@@ -17,7 +17,7 @@ struct RoomInstance {
     std::set<TileCoord> cells;
 };
 
-class RoomGraph {
+class DEVILCORE_API RoomGraph {
 public:
     explicit RoomGraph(WorldGrid& grid);
 
@@ -40,9 +40,19 @@ public:
     const RoomInstance* getRoom(RoomId id) const noexcept;
     const std::map<RoomId, RoomInstance>& allRooms() const noexcept { return rooms_; }
     size_t roomCount() const noexcept { return rooms_.size(); }
+    RoomId nextRoomId() const noexcept { return nextRoomId_; }
 
     // Structural invariant check: every room cell agrees with WorldGrid::getRoomId.
     bool verifyInvariants() const;
+
+    // Restores serialized room graph state (caller must restore WorldGrid cells first).
+    void restoreState(const std::map<RoomId, RoomInstance>& rooms, RoomId nextRoomId);
+
+    // Clears all room records and resets nextRoomId_ (does not modify grid cells).
+    void clear() noexcept {
+        rooms_.clear();
+        nextRoomId_ = 1;
+    }
 
 private:
     static bool isAdjacent(const TileCoord& a, const TileCoord& b) noexcept;

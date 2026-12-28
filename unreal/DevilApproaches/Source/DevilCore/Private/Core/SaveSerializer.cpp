@@ -1,5 +1,9 @@
 #include "Core/SaveSerializer.hpp"
+#include "Core/RosterUtils.hpp"
+#include <algorithm>
 #include <cstring>
+#include <set>
+#include <string>
 
 namespace devil::core {
 
@@ -12,9 +16,36 @@ void appendPOD(std::vector<uint8_t>& buf, const T& val) {
 
 template <typename T>
 bool readPOD(const std::vector<uint8_t>& buf, size_t& offset, T& out) {
-    if (offset + sizeof(T) > buf.size()) return false;
+    if (offset > buf.size() || sizeof(T) > buf.size() - offset) return false;
     std::memcpy(&out, buf.data() + offset, sizeof(T));
     offset += sizeof(T);
+    return true;
+}
+
+bool hasRemainingBytesForCount(const std::vector<uint8_t>& buf,
+                                 size_t offset,
+                                 uint64_t count,
+                                 size_t minBytesPerElem) noexcept {
+    if (offset > buf.size() || minBytesPerElem == 0) return false;
+    const size_t remaining = buf.size() - offset;
+    return count <= static_cast<uint64_t>(remaining / minBytesPerElem);
+}
+
+void appendString(std::vector<uint8_t>& buf, const std::string& s) {
+    const uint32_t len = static_cast<uint32_t>(s.size());
+    appendPOD(buf, len);
+    if (len > 0) {
+        const uint8_t* p = reinterpret_cast<const uint8_t*>(s.data());
+        buf.insert(buf.end(), p, p + len);
+    }
+}
+
+bool readString(const std::vector<uint8_t>& buf, size_t& offset, std::string& out) {
+    uint32_t len = 0;
+    if (!readPOD(buf, offset, len)) return false;
+    if (len > 1024 * 1024 || offset > buf.size() || static_cast<size_t>(len) > buf.size() - offset) return false;
+    out.assign(reinterpret_cast<const char*>(buf.data() + offset), len);
+    offset += len;
     return true;
 }
 } // namespace
@@ -33,15 +64,25 @@ SaveBlob SaveSerializer::serializeSnapshot(
     double simTimeSec,
     const WorldGrid& grid,
     const Economy& economy,
-    const EncounterDirector& director) {
+    const RoomGraph& rooms,
+    const std::map<EntityId, Creature>& creatures,
+    const JobScheduler& scheduler,
+    const PenSimulation& pens,
+    const EncounterDirector& director,
+    const CampaignMetaSnapshot& meta) {
     SaveBlob blob;
+    blob.magic = SaveBlob::kMagic;
+    blob.version = SaveBlob::kCurrentVersion;
     std::vector<uint8_t>& p = blob.payload;
 
+    // Header metadata
     appendPOD(p, masterSeed);
     appendPOD(p, simTimeSec);
-    int32_t w = grid.width();
-    int32_t h = grid.height();
-    int32_t ts = grid.tileSizeCm();
+
+    // 1. WorldGrid (all cell layers: material, fortified, owner, roomId, visibility, condition, reserve, hazard)
+    const int32_t w = grid.width();
+    const int32_t h = grid.height();
+    const int32_t ts = grid.tileSizeCm();
     appendPOD(p, w);
     appendPOD(p, h);
     appendPOD(p, ts);
@@ -49,23 +90,229 @@ SaveBlob SaveSerializer::serializeSnapshot(
     for (int32_t y = 0; y < h; ++y) {
         for (int32_t x = 0; x < w; ++x) {
             const CellState* c = grid.getCell(x, y);
+            const uint8_t fort = c->fortified ? 1u : 0u;
             appendPOD(p, c->material);
+            appendPOD(p, fort);
             appendPOD(p, c->owner);
             appendPOD(p, c->roomId);
+            appendPOD(p, c->visibility);
+            appendPOD(p, c->condition);
             appendPOD(p, c->reserve);
+            appendPOD(p, c->hazard);
+            appendPOD(p, c->wallLevel);
         }
     }
 
+    // 2. Economy
     for (size_t i = 0; i < static_cast<size_t>(ResourceType::Count); ++i) {
         auto rt = static_cast<ResourceType>(i);
-        FixedMilli bal = economy.getBalance(rt);
-        FixedMilli cap = economy.getCapacity(rt);
+        const FixedMilli bal = economy.getBalance(rt);
+        const FixedMilli cap = economy.getCapacity(rt);
         appendPOD(p, bal);
         appendPOD(p, cap);
     }
 
-    uint64_t encRng = director.rngState();
+    // 3. RoomGraph
+    const RoomId nextRoomId = rooms.nextRoomId();
+    const uint64_t roomCount = static_cast<uint64_t>(rooms.allRooms().size());
+    appendPOD(p, nextRoomId);
+    appendPOD(p, roomCount);
+    for (const auto& [rid, room] : rooms.allRooms()) {
+        appendPOD(p, room.id);
+        appendPOD(p, room.type);
+        appendPOD(p, room.owner);
+        appendPOD(p, room.level);
+        appendPOD(p, room.upgradeProgress);
+        appendPOD(p, room.condition);
+        const uint64_t cellCount = static_cast<uint64_t>(room.cells.size());
+        appendPOD(p, cellCount);
+        for (const auto& tc : room.cells) {
+            appendPOD(p, tc.x);
+            appendPOD(p, tc.y);
+        }
+    }
+
+    // 4. Creature roster
+    const uint64_t creatureCount = static_cast<uint64_t>(creatures.size());
+    appendPOD(p, creatureCount);
+    for (const auto& [eid, c] : creatures) {
+        appendPOD(p, eid);
+        const SpeciesId species = c.species();
+        const FactionId owner = c.owner();
+        const int32_t level = c.level();
+        const int64_t xp = c.xp();
+        const int32_t morale = c.morale();
+        const int32_t loyalty = c.loyalty();
+        const int32_t hunger = c.hunger();
+        const int32_t fatigue = c.fatigue();
+        const float needsAccum = c.needsAccumSec();
+        const uint8_t left = c.hasLeft() ? 1u : 0u;
+        appendPOD(p, species);
+        appendPOD(p, owner);
+        appendPOD(p, level);
+        appendPOD(p, xp);
+        appendPOD(p, morale);
+        appendPOD(p, loyalty);
+        appendPOD(p, hunger);
+        appendPOD(p, fatigue);
+        appendPOD(p, needsAccum);
+        appendPOD(p, left);
+        appendString(p, c.name());
+        appendPOD(p, c.stats());
+        appendPOD(p, c.ceilings());
+        const uint64_t unlockCount = static_cast<uint64_t>(c.researchUnlocks().size());
+        appendPOD(p, unlockCount);
+        for (const auto& u : c.researchUnlocks()) {
+            appendString(p, u);
+        }
+    }
+
+    // 5. JobScheduler
+    const JobId nextJobId = scheduler.nextJobId();
+    const uint64_t jobCount = static_cast<uint64_t>(scheduler.allJobs().size());
+    appendPOD(p, nextJobId);
+    appendPOD(p, jobCount);
+    for (const auto& [jid, job] : scheduler.allJobs()) {
+        appendPOD(p, jid);
+        appendPOD(p, job.id);
+        appendPOD(p, job.kind);
+        appendPOD(p, job.owner);
+        appendPOD(p, job.priority);
+        appendPOD(p, job.target.x);
+        appendPOD(p, job.target.y);
+        appendPOD(p, job.roomId);
+        appendPOD(p, job.requiredWork);
+        appendPOD(p, job.progress);
+        appendPOD(p, job.assignedWorker);
+        appendPOD(p, job.state);
+    }
+    const uint64_t assignCount = static_cast<uint64_t>(scheduler.workerAssignments().size());
+    appendPOD(p, assignCount);
+    for (const auto& [wid, jid] : scheduler.workerAssignments()) {
+        appendPOD(p, wid);
+        appendPOD(p, jid);
+    }
+
+    // 6. PenSimulation
+    const BeastId nextBeastId = pens.nextBeastId();
+    const uint64_t penCount = static_cast<uint64_t>(pens.allPens().size());
+    appendPOD(p, nextBeastId);
+    appendPOD(p, penCount);
+    for (const auto& [rid, pen] : pens.allPens()) {
+        appendPOD(p, rid);
+        appendPOD(p, pen.roomId);
+        appendPOD(p, pen.capacity);
+        appendPOD(p, pen.hygiene);
+        appendPOD(p, pen.feedStored);
+        appendPOD(p, pen.breedCooldown);
+        appendPOD(p, pen.tickAccumSec);
+        const uint64_t beastCount = static_cast<uint64_t>(pen.beasts.size());
+        appendPOD(p, beastCount);
+        for (const auto& b : pen.beasts) {
+            appendPOD(p, b.id);
+            appendPOD(p, b.ageSeconds);
+            appendPOD(p, b.growth);
+            appendPOD(p, b.hunger);
+            appendPOD(p, b.health);
+            appendPOD(p, b.stage);
+        }
+    }
+
+    // 7. EncounterDirector
+    const uint64_t encRng = director.rngState();
+    const double nextCheck = director.nextScheduleCheckSec();
+    const uint64_t nextEncId = director.nextEncounterId();
+    const uint64_t schedCount = static_cast<uint64_t>(director.scheduled().size());
     appendPOD(p, encRng);
+    appendPOD(p, nextCheck);
+    appendPOD(p, nextEncId);
+    appendPOD(p, schedCount);
+    for (const auto& e : director.scheduled()) {
+        appendPOD(p, e.encounterId);
+        appendPOD(p, e.kind);
+        appendPOD(p, e.triggerTimeSec);
+        appendPOD(p, e.warnTimeSec);
+        appendPOD(p, e.threatBudget);
+        const uint8_t warned = e.warned ? 1u : 0u;
+        const uint8_t triggered = e.triggered ? 1u : 0u;
+        appendPOD(p, warned);
+        appendPOD(p, triggered);
+    }
+
+    // 8. Campaign meta state (Heart HP, outcome, objectives, raiders, RNG streams)
+    appendPOD(p, meta.dungeonHeartHP);
+    appendPOD(p, meta.maxDungeonHeartHP);
+    appendPOD(p, meta.outcome);
+    appendPOD(p, meta.objectives.tilesExcavatedOrClaimed);
+    appendPOD(p, meta.objectives.roomsBuilt);
+    appendPOD(p, meta.objectives.creaturesHired);
+    appendPOD(p, meta.objectives.raidWavesRepelled);
+
+    const uint64_t raiderCount = static_cast<uint64_t>(meta.activeRaiders.size());
+    appendPOD(p, raiderCount);
+    for (const auto& r : meta.activeRaiders) {
+        appendPOD(p, r.raiderId);
+        appendPOD(p, r.waveKind);
+        appendPOD(p, r.hp);
+        appendPOD(p, r.maxHp);
+        appendPOD(p, r.attack);
+        appendPOD(p, r.attackCooldownSec);
+    }
+
+    const uint64_t seenCount = static_cast<uint64_t>(meta.raidsSeen.size());
+    appendPOD(p, seenCount);
+    for (const auto& s : meta.raidsSeen) {
+        appendPOD(p, s.kind);
+        appendPOD(p, s.threatBudget);
+        appendPOD(p, s.spawnedAtSeconds);
+    }
+
+    appendPOD(p, meta.nextRaiderId);
+    appendPOD(p, meta.nextEntityId);
+    appendPOD(p, meta.tickCount);
+    appendPOD(p, meta.speedMultiplier);
+    const uint8_t waveActive = meta.waveActive ? 1u : 0u;
+    appendPOD(p, waveActive);
+    appendPOD(p, meta.desertedCount);
+    appendPOD(p, meta.lootRngState);
+    appendPOD(p, meta.penRngState);
+    const uint8_t genValid = meta.genReport.valid ? 1u : 0u;
+    appendPOD(p, genValid);
+    appendPOD(p, meta.genReport.heartCoord.x);
+    appendPOD(p, meta.genReport.heartCoord.y);
+    appendPOD(p, meta.genReport.reachableOreCells);
+    appendPOD(p, meta.genReport.reachableFungalCells);
+    appendPOD(p, meta.genReport.reachableWaterCells);
+
+    const uint64_t floorGoldCount = static_cast<uint64_t>(meta.floorGold.size());
+    appendPOD(p, floorGoldCount);
+    for (const auto& [coord, amount] : meta.floorGold) {
+        appendPOD(p, coord.x);
+        appendPOD(p, coord.y);
+        appendPOD(p, amount);
+    }
+
+    appendPOD(p, meta.nameRngState);
+    const uint8_t bloodDrips = meta.bloodDripsEnabled ? 1u : 0u;
+    appendPOD(p, bloodDrips);
+
+    appendPOD(p, meta.nextSpawnQueueId);
+    const uint64_t spawnCount = static_cast<uint64_t>(meta.spawnQueue.size());
+    appendPOD(p, spawnCount);
+    for (const auto& sq : meta.spawnQueue) {
+        appendPOD(p, sq.queueId);
+        appendPOD(p, sq.species);
+        appendPOD(p, sq.owner);
+        appendPOD(p, sq.totalDurationSec);
+        appendPOD(p, sq.remainingSec);
+    }
+
+    const uint64_t carryCount = static_cast<uint64_t>(meta.workerCarryGold.size());
+    appendPOD(p, carryCount);
+    for (const auto& [eid, amt] : meta.workerCarryGold) {
+        appendPOD(p, eid);
+        appendPOD(p, amt);
+    }
 
     blob.checksum = fnv1a64(p);
     return blob;
@@ -77,34 +324,65 @@ bool SaveSerializer::deserializeSnapshot(
     double& outSimTimeSec,
     WorldGrid& outGrid,
     Economy& outEconomy,
-    EncounterDirector& outDirector) {
-    if (blob.magic != 0x44415631 || blob.version != 1) return false;
+    RoomGraph& outRooms,
+    std::map<EntityId, Creature>& outCreatures,
+    JobScheduler& outScheduler,
+    PenSimulation& outPens,
+    EncounterDirector& outDirector,
+    CampaignMetaSnapshot& outMeta) {
+    if (blob.magic != SaveBlob::kMagic || (blob.version != 2 && blob.version != 3 && blob.version != 4)) return false;
     if (fnv1a64(blob.payload) != blob.checksum) return false;
+    const bool isV3OrNewer = (blob.version >= 3);
+    const bool isV4 = (blob.version >= 4);
 
     size_t offset = 0;
     const auto& p = blob.payload;
     if (!readPOD(p, offset, outMasterSeed)) return false;
     if (!readPOD(p, offset, outSimTimeSec)) return false;
 
+    // 1. WorldGrid
     int32_t w = 0, h = 0, ts = 0;
     if (!readPOD(p, offset, w) || !readPOD(p, offset, h) || !readPOD(p, offset, ts)) return false;
     if (w <= 0 || h <= 0 || ts <= 0) return false;
 
+    constexpr size_t kMinCellBytesBase =
+        sizeof(Material) + sizeof(uint8_t) + sizeof(FactionId) + sizeof(RoomId) +
+        sizeof(Visibility) + sizeof(uint16_t) + sizeof(int32_t) + sizeof(Hazard);
+    const size_t minCellBytes = kMinCellBytesBase + (isV4 ? sizeof(uint8_t) : 0);
+    const uint64_t totalCells = static_cast<uint64_t>(w) * static_cast<uint64_t>(h);
+    if (!hasRemainingBytesForCount(p, offset, totalCells, minCellBytes)) return false;
+
     outGrid = WorldGrid(w, h, ts);
     for (int32_t y = 0; y < h; ++y) {
         for (int32_t x = 0; x < w; ++x) {
-            Material m{};
-            FactionId f{};
-            RoomId rid{};
-            int32_t res{};
-            if (!readPOD(p, offset, m) || !readPOD(p, offset, f) ||
-                !readPOD(p, offset, rid) || !readPOD(p, offset, res)) return false;
-            outGrid.setMaterial(x, y, m);
-            outGrid.setOwner(x, y, f);
-            outGrid.setRoomId(x, y, rid);
+            CellState cell{};
+            uint8_t fort = 0;
+            if (!readPOD(p, offset, cell.material) ||
+                !readPOD(p, offset, fort) ||
+                !readPOD(p, offset, cell.owner) ||
+                !readPOD(p, offset, cell.roomId) ||
+                !readPOD(p, offset, cell.visibility) ||
+                !readPOD(p, offset, cell.condition) ||
+                !readPOD(p, offset, cell.reserve) ||
+                !readPOD(p, offset, cell.hazard)) {
+                return false;
+            }
+            cell.fortified = (fort != 0);
+            if (isV4) {
+                if (!readPOD(p, offset, cell.wallLevel)) return false;
+                if (!cell.fortified) {
+                    cell.wallLevel = 0;
+                } else {
+                    cell.wallLevel = std::clamp<uint8_t>(cell.wallLevel, 1, 10);
+                }
+            } else {
+                cell.wallLevel = cell.fortified ? 1 : 0;
+            }
+            outGrid.setCell(x, y, cell);
         }
     }
 
+    // 2. Economy
     outEconomy = Economy{};
     for (size_t i = 0; i < static_cast<size_t>(ResourceType::Count); ++i) {
         FixedMilli bal = 0, cap = 0;
@@ -114,12 +392,364 @@ bool SaveSerializer::deserializeSnapshot(
         outEconomy.add(rt, bal);
     }
 
-    uint64_t encRng = 0;
-    if (!readPOD(p, offset, encRng)) return false;
-    outDirector = EncounterDirector(outMasterSeed);
-    outDirector.setRngState(encRng);
+    // 3. RoomGraph
+    RoomId nextRoomId = 1;
+    uint64_t roomCount = 0;
+    if (!readPOD(p, offset, nextRoomId) || !readPOD(p, offset, roomCount)) return false;
+    constexpr size_t kMinRoomBytes =
+        sizeof(RoomId) + sizeof(RoomType) + sizeof(FactionId) +
+        sizeof(int32_t) * 2 + sizeof(uint16_t) + sizeof(uint64_t);
+    if (!hasRemainingBytesForCount(p, offset, roomCount, kMinRoomBytes)) return false;
+    std::map<RoomId, RoomInstance> roomsMap;
+    for (uint64_t i = 0; i < roomCount; ++i) {
+        RoomInstance room;
+        uint64_t cellCount = 0;
+        if (!readPOD(p, offset, room.id) ||
+            !readPOD(p, offset, room.type) ||
+            !readPOD(p, offset, room.owner) ||
+            !readPOD(p, offset, room.level) ||
+            !readPOD(p, offset, room.upgradeProgress) ||
+            !readPOD(p, offset, room.condition) ||
+            !readPOD(p, offset, cellCount)) {
+            return false;
+        }
+        if (!hasRemainingBytesForCount(p, offset, cellCount, sizeof(int32_t) * 2)) return false;
+        for (uint64_t c = 0; c < cellCount; ++c) {
+            TileCoord tc{};
+            if (!readPOD(p, offset, tc.x) || !readPOD(p, offset, tc.y)) return false;
+            room.cells.insert(tc);
+        }
+        roomsMap.emplace(room.id, std::move(room));
+    }
+    outRooms.restoreState(roomsMap, nextRoomId);
 
-    return offset == p.size() && outEconomy.verifyInvariants();
+    // 4. Creature roster
+    uint64_t creatureCount = 0;
+    if (!readPOD(p, offset, creatureCount)) return false;
+    constexpr size_t kMinCreatureBytes =
+        sizeof(EntityId) + sizeof(SpeciesId) + sizeof(FactionId) +
+        sizeof(int32_t) * 5 + sizeof(int64_t) + sizeof(float) + sizeof(uint8_t) +
+        sizeof(CreatureStats) * 2 + sizeof(uint64_t);
+    if (!hasRemainingBytesForCount(p, offset, creatureCount, kMinCreatureBytes)) return false;
+    outCreatures.clear();
+    std::set<std::string> v2UsedNames;
+    for (uint64_t i = 0; i < creatureCount; ++i) {
+        EntityId eid = 0;
+        SpeciesId species = SpeciesId::Delver;
+        FactionId owner = FactionId::Player;
+        int32_t level = 1, morale = 75, loyalty = 75, hunger = 0, fatigue = 0;
+        int64_t xp = 0;
+        float needsAccum = 0.0f;
+        uint8_t left = 0;
+        CreatureStats stats{}, ceilings{};
+        uint64_t unlockCount = 0;
+        if (!readPOD(p, offset, eid) ||
+            !readPOD(p, offset, species) ||
+            !readPOD(p, offset, owner) ||
+            !readPOD(p, offset, level) ||
+            !readPOD(p, offset, xp) ||
+            !readPOD(p, offset, morale) ||
+            !readPOD(p, offset, loyalty) ||
+            !readPOD(p, offset, hunger) ||
+            !readPOD(p, offset, fatigue) ||
+            !readPOD(p, offset, needsAccum) ||
+            !readPOD(p, offset, left)) {
+            return false;
+        }
+        if (static_cast<uint8_t>(species) >= static_cast<uint8_t>(SpeciesId::Count)) {
+            return false;
+        }
+        std::string creatureName;
+        if (isV3OrNewer) {
+            if (!readString(p, offset, creatureName)) return false;
+        }
+        if (!readPOD(p, offset, stats) ||
+            !readPOD(p, offset, ceilings) ||
+            !readPOD(p, offset, unlockCount)) {
+            return false;
+        }
+        if (!hasRemainingBytesForCount(p, offset, unlockCount, sizeof(uint32_t))) return false;
+        std::set<std::string> unlocks;
+        for (uint64_t u = 0; u < unlockCount; ++u) {
+            std::string s;
+            if (!readString(p, offset, s)) return false;
+            unlocks.insert(std::move(s));
+        }
+        if (!isV3OrNewer) {
+            DeterministicRng fallbackRng(outMasterSeed ^ (eid * 0x9E3779B97F4A7C15ULL) ^ static_cast<uint64_t>(species));
+            creatureName = RosterUtils::generateGothicName(fallbackRng, species, v2UsedNames);
+            v2UsedNames.insert(creatureName);
+        }
+        outCreatures.emplace(
+            eid,
+            Creature::fromState(eid, species, owner, level, xp, morale, loyalty,
+                                hunger, fatigue, needsAccum, stats, ceilings, unlocks,
+                                left != 0, creatureName));
+    }
+
+    // 5. JobScheduler
+    JobId nextJobId = 1;
+    uint64_t jobCount = 0;
+    if (!readPOD(p, offset, nextJobId) || !readPOD(p, offset, jobCount)) return false;
+    constexpr size_t kMinJobBytes =
+        sizeof(JobId) * 2 + sizeof(JobKind) + sizeof(FactionId) +
+        sizeof(int32_t) * 3 + sizeof(RoomId) + sizeof(int64_t) * 2 +
+        sizeof(EntityId) + sizeof(JobState);
+    if (!hasRemainingBytesForCount(p, offset, jobCount, kMinJobBytes)) return false;
+    std::map<JobId, JobRecord> jobsMap;
+    for (uint64_t i = 0; i < jobCount; ++i) {
+        JobId key = 0;
+        JobRecord job{};
+        if (!readPOD(p, offset, key) ||
+            !readPOD(p, offset, job.id) ||
+            !readPOD(p, offset, job.kind) ||
+            !readPOD(p, offset, job.owner) ||
+            !readPOD(p, offset, job.priority) ||
+            !readPOD(p, offset, job.target.x) ||
+            !readPOD(p, offset, job.target.y) ||
+            !readPOD(p, offset, job.roomId) ||
+            !readPOD(p, offset, job.requiredWork) ||
+            !readPOD(p, offset, job.progress) ||
+            !readPOD(p, offset, job.assignedWorker) ||
+            !readPOD(p, offset, job.state)) {
+            return false;
+        }
+        jobsMap.emplace(key, job);
+    }
+    uint64_t assignCount = 0;
+    if (!readPOD(p, offset, assignCount)) return false;
+    if (!hasRemainingBytesForCount(p, offset, assignCount, sizeof(EntityId) + sizeof(JobId))) return false;
+    std::map<EntityId, JobId> assignsMap;
+    for (uint64_t i = 0; i < assignCount; ++i) {
+        EntityId wid = 0;
+        JobId jid = 0;
+        if (!readPOD(p, offset, wid) || !readPOD(p, offset, jid)) return false;
+        assignsMap.emplace(wid, jid);
+    }
+    outScheduler.restoreState(jobsMap, assignsMap, nextJobId);
+
+    // 6. PenSimulation
+    BeastId nextBeastId = 1;
+    uint64_t penCount = 0;
+    if (!readPOD(p, offset, nextBeastId) || !readPOD(p, offset, penCount)) return false;
+    constexpr size_t kMinPenBytes =
+        sizeof(RoomId) * 2 + sizeof(int32_t) * 2 + sizeof(FixedMilli) +
+        sizeof(float) * 2 + sizeof(uint64_t);
+    if (!hasRemainingBytesForCount(p, offset, penCount, kMinPenBytes)) return false;
+    std::map<RoomId, AnimalPenState> pensMap;
+    for (uint64_t i = 0; i < penCount; ++i) {
+        RoomId key = 0;
+        AnimalPenState pen{};
+        uint64_t beastCount = 0;
+        if (!readPOD(p, offset, key) ||
+            !readPOD(p, offset, pen.roomId) ||
+            !readPOD(p, offset, pen.capacity) ||
+            !readPOD(p, offset, pen.hygiene) ||
+            !readPOD(p, offset, pen.feedStored) ||
+            !readPOD(p, offset, pen.breedCooldown) ||
+            !readPOD(p, offset, pen.tickAccumSec) ||
+            !readPOD(p, offset, beastCount)) {
+            return false;
+        }
+        constexpr size_t kMinBeastBytes =
+            sizeof(BeastId) + sizeof(float) + sizeof(int32_t) * 3 + sizeof(BeastStage);
+        if (!hasRemainingBytesForCount(p, offset, beastCount, kMinBeastBytes)) return false;
+        pen.beasts.reserve(static_cast<size_t>(beastCount));
+        for (uint64_t b = 0; b < beastCount; ++b) {
+            PenBeast beast{};
+            if (!readPOD(p, offset, beast.id) ||
+                !readPOD(p, offset, beast.ageSeconds) ||
+                !readPOD(p, offset, beast.growth) ||
+                !readPOD(p, offset, beast.hunger) ||
+                !readPOD(p, offset, beast.health) ||
+                !readPOD(p, offset, beast.stage)) {
+                return false;
+            }
+            pen.beasts.push_back(beast);
+        }
+        pensMap.emplace(key, std::move(pen));
+    }
+    outPens.restoreState(pensMap, nextBeastId);
+
+    // 7. EncounterDirector
+    uint64_t encRng = 0;
+    double nextCheck = EncounterDirector::kEarliestProbeSec;
+    uint64_t nextEncId = 1;
+    uint64_t schedCount = 0;
+    if (!readPOD(p, offset, encRng) ||
+        !readPOD(p, offset, nextCheck) ||
+        !readPOD(p, offset, nextEncId) ||
+        !readPOD(p, offset, schedCount)) {
+        return false;
+    }
+    constexpr size_t kMinSchedBytes =
+        sizeof(uint64_t) + sizeof(EncounterKind) + sizeof(double) * 2 +
+        sizeof(int32_t) + sizeof(uint8_t) * 2;
+    if (!hasRemainingBytesForCount(p, offset, schedCount, kMinSchedBytes)) return false;
+    std::vector<ScheduledEncounter> schedVec;
+    schedVec.reserve(static_cast<size_t>(schedCount));
+    for (uint64_t i = 0; i < schedCount; ++i) {
+        ScheduledEncounter e{};
+        uint8_t warned = 0, triggered = 0;
+        if (!readPOD(p, offset, e.encounterId) ||
+            !readPOD(p, offset, e.kind) ||
+            !readPOD(p, offset, e.triggerTimeSec) ||
+            !readPOD(p, offset, e.warnTimeSec) ||
+            !readPOD(p, offset, e.threatBudget) ||
+            !readPOD(p, offset, warned) ||
+            !readPOD(p, offset, triggered)) {
+            return false;
+        }
+        e.warned = (warned != 0);
+        e.triggered = (triggered != 0);
+        schedVec.push_back(e);
+    }
+    outDirector = EncounterDirector(outMasterSeed);
+    outDirector.restoreState(encRng, schedVec, nextCheck, nextEncId);
+
+    // 8. Campaign meta state
+    outMeta = CampaignMetaSnapshot{};
+    if (!readPOD(p, offset, outMeta.dungeonHeartHP) ||
+        !readPOD(p, offset, outMeta.maxDungeonHeartHP) ||
+        !readPOD(p, offset, outMeta.outcome) ||
+        !readPOD(p, offset, outMeta.objectives.tilesExcavatedOrClaimed) ||
+        !readPOD(p, offset, outMeta.objectives.roomsBuilt) ||
+        !readPOD(p, offset, outMeta.objectives.creaturesHired) ||
+        !readPOD(p, offset, outMeta.objectives.raidWavesRepelled)) {
+        return false;
+    }
+
+    uint64_t raiderCount = 0;
+    if (!readPOD(p, offset, raiderCount)) return false;
+    constexpr size_t kMinRaiderBytes =
+        sizeof(uint64_t) + sizeof(EncounterKind) + sizeof(int32_t) * 3 + sizeof(double);
+    if (!hasRemainingBytesForCount(p, offset, raiderCount, kMinRaiderBytes)) return false;
+    outMeta.activeRaiders.reserve(static_cast<size_t>(raiderCount));
+    for (uint64_t i = 0; i < raiderCount; ++i) {
+        ActiveRaider r{};
+        if (!readPOD(p, offset, r.raiderId) ||
+            !readPOD(p, offset, r.waveKind) ||
+            !readPOD(p, offset, r.hp) ||
+            !readPOD(p, offset, r.maxHp) ||
+            !readPOD(p, offset, r.attack) ||
+            !readPOD(p, offset, r.attackCooldownSec)) {
+            return false;
+        }
+        outMeta.activeRaiders.push_back(r);
+    }
+
+    uint64_t seenCount = 0;
+    if (!readPOD(p, offset, seenCount)) return false;
+    constexpr size_t kMinSeenBytes =
+        sizeof(EncounterKind) + sizeof(int32_t) + sizeof(double);
+    if (!hasRemainingBytesForCount(p, offset, seenCount, kMinSeenBytes)) return false;
+    outMeta.raidsSeen.reserve(static_cast<size_t>(seenCount));
+    for (uint64_t i = 0; i < seenCount; ++i) {
+        ActiveRaidSummary s{};
+        if (!readPOD(p, offset, s.kind) ||
+            !readPOD(p, offset, s.threatBudget) ||
+            !readPOD(p, offset, s.spawnedAtSeconds)) {
+            return false;
+        }
+        outMeta.raidsSeen.push_back(s);
+    }
+
+    uint8_t waveActive = 0;
+    uint8_t genValid = 0;
+    if (!readPOD(p, offset, outMeta.nextRaiderId) ||
+        !readPOD(p, offset, outMeta.nextEntityId) ||
+        !readPOD(p, offset, outMeta.tickCount) ||
+        !readPOD(p, offset, outMeta.speedMultiplier) ||
+        !readPOD(p, offset, waveActive) ||
+        !readPOD(p, offset, outMeta.desertedCount) ||
+        !readPOD(p, offset, outMeta.lootRngState) ||
+        !readPOD(p, offset, outMeta.penRngState) ||
+        !readPOD(p, offset, genValid) ||
+        !readPOD(p, offset, outMeta.genReport.heartCoord.x) ||
+        !readPOD(p, offset, outMeta.genReport.heartCoord.y) ||
+        !readPOD(p, offset, outMeta.genReport.reachableOreCells) ||
+        !readPOD(p, offset, outMeta.genReport.reachableFungalCells) ||
+        !readPOD(p, offset, outMeta.genReport.reachableWaterCells)) {
+        return false;
+    }
+    outMeta.waveActive = (waveActive != 0);
+    outMeta.genReport.valid = (genValid != 0);
+
+    uint64_t floorGoldCount = 0;
+    if (!readPOD(p, offset, floorGoldCount)) return false;
+    if (!hasRemainingBytesForCount(p, offset, floorGoldCount, sizeof(int32_t) * 3)) return false;
+    for (uint64_t i = 0; i < floorGoldCount; ++i) {
+        TileCoord tc{};
+        int32_t amount = 0;
+        if (!readPOD(p, offset, tc.x) ||
+            !readPOD(p, offset, tc.y) ||
+            !readPOD(p, offset, amount)) {
+            return false;
+        }
+        if (amount > 0) {
+            outMeta.floorGold[tc] = amount;
+        }
+    }
+
+    if (isV3OrNewer) {
+        uint8_t bloodDrips = 1;
+        if (!readPOD(p, offset, outMeta.nameRngState) ||
+            !readPOD(p, offset, bloodDrips)) {
+            return false;
+        }
+        outMeta.bloodDripsEnabled = (bloodDrips != 0);
+    } else {
+        outMeta.nameRngState = outMasterSeed ^ 0x4E414D45ULL;
+        outMeta.bloodDripsEnabled = true;
+    }
+
+    if (isV4) {
+        if (!readPOD(p, offset, outMeta.nextSpawnQueueId)) return false;
+        if (outMeta.nextSpawnQueueId == 0) outMeta.nextSpawnQueueId = 1;
+
+        uint64_t spawnCount = 0;
+        if (!readPOD(p, offset, spawnCount)) return false;
+        constexpr size_t kMinSpawnBytes =
+            sizeof(uint64_t) + sizeof(SpeciesId) + sizeof(FactionId) + sizeof(float) * 2;
+        if (!hasRemainingBytesForCount(p, offset, spawnCount, kMinSpawnBytes)) return false;
+        outMeta.spawnQueue.reserve(static_cast<size_t>(spawnCount));
+        for (uint64_t i = 0; i < spawnCount; ++i) {
+            SpawnQueueEntry sq{};
+            if (!readPOD(p, offset, sq.queueId) ||
+                !readPOD(p, offset, sq.species) ||
+                !readPOD(p, offset, sq.owner) ||
+                !readPOD(p, offset, sq.totalDurationSec) ||
+                !readPOD(p, offset, sq.remainingSec)) {
+                return false;
+            }
+            if (static_cast<uint8_t>(sq.species) >= static_cast<uint8_t>(SpeciesId::Count)) {
+                return false;
+            }
+            outMeta.spawnQueue.push_back(sq);
+        }
+
+        uint64_t carryCount = 0;
+        if (!readPOD(p, offset, carryCount)) return false;
+        if (!hasRemainingBytesForCount(p, offset, carryCount, sizeof(EntityId) + sizeof(int32_t))) return false;
+        for (uint64_t i = 0; i < carryCount; ++i) {
+            EntityId eid = 0;
+            int32_t amt = 0;
+            if (!readPOD(p, offset, eid) || !readPOD(p, offset, amt)) return false;
+            if (amt > 0) {
+                outMeta.workerCarryGold[eid] = amt;
+            }
+        }
+    } else {
+        outMeta.nextSpawnQueueId = 1;
+        outMeta.spawnQueue.clear();
+        outMeta.workerCarryGold.clear();
+    }
+
+    return offset == p.size() &&
+           outEconomy.verifyInvariants() &&
+           outRooms.verifyInvariants() &&
+           outScheduler.verifyInvariants() &&
+           outPens.verifyInvariants();
 }
 
 } // namespace devil::core

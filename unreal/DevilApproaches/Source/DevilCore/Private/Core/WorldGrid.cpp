@@ -53,18 +53,53 @@ void WorldGrid::setRoomId(int32_t x, int32_t y, RoomId roomId) {
     markDirty(x, y);
 }
 
+Visibility WorldGrid::getVisibility(int32_t x, int32_t y) const noexcept {
+    return inBounds(x, y) ? cells_[idx(x, y)].visibility : Visibility::Unexplored;
+}
+
+void WorldGrid::revealRadius(int32_t cx, int32_t cy, int32_t radius) {
+    if (radius < 0) return;
+    const int32_t r2 = radius * radius;
+    const int32_t minX = std::max(0, cx - radius);
+    const int32_t maxX = std::min(width_ - 1, cx + radius);
+    const int32_t minY = std::max(0, cy - radius);
+    const int32_t maxY = std::min(height_ - 1, cy + radius);
+    for (int32_t y = minY; y <= maxY; ++y) {
+        const int32_t dy = y - cy;
+        for (int32_t x = minX; x <= maxX; ++x) {
+            const int32_t dx = x - cx;
+            if (dx * dx + dy * dy <= r2) {
+                CellState& cell = cells_[idx(x, y)];
+                if (cell.visibility != Visibility::Visible) {
+                    cell.visibility = Visibility::Visible;
+                    markDirty(x, y);
+                }
+            }
+        }
+    }
+}
+
 const CellState* WorldGrid::getCell(int32_t x, int32_t y) const noexcept {
     return inBounds(x, y) ? &cells_[idx(x, y)] : nullptr;
+}
+
+void WorldGrid::setCell(int32_t x, int32_t y, const CellState& cell) {
+    if (!inBounds(x, y)) return;
+    cells_[idx(x, y)] = cell;
+    markDirty(x, y);
 }
 
 bool WorldGrid::digTile(int32_t x, int32_t y, int32_t* outExtractedReserve) {
     if (!inBounds(x, y)) return false;
     CellState& cell = cells_[idx(x, y)];
-    if (cell.material != Material::Dirt && cell.material != Material::OreVein && cell.material != Material::Rubble) {
+    if (cell.material != Material::Dirt && cell.material != Material::OreVein &&
+        cell.material != Material::GoldSeam && cell.material != Material::Rubble) {
         return false;
     }
     if (outExtractedReserve) *outExtractedReserve = cell.reserve;
     cell.reserve = 0;
+    cell.fortified = false;
+    cell.wallLevel = 0;
     cell.material = Material::Empty;
     cell.visibility = Visibility::Visible;
     markDirty(x, y);
@@ -114,12 +149,41 @@ bool WorldGrid::claimTile(int32_t x, int32_t y, FactionId faction, bool requireA
 }
 
 bool WorldGrid::fortifyTile(int32_t x, int32_t y, FactionId faction) {
-    if (!inBounds(x, y)) return false;
+    if (!inBounds(x, y) || faction == FactionId::Neutral) return false;
     CellState& cell = cells_[idx(x, y)];
-    if (cell.owner != faction || cell.material == Material::Empty || cell.material == Material::Bedrock) {
+    if (cell.material == Material::Empty ||
+        cell.material == Material::Bedrock ||
+        cell.material == Material::SolidRock ||
+        cell.material == Material::Lava) {
         return false;
     }
+    if (cell.owner != faction) {
+        if (cell.owner != FactionId::Neutral || !hasOwnedNeighbor(x, y, faction)) {
+            return false;
+        }
+        cell.owner = faction;
+    }
     cell.fortified = true;
+    cell.wallLevel = std::max<uint8_t>(1, std::min<uint8_t>(10, cell.wallLevel));
+    cell.condition = 1000;
+    markDirty(x, y);
+    return true;
+}
+
+bool WorldGrid::upgradeWallTile(int32_t x, int32_t y, FactionId faction) {
+    if (!inBounds(x, y) || faction == FactionId::Neutral) return false;
+    CellState& cell = cells_[idx(x, y)];
+    if (!cell.fortified || cell.owner != faction || cell.wallLevel >= 10) return false;
+    if (cell.material == Material::Empty ||
+        cell.material == Material::Bedrock ||
+        cell.material == Material::SolidRock ||
+        cell.material == Material::Lava) {
+        return false;
+    }
+    if (cell.wallLevel == 0) {
+        cell.wallLevel = 1;
+    }
+    ++cell.wallLevel;
     cell.condition = 1000;
     markDirty(x, y);
     return true;
@@ -199,8 +263,24 @@ WorldGenReport WorldGrid::generateSeeded(uint64_t seed) {
     };
 
     placeCluster(Material::OreVein, 6, 4, 10, 300);
+    placeCluster(Material::GoldSeam, 4, 8, 22, 250);
     placeCluster(Material::FungalGround, 4, 4, 10, 200);
     placeCluster(Material::WaterSeep, 3, 4, 10, 500);
+
+    // Starter GoldSeam 2 diggable Dirt tiles east of the Heart reveal (radius 4)
+    const TileCoord starterGold{std::min(width_ - 2, hx + 6), hy};
+    for (int32_t dx = 2; dx <= 5; ++dx) {
+        const int32_t tx = hx + dx;
+        if (inBounds(tx, hy) && cells_[idx(tx, hy)].material != Material::Empty) {
+            cells_[idx(tx, hy)].material = Material::Dirt;
+            cells_[idx(tx, hy)].reserve = 0;
+        }
+    }
+    if (inBounds(starterGold.x, starterGold.y)) {
+        cells_[idx(starterGold.x, starterGold.y)].material = Material::GoldSeam;
+        cells_[idx(starterGold.x, starterGold.y)].reserve = 250;
+        cells_[idx(starterGold.x, starterGold.y)].visibility = Visibility::Visible;
+    }
 
     // Ensure clear excavatable corridor rays from heart toward all 4 directions so resources are never rock-sealed
     auto carveDirtIfRock = [&](int32_t x, int32_t y) {
@@ -220,7 +300,7 @@ WorldGenReport WorldGrid::generateSeeded(uint64_t seed) {
     for (int32_t y = 1; y < height_ - 1; ++y) {
         for (int32_t x = 1; x < width_ - 1; ++x) {
             Material m = cells_[idx(x, y)].material;
-            if (m == Material::OreVein || m == Material::FungalGround || m == Material::WaterSeep) {
+            if (m == Material::OreVein || m == Material::GoldSeam || m == Material::FungalGround || m == Material::WaterSeep) {
                 carveDirtIfRock(x + 1, y);
                 carveDirtIfRock(x - 1, y);
                 carveDirtIfRock(x, y + 1);

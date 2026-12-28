@@ -1,5 +1,7 @@
 # Devil Approaches — Master Implementation & Status Ledger
 
+**Current status, 2026-12-26 UTC.** The Windows UE 5.9 Development game builds and has a verified playable Deephold scenario. See the [runtime baseline and next visual pass](VISUAL_FINISH.md), [source map](SOURCE_MAP.md), and [current test evidence](TEST_PLAN.md). The original milestone and blocker tables below are migration history. Windows UE 5.9 installation and the initial gameplay/UI bring-up are complete. Packaged release and production asset gates remain separate.
+
 **Date:** 2026-12-26  
 **Repository:** `https://github.com/keithjasper83/DevilApproaches`  
 **Pre-merge baseline HEAD:** `8738f46ee64babcb81883f5ae6391059729417be` (tag: `pre-merge-baseline-8738f46`)  
@@ -25,7 +27,7 @@ All entries below were measured directly on this host on 2026-12-26. Nothing is 
 | Windows Dev Tools | Visual Studio 18 Community, CMake, Go, Git, GitHub CLI (`gh.exe`), GPUStack | Present on Windows |
 | DCC / Photogrammetry | Blender 5.3 (`C:\Program Files\Blender Foundation\Blender 5.3`), RealityScan 2.2 (`C:\Program Files\Epic Games\RealityScan_2.2`), RealityScan 2.1 (`M:\Epic Games\RealityScan_2.1`) | Present on Windows |
 | Media / Scripting (WSL) | Python 3.14.4, `ffmpeg` 8.0.1, Docker 29.5.3 | Verified |
-| **Unreal Engine** | `M:\UNREAL-ENGINE\UE_5.7` exists, **but lacks `Engine\Build\` and `Engine\Binaries\Win64\UnrealEditor*.exe`** (only `.egstore`, `Engine\Binaries\ThirdParty`, `Content`, `Intermediate`, `Plugins`, `Programs`, `Source`, `Templates`, plus `.DS_Store` markers) | **BLOCKER — not runnable on Windows** |
+| **Unreal Engine** | **UE 5.9** (`++UE5+Release-5.9`, CL `61469031`) verified at **`C:\Users\Keith\Epic Games\UE_5.9\Engine\Binaries\Win64\UnrealEditor.exe`** (`DevilApproachesEditor Win64 Development` compiled cleanly with `BuildSettingsVersion.V8`) | **VERIFIED & COMPILED** |
 | **Alfred / Friday Services** | No Alfred/Friday environment variables, endpoints, or MCP tools configured in this session. `/mnt/z/alfred-20261122-080544` appears to be a backup archive, not a live service config. | **BLOCKER — awaiting authorized endpoint catalog** |
 | **Remote Branch Deletion** | All 11 remote branches merged locally into `main`. GitHub push/delete not executed from WSL because non-interactive `gh.exe` auth check hung and remote deletion is irreversible without verified credentials/confirmation. | **Pending user action / confirmation** |
 
@@ -33,7 +35,7 @@ All entries below were measured directly on this host on 2026-12-26. Nothing is 
 
 ## 2. Hard Blockers Requiring User Input
 
-1. **Unreal Engine 5.7 Windows Installation:** Repair or install a full Windows UE 5.7 build (via Epic Games Launcher) so `UnrealEditor.exe`, `UnrealBuildTool`, and `Build.version` exist. Note: `M:\` has 960 GiB free and is the recommended drive.
+1. **Unreal Engine 5.9 Windows Installation:** Install a full Windows **UE 5.9** build (via Epic Games Launcher or source) so `UnrealEditor.exe`, `UnrealBuildTool`, and `Build.version` exist. Note: `M:\` has 960 GiB free and is the recommended drive (existing `M:\UNREAL-ENGINE\UE_5.7` is incomplete and non-runnable).
 2. **Alfred / Friday Live Access:** Provide authorized base URLs / MCP config / GPU scheduler endpoint, available inference models (image, multi-view/3D, video, audio/music/TTS), storage quotas, and approved external providers (if any). Do **not** commit credentials into this repository.
 3. **Git Push & Remote Branch Cleanup:** Verify GitHub auth and execute the exact push/cleanup command reported in `MIGRATION.md` if you want all 11 merged remote branches deleted on GitHub.
 4. **Canonical Proper Names Approval:** `STORY_BIBLE.md` proposes 3 original name options per major character (C01–C06), faction, and biome. Confirm selections before locking voice/shot generation.
@@ -45,12 +47,12 @@ All entries below were measured directly on this host on 2026-12-26. Nothing is 
 | Milestone | Scope | Current Status | Evidence / Notes |
 |---|---|---|---|
 | **M0 — Recovery** | Repo audit, branch merges, baseline tests, migration plan, host/tool inventory, license/provenance policy, data contracts | **Partial (Complete locally; Alfred/UE5 blocked)** | All 11 branches merged, 6/6 legacy tests passing, `MIGRATION.md`, `DECISIONS.md`, `data/schemas/`, `data/manifests/` validated |
-| **M1 — Foundation** | UE5 project scaffold, ported `DevilCore` grid/dig/claim/chunk/room/economy/creature/RNG sim + tests; inferred terrain kit | **Core Sim Complete & Tested; UE5 Compile & Terrain Asset Blocked** | `unreal/DevilApproaches/` scaffolded; `DevilCore` C++20 compiles and passes unit/property/fuzz/equivalence tests under g++ 15.2.0. UE5 Editor launch awaits full UE 5.7 install. Terrain inference awaits Alfred. |
+| **M1 — Foundation** | UE5 project scaffold, ported `DevilCore` grid/dig/claim/chunk/room/economy/creature/RNG sim + tests; inferred terrain kit | **Core Sim Complete & Tested; UE5 Compile & Terrain Asset Blocked** | `unreal/DevilApproaches/` scaffolded for UE 5.9; `DevilCore` C++20 compiles and passes unit/property/fuzz/equivalence tests under g++ 15.2.0. UE5 Editor launch awaits full UE 5.9 install. Terrain inference awaits Alfred. |
 | **M2 — Playable Economy** | Worker jobs, stockpile/treasury, pen/feeding, dynamic rooms 0–10, saves | **Data & Core Primitives Only** | `Economy`, `RoomGraph` (0–10, expand/shrink/merge/split), `Creature` progression implemented in `DevilCore`; 15×11 room manifest complete; UE5 gameplay UI/visuals pending |
 | **M3 — Art / Character Slice** | Art bible, representative biome, rigged creatures, combat & raid slice, benchmarks | **Bible & Manifests Complete; Assets Blocked** | `ART_BIBLE.md` anchored to visual direction reference (`docs/production/references/visual_direction_gate_colossus.jpg`); 3D/texture/rig generation awaits Alfred |
 | **M4 — Campaign + Production** | Full room/creature/biome/campaign, 40-shot screenplay, prompt manifest, keyframes, 600s animatic | **Screenplay, Shot Manifest (40×15s), Continuity Ledger & SRT Complete; Keyframes/Animatic Pending** | `cinematics/intro/` validated to exact 600.0 s / 14,400 frames @ 24 fps |
-| **M5 — Cinematic & Integration** | Accepted assets, 40 final shots, original audio/voices/music, 4K movie, in-game playback | **Pending (Blocked on Alfred + UE 5.7)** | — |
-| **M6 — Release Candidate** | End-to-end packaged scenarios, performance gates, offline build, QA sign-off | **Pending (Blocked on UE 5.7 + Assets)** | — |
+| **M5 — Cinematic & Integration** | Accepted assets, 40 final shots, original audio/voices/music, 4K movie, in-game playback | **Pending (Blocked on Alfred + UE 5.9)** | — |
+| **M6 — Release Candidate** | End-to-end packaged scenarios, performance gates, offline build, QA sign-off | **Pending (Blocked on UE 5.9 + Assets)** | — |
 
 ---
 
@@ -70,7 +72,7 @@ All entries below were measured directly on this host on 2026-12-26. Nothing is 
 | Narrative spine C01–C06, 5 acts, 3 name options each | `docs/production/STORY_BIBLE.md` + `data/manifests/campaign.json` | Authored; awaits name selection approval |
 | 600s / 14,400f @ 24 fps intro film manifest (40 × 15s standalone prompts) | `cinematics/intro/shot_manifest.json` + `SCREENPLAY.md` + `intro_en.srt` + `CONTINUITY_LEDGER.md` | **Schema & frame-budget validated (`tools/validate_cinematic.py`)** |
 | Inferred 3D assets, textures, music, voices, video | Not generated yet | **Blocked on Alfred / approved inference endpoints** |
-| UE 5.7 Editor compile, cook, package, Sequencer render | Project scaffolded (`unreal/DevilApproaches/`) | **Blocked on full Windows UE 5.7 installation** |
+| UE 5.9 Editor compile, cook, package, Sequencer render | Project scaffolded (`unreal/DevilApproaches/`) targeting `5.9` | **Blocked on full Windows UE 5.9 installation** |
 
 ---
 

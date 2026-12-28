@@ -14,8 +14,18 @@ public class DevilApproaches : ModuleRules
             "Engine",
             "InputCore",
             "EnhancedInput",
+            "Slate",
+            "SlateCore",
             "UMG",
             "DevilCore"
+        });
+
+        PrivateDependencyModuleNames.AddRange(new string[]
+        {
+            "HTTPServer",
+            "Json",
+            "JsonUtilities",
+            "RHI"
         });
     }
 }

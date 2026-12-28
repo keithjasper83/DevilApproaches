@@ -2,7 +2,7 @@
 
 ## 1. Pre-Migration Baseline & Destructive Branch Merge
 
-Before scaffolding Unreal Engine 5.7, all 11 unmerged remote branches on `origin` were merged into `main`.
+Before scaffolding Unreal Engine 5.9 (originally 5.7), all 11 unmerged remote branches on `origin` were merged into `main`.
 
 - **Pre-merge HEAD:** `8738f46ee64babcb81883f5ae6391059729417be` (Merge PR #5)
 - **Safety tag created locally:** `pre-merge-baseline-8738f46` → `8738f46`

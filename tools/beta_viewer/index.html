@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Devil Approaches — Beta 3D Showcase</title>
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --panel: rgba(16, 17, 22, 0.86);
+      --border: rgba(255, 130, 60, 0.24);
+      --text: #ece8e1;
+      --muted: #9a968f;
+      --ember: #ff6b2b;
+      --gold: #d4a657;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: "Segoe UI", system-ui, sans-serif; }
+    #canvas-wrap { position: fixed; inset: 0; }
+    #hud-top {
+      position: fixed; top: 16px; left: 16px; right: 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      pointer-events: none; z-index: 10;
+    }
+    .badge {
+      pointer-events: auto;
+      background: var(--panel); border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      padding: 10px 16px; border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.5);
+    }
+    .title { font-size: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
+    .subtitle { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .controls { display: flex; gap: 8px; pointer-events: auto; }
+    button {
+      background: var(--panel); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 600;
+      transition: all .15s ease;
+    }
+    button:hover { border-color: var(--ember); background: rgba(255, 107, 43, 0.16); }
+    button.active { background: rgba(255, 107, 43, 0.25); border-color: var(--ember); color: #fff; }
+    #sidebar {
+      position: fixed; left: 16px; bottom: 16px; width: 280px; max-height: calc(100vh - 110px);
+      overflow-y: auto; background: var(--panel); border: 1px solid var(--border);
+      backdrop-filter: blur(10px); border-radius: 12px; padding: 12px; z-index: 10;
+      box-shadow: 0 10px 30px rgba(0,0,0,.55);
+    }
+    #sidebar h3 {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold);
+      margin: 10px 0 6px; padding-bottom: 4px; border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    #sidebar h3:first-child { margin-top: 0; }
+    .item {
+      width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 4px; padding: 7px 10px; font-size: 12px; font-weight: 500;
+    }
+    .item span.tag { font-size: 10px; color: var(--muted); }
+    #status {
+      position: fixed; right: 16px; bottom: 16px;
+      background: var(--panel); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; font-size: 12px; color: var(--muted); z-index: 10;
+    }
+    #gallery-modal {
+      position: fixed; inset: 0; background: rgba(8,8,11,0.96); z-index: 30;
+      display: none; flex-direction: column; padding: 20px;
+    }
+    #gallery-modal.open { display: flex; }
+    #gallery-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    #gallery-stage {
+      flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    #gallery-stage img { max-width: 100%; max-height: 100%; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 20px 60px rgba(0,0,0,.7); }
+    #gallery-strip { display: flex; gap: 8px; overflow-x: auto; padding-top: 12px; justify-content: center; }
+    #gallery-strip img { height: 64px; border-radius: 6px; cursor: pointer; opacity: 0.65; border: 2px solid transparent; }
+    #gallery-strip img.active, #gallery-strip img:hover { opacity: 1; border-color: var(--ember); }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+
+  <div id="hud-top">
+    <div class="badge">
+      <div class="title">Devil Approaches</div>
+      <div class="subtitle">Beta 3D Asset &amp; Keyframe Viewer · Target: UE 5.9 (install pending) · Alfred FLUX.3 + TRELLIS.2</div>
+    </div>
+    <div class="controls">
+      <button id="btn-diorama">Diorama View</button>
+      <button id="btn-keyframes">Hero Keyframes</button>
+      <button id="btn-rotate" class="active">Auto-Rotate</button>
+      <button id="btn-fs">Fullscreen</button>
+    </div>
+  </div>
+
+  <div id="sidebar">
+    <h3>Characters (PBR GLB)</h3>
+    <div id="list-chars"></div>
+    <h3>Environment &amp; Props (PBR GLB)</h3>
+    <div id="list-env"></div>
+  </div>
+
+  <div id="status">Loading…</div>
+
+  <div id="gallery-modal">
+    <div id="gallery-header">
+      <div>
+        <div class="title" id="gallery-title">Opening Film Keyframes</div>
+        <div class="subtitle">40-shot intro film previews generated on Alfred FLUX.3 Klein</div>
+      </div>
+      <button id="btn-close-gallery">Close (Esc)</button>
+    </div>
+    <div id="gallery-stage"><img id="gallery-main" src="" alt="" /></div>
+    <div id="gallery-strip"></div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    const ASSETS = [
+      { id: 'CHR_C06_DEVIL_GATE_MASTER', label: 'C06 · Devil Gate Colossus', group: 'chars', tag: 'Boss GLB', file: '/masters/meshes/CHR_C06_DEVIL_GATE_MASTER.glb' },
+      { id: 'CHR_C02_COMMANDER_MASTER', label: 'C02 · Veteran Commander', group: 'chars', tag: 'Hero GLB', file: '/masters/meshes/CHR_C02_COMMANDER_MASTER.glb' },
+      { id: 'CHR_C04_OVERSEER_MASTER', label: 'C04 · Worker Overseer', group: 'chars', tag: 'Caste GLB', file: '/masters/meshes/CHR_C04_OVERSEER_MASTER.glb' },
+      { id: 'CHR_C03_ARCHIVIST_MASTER', label: 'C03 · Guild Archivist', group: 'chars', tag: 'Hero GLB', file: '/masters/meshes/CHR_C03_ARCHIVIST_MASTER.glb' },
+      { id: 'CHR_C05_ENVOY_MASTER', label: 'C05 · Surface Envoy', group: 'chars', tag: 'Hero GLB', file: '/masters/meshes/CHR_C05_ENVOY_MASTER.glb' },
+      { id: 'ENV_LIMESTONE_WALL_MOD_01', label: 'Modular Limestone Wall', group: 'env', tag: '2m×3m', file: '/masters/meshes/ENV_LIMESTONE_WALL_MOD_01.glb' },
+      { id: 'ENV_BASALT_PILLAR_01', label: 'Gothic Basalt Pillar', group: 'env', tag: 'Module', file: '/masters/meshes/ENV_BASALT_PILLAR_01.glb' },
+      { id: 'ENV_ORE_VEIN_01', label: 'Iron & Amber Ore Vein', group: 'env', tag: 'Node', file: '/masters/meshes/ENV_ORE_VEIN_01.glb' },
+      { id: 'PROP_GATE_COLOSSUS_BRAZIER_01', label: 'Wrought-Iron Brazier', group: 'env', tag: 'Prop', file: '/masters/meshes/PROP_GATE_COLOSSUS_BRAZIER_01.glb' },
+    ];
+
+    const KEYFRAMES = [
+      { title: 'S01 — Subterranean Limestone Cavern Cathedral', src: '/masters/keyframes/CIN_INTRO_S01_KF.png' },
+      { title: 'S10 — Underground Ore Carts & Braziers', src: '/masters/keyframes/CIN_INTRO_S10_KF.png' },
+      { title: 'S20 — Chained Tome Archive Chamber', src: '/masters/keyframes/CIN_INTRO_S20_KF.png' },
+      { title: 'S30 — Garrison Gatehouse Siege', src: '/masters/keyframes/CIN_INTRO_S30_KF.png' },
+      { title: 'S39 — Climax: "The Devil approaches."', src: '/masters/keyframes/CIN_INTRO_S39_KF.png' },
+    ];
+
+    const wrap = document.getElementById('canvas-wrap');
+    const statusEl = document.getElementById('status');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0c0d10);
+    scene.fog = new THREE.FogExp2(0x0c0d10, 0.085);
+
+    const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.05, 100);
+    camera.position.set(0, 1.4, 3.6);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    wrap.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.9;
+    controls.target.set(0, 0.9, 0);
+
+    // Gothic dramatic lighting (cold slate key + warm ember rim + subtle fill)
+    scene.add(new THREE.HemisphereLight(0x8899bb, 0x221612, 0.65));
+    const keyLight = new THREE.DirectionalLight(0xd8e2f0, 2.2);
+    keyLight.position.set(4, 6, 4);
+    keyLight.castShadow = true;
+    scene.add(keyLight);
+
+    const emberLight = new THREE.PointLight(0xff6b2b, 14, 14, 1.5);
+    emberLight.position.set(-2.5, 1.8, -1.8);
+    scene.add(emberLight);
+
+    const rimLight = new THREE.DirectionalLight(0xff9b55, 1.1);
+    rimLight.position.set(-3, 3, -4);
+    scene.add(rimLight);
+
+    const floor = new THREE.Mesh(
+      new THREE.CircleGeometry(12, 64),
+      new THREE.MeshStandardMaterial({ color: 0x15171c, roughness: 0.78, metalness: 0.15 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    const stage = new THREE.Group();
+    scene.add(stage);
+
+    const loader = new GLTFLoader();
+    const cache = new Map();
+
+    function setStatus(msg) { statusEl.textContent = msg; }
+
+    function loadGltf(url) {
+      if (cache.has(url)) return Promise.resolve(cache.get(url));
+      return new Promise((resolve, reject) => {
+        loader.load(url, (gltf) => {
+          cache.set(url, gltf);
+          resolve(gltf);
+        }, undefined, reject);
+      });
+    }
+
+    function normalizeToHeight(obj, targetHeight) {
+      const box = new THREE.Box3().setFromObject(obj);
+      const size = new THREE.Vector3();
+      box.getSize(size);
+      const scale = targetHeight / Math.max(size.y, 0.001);
+      obj.scale.multiplyScalar(scale);
+      const b2 = new THREE.Box3().setFromObject(obj);
+      const center = new THREE.Vector3();
+      b2.getCenter(center);
+      obj.position.x -= center.x;
+      obj.position.z -= center.z;
+      obj.position.y -= b2.min.y;
+      obj.traverse((c) => {
+        if (c.isMesh) {
+          c.castShadow = true;
+          c.receiveShadow = true;
+        }
+      });
+    }
+
+    async function showSingle(asset) {
+      document.querySelectorAll('#sidebar button.item').forEach((b) => b.classList.toggle('active', b.dataset.id === asset.id));
+      document.getElementById('btn-diorama').classList.remove('active');
+      stage.clear();
+      setStatus(`Loading ${asset.label}…`);
+      try {
+        const gltf = await loadGltf(asset.file);
+        const clone = gltf.scene.clone(true);
+        normalizeToHeight(clone, 1.9);
+        stage.add(clone);
+        controls.target.set(0, 0.95, 0);
+        camera.position.set(0, 1.45, 3.6);
+        setStatus(`Viewing: ${asset.label} (Drag to orbit · Scroll to zoom)`);
+      } catch (e) {
+        setStatus(`Failed loading ${asset.id}: ${e}`);
+      }
+    }
+
+    async function showDiorama() {
+      document.querySelectorAll('#sidebar button.item').forEach((b) => b.classList.remove('active'));
+      document.getElementById('btn-diorama').classList.add('active');
+      stage.clear();
+      setStatus('Assembling Gothic Dungeon Diorama…');
+      const placements = [
+        { file: '/masters/meshes/ENV_LIMESTONE_WALL_MOD_01.glb', h: 3.1, pos: [0, 0, -2.2], rotY: 0 },
+        { file: '/masters/meshes/ENV_BASALT_PILLAR_01.glb', h: 3.2, pos: [-2.1, 0, -1.5], rotY: 0.3 },
+        { file: '/masters/meshes/ENV_BASALT_PILLAR_01.glb', h: 3.2, pos: [2.1, 0, -1.5], rotY: -0.3 },
+        { file: '/masters/meshes/PROP_GATE_COLOSSUS_BRAZIER_01.glb', h: 1.05, pos: [-1.1, 0, 0.8], rotY: 0 },
+        { file: '/masters/meshes/ENV_ORE_VEIN_01.glb', h: 0.95, pos: [1.5, 0, 0.9], rotY: -0.8 },
+        { file: '/masters/meshes/CHR_C06_DEVIL_GATE_MASTER.glb', h: 2.55, pos: [0, 0, -0.7], rotY: 0 },
+        { file: '/masters/meshes/CHR_C02_COMMANDER_MASTER.glb', h: 1.85, pos: [-0.9, 0, 1.6], rotY: 0.5 },
+        { file: '/masters/meshes/CHR_C04_OVERSEER_MASTER.glb', h: 1.72, pos: [0.95, 0, 1.7], rotY: -0.45 },
+      ];
+      for (const p of placements) {
+        const gltf = await loadGltf(p.file);
+        const clone = gltf.scene.clone(true);
+        normalizeToHeight(clone, p.h);
+        clone.position.x += p.pos[0];
+        clone.position.z += p.pos[2];
+        clone.rotation.y = p.rotY;
+        stage.add(clone);
+      }
+      controls.target.set(0, 1.15, 0);
+      camera.position.set(0.4, 2.2, 6.2);
+      setStatus('Diorama Active · 8 Alfred PBR GLB instances');
+    }
+
+    // Build sidebar
+    const charsEl = document.getElementById('list-chars');
+    const envEl = document.getElementById('list-env');
+    for (const a of ASSETS) {
+      const btn = document.createElement('button');
+      btn.className = 'item';
+      btn.dataset.id = a.id;
+      btn.innerHTML = `<span>${a.label}</span><span class="tag">${a.tag}</span>`;
+      btn.onclick = () => showSingle(a);
+      (a.group === 'chars' ? charsEl : envEl).appendChild(btn);
+    }
+
+    document.getElementById('btn-diorama').onclick = showDiorama;
+    document.getElementById('btn-rotate').onclick = (e) => {
+      controls.autoRotate = !controls.autoRotate;
+      e.currentTarget.classList.toggle('active', controls.autoRotate);
+    };
+    document.getElementById('btn-fs').onclick = () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
+
+    // Keyframe gallery
+    const modal = document.getElementById('gallery-modal');
+    const gMain = document.getElementById('gallery-main');
+    const gTitle = document.getElementById('gallery-title');
+    const gStrip = document.getElementById('gallery-strip');
+    function openKeyframe(idx) {
+      const k = KEYFRAMES[idx];
+      gTitle.textContent = k.title;
+      gMain.src = k.src;
+      gStrip.querySelectorAll('img').forEach((im, i) => im.classList.toggle('active', i === idx));
+    }
+    KEYFRAMES.forEach((k, i) => {
+      const im = document.createElement('img');
+      im.src = k.src;
+      im.title = k.title;
+      im.onclick = () => openKeyframe(i);
+      gStrip.appendChild(im);
+    });
+    document.getElementById('btn-keyframes').onclick = () => { modal.classList.add('open'); openKeyframe(4); };
+    document.getElementById('btn-close-gallery').onclick = () => modal.classList.remove('open');
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') modal.classList.remove('open');
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
+
+    function animate(t) {
+      requestAnimationFrame(animate);
+      emberLight.intensity = 12 + Math.sin(t * 0.004) * 2.5 + Math.cos(t * 0.009) * 1.2;
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate(0);
+
+    // Start directly on the dramatic Diorama view!
+    showDiorama();
+  </script>
+</body>
+</html>

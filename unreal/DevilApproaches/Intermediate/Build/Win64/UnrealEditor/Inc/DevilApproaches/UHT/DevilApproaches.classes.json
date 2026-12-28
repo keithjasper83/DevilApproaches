@@ -1,0 +1,30 @@
+{
+  "Classes": [
+    "CharacterFeedbackComponent",
+    "ChunkVisualBuilder",
+    "DebugRuntimeApiSubsystem",
+    "DevilApproachesGameMode",
+    "DevilApproachesHUD",
+    "DungeonAudioSubsystem",
+    "DungeonPlayerController",
+    "DungeonSimSubsystem"
+  ],
+  "Structs": [
+    "ChunkHISMSet",
+    "CrumbleShard",
+    "DungeonMusicStateSpec",
+    "DungeonVODuckingPolicy"
+  ],
+  "Enums": [
+    "ECharacterMood",
+    "EDungeonAudioBus",
+    "EDungeonMusicState",
+    "EHUDFlowState",
+    "ERosterTab"
+  ],
+  "Delegates": [
+    "OnDungeonAudioBusVolumeChanged__DelegateSignature",
+    "OnDungeonMusicStateChanged__DelegateSignature"
+  ],
+  "ScriptNames": {}
+}

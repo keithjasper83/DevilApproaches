@@ -4,10 +4,10 @@
 namespace devil::core {
 
 Economy::Economy() {
-    capacities_[static_cast<size_t>(ResourceType::Gold)]          = 5000 * kMilliScale;
-    capacities_[static_cast<size_t>(ResourceType::Stone)]         = 2000 * kMilliScale;
+    capacities_[static_cast<size_t>(ResourceType::Gold)]          = 1000 * kMilliScale;
+    capacities_[static_cast<size_t>(ResourceType::Stone)]         = 1000 * kMilliScale;
     capacities_[static_cast<size_t>(ResourceType::Ore)]           = 1000 * kMilliScale;
-    capacities_[static_cast<size_t>(ResourceType::FungalTimber)]  = 1000 * kMilliScale;
+    capacities_[static_cast<size_t>(ResourceType::FungalTimber)]  = 400 * kMilliScale;
     capacities_[static_cast<size_t>(ResourceType::Food)]          = 800 * kMilliScale;
     capacities_[static_cast<size_t>(ResourceType::Water)]         = 800 * kMilliScale;
     capacities_[static_cast<size_t>(ResourceType::ArcaneEssence)] = 400 * kMilliScale;

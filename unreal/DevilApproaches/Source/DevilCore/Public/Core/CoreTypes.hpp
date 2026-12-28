@@ -1,6 +1,11 @@
 #pragma once
 #include <cstdint>
 #include <functional>
+#include <string>
+
+#ifndef DEVILCORE_API
+#define DEVILCORE_API
+#endif
 
 namespace devil::core {
 
@@ -48,7 +53,58 @@ enum class Material : uint8_t {
     Empty,           // Excavated traversable floor
     Rubble,          // Collapsed debris
     Lava,            // Thermal hazard
-    Breach           // Active Nether rupture
+    Breach,          // Active Nether rupture
+    GoldSeam         // Excavatable finite gold seam
+};
+
+enum class HostileRole : uint8_t {
+    Soldier = 0,
+    Archer,
+    Spellcaster,
+    Tank
+};
+
+struct SpatialEnemy {
+    EntityId id = 0;
+    HostileRole role = HostileRole::Soldier;
+    TileCoord tile{0, 0};
+    int32_t hp = 100;
+    int32_t maxHp = 100;
+    int32_t attack = 12;
+    bool blocksMovement = false;
+};
+
+enum class BossEncounterState : uint8_t {
+    Idle = 0,
+    Engaged,
+    Vulnerable,
+    Disengaging,
+    Defeated
+};
+
+enum class BiomeId : uint8_t {
+    Deephold = 0,
+    SunkenRoots,
+    CinderKilns,
+    SaltCatacombs,
+    HollowSanctum
+};
+
+struct BossEncounterRuntime {
+    int32_t missionNumber = 0;
+    std::string bossId;
+    TileCoord arenaMin{0, 0};
+    TileCoord arenaMax{0, 0};
+    int32_t hp = 0;
+    int32_t maxHp = 0;
+    int32_t phase = 1;
+    int32_t maxPhases = 1;
+    BossEncounterState state = BossEncounterState::Idle;
+    float disengageTimerSec = 0.0f;
+    float disengageDurationSec = 6.0f;
+    float vulnerabilityTimerSec = 0.0f;
+    int32_t revealedHintLevel = 0;
+    bool gateUnlocked = false;
 };
 
 enum class FactionId : uint8_t {
@@ -107,12 +163,29 @@ enum class RoomType : uint8_t {
 
 enum class SpeciesId : uint8_t {
     Delver = 0,
-    IroncladBrute,
-    VeinStalker,
-    GlyphScribe,
-    CinderArbalest,
-    AshMarshal,
-    Count
+    IroncladBrute = 1,
+    VeinStalker = 2,
+    GlyphScribe = 3,
+    CinderArbalest = 4,
+    AshMarshal = 5,
+    DeepSapper = 6,
+    Runesmith = 7,
+    BlightAlchemist = 8,
+    CryptWarden = 9,
+    HoundMaster = 10,
+    VeilWeaver = 11,
+    IronPionier = 12,
+    OmenSeer = 13,
+    PyreExecutioner = 14,
+    Count = 15
+};
+
+struct SpawnQueueEntry {
+    uint64_t queueId = 0;
+    SpeciesId species = SpeciesId::Delver;
+    FactionId owner = FactionId::Player;
+    float totalDurationSec = 10.0f;
+    float remainingSec = 10.0f;
 };
 
 } // namespace devil::core

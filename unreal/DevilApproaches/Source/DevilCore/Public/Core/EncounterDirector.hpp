@@ -25,7 +25,7 @@ struct ScheduledEncounter {
     bool triggered = false;
 };
 
-class EncounterDirector {
+class DEVILCORE_API EncounterDirector {
 public:
     explicit EncounterDirector(uint64_t masterSeed);
 
@@ -35,6 +35,12 @@ public:
     const std::vector<ScheduledEncounter>& scheduled() const noexcept { return queue_; }
     uint64_t rngState() const noexcept { return rng_.state(); }
     void setRngState(uint64_t state) noexcept { rng_.setState(state); }
+    double nextScheduleCheckSec() const noexcept { return nextScheduleCheckSec_; }
+    uint64_t nextEncounterId() const noexcept { return nextEncounterId_; }
+    void restoreState(uint64_t rngState,
+                      const std::vector<ScheduledEncounter>& queue,
+                      double nextScheduleCheckSec,
+                      uint64_t nextEncounterId);
 
     static constexpr double kGracePeriodSec = 900.0;
     static constexpr double kEarliestProbeSec = 480.0;

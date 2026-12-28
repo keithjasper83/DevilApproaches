@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Devil Approaches — Variant C Animated Grimdark UI Showcase</title>
+<style>
+  :root {
+    --bg-void: #040406;
+    --bg-slate: #0b0c10;
+    --iron-edge: #2c2f36;
+    --iron-hi: #565a66;
+    --gold: #f0c048;
+    --amber: #ff9d3b;
+    --crimson: #8f1111;
+    --crimson-hi: #d82a2a;
+    --ivory: #ece6d8;
+    --muted: #98928a;
+    --font-display: "Cinzel", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --font-ui: "Segoe UI", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: radial-gradient(circle at 50% 0%, #161820 0%, #050507 62%, #020203 100%);
+    color: var(--ivory);
+    font-family: var(--font-ui);
+    min-height: 100vh;
+  }
+
+  .wrap {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 24px 24px 72px;
+  }
+
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 26px;
+    background: linear-gradient(180deg, rgba(16,17,22,0.96), rgba(6,6,8,0.98));
+    border: 1px solid #353842;
+    box-shadow: 0 18px 48px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.06);
+    margin-bottom: 26px;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    margin: 0 0 4px;
+    font-size: 28px;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    text-shadow: 0 0 18px rgba(240,192,72,0.3);
+  }
+  .hero p { margin: 0; color: var(--muted); font-size: 13px; }
+
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .ctrl-btn {
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ivory);
+    background: #14161c;
+    border: 1px solid #484c58;
+    padding: 9px 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.08);
+    transition: all 0.15s ease;
+  }
+  .ctrl-btn:hover { border-color: var(--crimson-hi); box-shadow: 0 0 16px rgba(216,42,42,0.45); }
+  .ctrl-btn.active { border-color: var(--gold); color: var(--gold); box-shadow: 0 0 16px rgba(240,192,72,0.35); }
+
+  section.panel {
+    margin-top: 28px;
+    padding: 20px 24px 26px;
+    background: rgba(8,9,12,0.94);
+    border: 1px solid #2b2e36;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.75);
+    position: relative;
+  }
+  section.panel h2 {
+    font-family: var(--font-display);
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    margin: 0 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #282b33;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  section.panel h2 span {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* Continuous Variant C Top Resource Bar */
+  .topbar-stage {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.9);
+  }
+  .topbar-stage img.bar-art {
+    width: 100%;
+    display: block;
+    filter: contrast(1.06) saturate(1.08);
+  }
+  .topbar-nums {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr repeat(7, 1.02fr) 1fr;
+    align-items: end;
+    padding-bottom: 10px;
+    pointer-events: none;
+  }
+  .res-num {
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff6dc;
+    text-shadow: 0 2px 6px #000, 0 0 10px #000, 0 0 4px #000;
+    letter-spacing: 0.04em;
+  }
+
+  /* Blood Drip Overlay (toggleable for ratings/censoring) */
+  .blood-layer {
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  body.no-blood .blood-layer { opacity: 0 !important; }
+
+  /* Animated Unit Portraits Grid */
+  .portraits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 28px 24px;
+    padding: 10px 6px;
+  }
+  .portrait-card {
+    background: radial-gradient(circle at 50% 45%, #151418 0%, #060608 72%);
+    border: 1px solid #2b2e35;
+    padding: 18px 16px 16px;
+    text-align: center;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.8);
+    position: relative;
+    overflow: visible;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .portrait-card:hover {
+    border-color: #6b4e24;
+    transform: translateY(-2px);
+    z-index: 10;
+  }
+  .medallion-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: visible;
+    background: transparent;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+  }
+  .inner-viewport {
+    position: absolute;
+    inset: 0;
+    clip-path: circle(34.5% at 50% 50%);
+    background: #050507;
+  }
+  .medallion-inner {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 58%;
+    will-change: transform, filter;
+  }
+  .medallion-inner img,
+  .medallion-inner video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    user-select: none;
+  }
+  img.medallion-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+    user-select: none;
+    z-index: 4;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,0.85));
+  }
+  canvas.fx-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+  }
+  canvas.breakout-canvas {
+    position: absolute;
+    inset: -18%;
+    width: 136%;
+    height: 136%;
+    pointer-events: none;
+    z-index: 6;
+  }
+  .unit-name {
+    font-family: var(--font-display);
+    font-size: 16px;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    margin: 2px 0 3px;
+  }
+  .unit-role {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .anim-tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border: 1px solid #3c3f49;
+    background: #101218;
+    color: #d7ccb8;
+  }
+
+  /* Contemptuous Shoulder Shrug Animation */
+  @keyframes shrugAnim {
+    0%   { transform: translateY(0) rotate(0deg); }
+    18%  { transform: translateY(-9px) rotate(-3deg) scale(1.03); }
+    48%  { transform: translateY(-10px) rotate(3deg) scale(1.03); }
+    72%  { transform: translateY(-6px) rotate(-1.5deg) scale(1.015); }
+    100% { transform: translateY(0) rotate(0deg); }
+  }
+  .do-shrug { animation: shrugAnim 0.95s cubic-bezier(.3,.1,.2,1); }
+
+  /* Brute inner menacing breath/turn (placeholder until true Wan2.2 / Blender loop) */
+  @keyframes spin360 {
+    0%   { transform: translateX(0) scale(1); filter: brightness(1); }
+    25%  { transform: translateX(-6px) scale(1.04); filter: brightness(1.22); }
+    50%  { transform: translateX(6px) scale(1.05); filter: brightness(1.28); }
+    75%  { transform: translateX(-3px) scale(1.02); filter: brightness(1.12); }
+    100% { transform: translateX(0) scale(1); filter: brightness(1); }
+  }
+  .do-spin { animation: spin360 0.90s ease-in-out; }
+
+  /* Delver Pickaxe Twist / Check / Swing */
+  @keyframes pickaxeCheck {
+    0%   { transform: rotate(0deg) translate(0, 0); }
+    22%  { transform: rotate(-9deg) translate(-4px, -3px) scale(1.03); }
+    50%  { transform: rotate(11deg) translate(5px, -5px) scale(1.05); }
+    78%  { transform: rotate(-4deg) translate(-2px, 0); }
+    100% { transform: rotate(0deg) translate(0, 0); }
+  }
+  .do-pickaxe { animation: pickaxeCheck 0.88s ease-in-out; }
+
+  /* Panel Frame & Buttons Row */
+  .frame-btn-grid {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 22px;
+    align-items: center;
+  }
+  @media (max-width: 900px) { .frame-btn-grid { grid-template-columns: 1fr; } }
+
+  .frame-demo { position: relative; }
+  .frame-demo img { width: 100%; display: block; border-radius: 4px; }
+  .btn-stack { display: flex; flex-direction: column; gap: 14px; }
+  .btn-demo {
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.12s ease, filter 0.15s ease;
+  }
+  .btn-demo:hover { transform: scale(1.02); filter: brightness(1.12); }
+  .btn-demo img { width: 100%; display: block; border-radius: 4px; }
+  .btn-demo span {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 16px;
+    letter-spacing: 0.12em;
+    color: #f4eedf;
+    text-shadow: 0 2px 6px #000, 0 0 10px rgba(0,0,0,0.9);
+    pointer-events: none;
+  }
+  /* Compact Palette, Typography, Rooms & UI System Reference */
+  .ref-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+  }
+  .swatch-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid #2c2f36;
+    background: #08090c;
+  }
+  .swatch-chip {
+    width: 28px;
+    height: 28px;
+    border: 1px solid #6b4e24;
+    flex-shrink: 0;
+  }
+  .room-strip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .room-card {
+    border: 1px solid #2b2e36;
+    background: #08090c;
+    padding: 10px;
+    text-align: center;
+  }
+  .room-card .sprite-frame {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 6px;
+    background-size: 400% 100%;
+    background-repeat: no-repeat;
+  }
+  .sheet-strip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .sheet-card {
+    border: 1px solid #2b2e36;
+    background: #08090c;
+    padding: 10px;
+  }
+  .sheet-card img { width: 100%; display: block; }
+  .sheet-card .lbl { font-family: var(--font-display); font-size: 12px; color: var(--gold); margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <h1>DEVIL APPROACHES — VARIANT C SHOWCASE</h1>
+      <p>Ultra-grim barbed-wire blackened iron frames paired with bright jewel-gold icons &amp; live randomized portrait animations.</p>
+    </div>
+    <div class="controls">
+      <button class="ctrl-btn active" id="btnBlood" onclick="toggleBlood()">Blood Drips: ON</button>
+      <button class="ctrl-btn" onclick="triggerAllShrugs()">Trigger Contempt Shrugs</button>
+      <button class="ctrl-btn" onclick="triggerAllSpecials()">Trigger All Specials Now</button>
+    </div>
+  </header>
+
+  <!-- 1. Continuous Resource Bar -->
+  <section class="panel">
+    <h2>Continuous Grimdark Resource Bar <span>Variant C Official Header</span></h2>
+    <div class="topbar-stage">
+      <img class="bar-art" src="./assets/variant_c/UI_TopBar_C.png" alt="Variant C Continuous Gothic Resource Bar" />
+      <div class="topbar-nums">
+        <div></div>
+        <div class="res-num">1500</div>
+        <div class="res-num">420</div>
+        <div class="res-num">85</div>
+        <div class="res-num">210</div>
+        <div class="res-num">6 / 8</div>
+        <div class="res-num">140</div>
+        <div class="res-num">32</div>
+        <div></div>
+      </div>
+      <canvas class="fx-canvas blood-layer" id="bloodTopbar"></canvas>
+    </div>
+  </section>
+
+  <!-- 2. Live Animated Unit Portraits (2.5D Frame-Breaking Z-Depth) -->
+  <section class="panel">
+    <h2>Live 2.5D Animated Unit Portraits <span>Locked Barbed-Wire Rings · Effects Break Out in Z (±18%)</span></h2>
+    <div class="portraits-grid">
+
+      <!-- Delver Hero (Pickaxe sparks break out past upper-right rim) -->
+      <div class="portrait-card">
+        <div class="medallion-box">
+          <div class="inner-viewport">
+            <div class="medallion-inner" id="inner-delver-hero">
+              <img src="./assets/variant_c/split/INNER_PORTRAIT_Delver_C.png" alt="Delver Hero Content" />
+            </div>
+          </div>
+          <img class="medallion-ring" src="./assets/variant_c/split/RING_PORTRAIT_Delver_C.png" alt="Stationary Barbed-Wire Frame" />
+          <canvas class="breakout-canvas" id="fx-delver-hero"></canvas>
+        </div>
+        <div class="unit-name">Delver (Hero)</div>
+        <div class="unit-role">Fast Miner &amp; Wall Fortifier</div>
+        <div class="anim-tag" id="tag-delver-hero">2.5D Breakout · Pickaxe Sparks</div>
+      </div>
+
+      <!-- Delver Bar (Warm lantern glow spills out over lower-right rim) -->
+      <div class="portrait-card">
+        <div class="medallion-box">
+          <div class="inner-viewport">
+            <div class="medallion-inner" id="inner-delver-bar">
+              <img src="./assets/variant_c/split/INNER_PORTRAIT_Delver_Bar_C.png" alt="Delver Lantern Content" />
+            </div>
+          </div>
+          <img class="medallion-ring" src="./assets/variant_c/split/RING_PORTRAIT_Delver_Bar_C.png" alt="Stationary Barbed-Wire Frame" />
+          <canvas class="breakout-canvas" id="fx-delver-bar"></canvas>
+        </div>
+        <div class="unit-name">Delver (Lantern)</div>
+        <div class="unit-role">Scout &amp; Gold Hauler</div>
+        <div class="anim-tag" id="tag-delver-bar">2.5D Breakout · Lantern Spill</div>
+      </div>
+
+      <!-- Ironclad Brute (Crimson eye flares & furnace embers break out past spikes) -->
+      <div class="portrait-card">
+        <div class="medallion-box">
+          <div class="inner-viewport">
+            <div class="medallion-inner" id="inner-brute">
+              <img src="./assets/variant_c/split/INNER_PORTRAIT_Brute_Hero_C.png" alt="Ironclad Brute Content" />
+            </div>
+          </div>
+          <img class="medallion-ring" src="./assets/variant_c/split/RING_PORTRAIT_Brute_Hero_C.png" alt="Stationary Barbed-Wire Frame" />
+          <canvas class="breakout-canvas" id="fx-brute"></canvas>
+        </div>
+        <div class="unit-name">Ironclad Brute</div>
+        <div class="unit-role">Heavy Guard (Slow Tank)</div>
+        <div class="anim-tag" id="tag-brute">2.5D Breakout · Crimson Flare</div>
+      </div>
+
+      <!-- Glyph Scribe (Branching lightning breaks RIGHT OUT past barbed-wire ring) -->
+      <div class="portrait-card">
+        <div class="medallion-box">
+          <div class="inner-viewport">
+            <div class="medallion-inner" id="inner-scribe">
+              <img src="./assets/variant_c/split/INNER_PORTRAIT_Scribe_Hero_C.png" alt="Glyph Scribe Content" />
+            </div>
+          </div>
+          <img class="medallion-ring" src="./assets/variant_c/split/RING_PORTRAIT_Scribe_Hero_C.png" alt="Stationary Barbed-Wire Frame" />
+          <canvas class="breakout-canvas" id="fx-scribe"></canvas>
+        </div>
+        <div class="unit-name">Glyph Scribe</div>
+        <div class="unit-role">Archive Necromancer</div>
+        <div class="anim-tag" id="tag-scribe">2.5D Breakout · Lightning</div>
+      </div>
+
+      <!-- Cinder Arbalest (Actual archer-firing.mp4 inside LOCKED barbed-wire ring + breakout bolt!) -->
+      <div class="portrait-card">
+        <div class="medallion-box">
+          <div class="inner-viewport">
+            <div class="medallion-inner" id="inner-arbalest">
+              <video id="vid-arbalest" src="./assets/variant_c/archer_firing.mp4" autoplay loop muted playsinline style="transform: scale(1.18) translate(1%, -2%);"></video>
+            </div>
+          </div>
+          <img class="medallion-ring" src="./assets/variant_c/split/RING_PORTRAIT_Delver_C.png" alt="Stationary Barbed-Wire Frame" />
+          <canvas class="breakout-canvas" id="fx-arbalest"></canvas>
+        </div>
+        <div class="unit-name">Cinder Arbalest</div>
+        <div class="unit-role">Ranged Marksman</div>
+        <div class="anim-tag" id="tag-arbalest">2.5D Breakout · Live Bow &amp; Arrow</div>
+      </div>
+
+      <!-- Vein Stalker (Emerald ore wisps drift outside spikes) -->
+      <div class="portrait-card">
+        <div class="medallion-box">
+          <div class="inner-viewport">
+            <div class="medallion-inner" id="inner-stalker">
+              <img src="./assets/variant_c/split/INNER_PORTRAIT_VeinStalker_Hero_C.png" alt="Vein Stalker Content" />
+            </div>
+          </div>
+          <img class="medallion-ring" src="./assets/variant_c/split/RING_PORTRAIT_VeinStalker_Hero_C.png" alt="Stationary Barbed-Wire Frame" />
+          <canvas class="breakout-canvas" id="fx-stalker"></canvas>
+        </div>
+        <div class="unit-name">Vein Stalker</div>
+        <div class="unit-role">Fast Shadow Assassin</div>
+        <div class="anim-tag" id="tag-stalker">2.5D Breakout · Blade Wisps</div>
+      </div>
+
+      <!-- Ash Marshal (Molten embers break out past spikes) -->
+      <div class="portrait-card">
+        <div class="medallion-box">
+          <div class="inner-viewport">
+            <div class="medallion-inner" id="inner-marshal">
+              <img src="./assets/variant_c/split/INNER_PORTRAIT_AshMarshal_Hero_C.png" alt="Ash Marshal Content" />
+            </div>
+          </div>
+          <img class="medallion-ring" src="./assets/variant_c/split/RING_PORTRAIT_AshMarshal_Hero_C.png" alt="Stationary Barbed-Wire Frame" />
+          <canvas class="breakout-canvas" id="fx-marshal"></canvas>
+        </div>
+        <div class="unit-name">Ash Marshal</div>
+        <div class="unit-role">War Commander</div>
+        <div class="anim-tag" id="tag-marshal">2.5D Breakout · Ember Banner</div>
+      </div>
+
+      <!-- Units #7..#15 (Blender 5.3 Studio Busts + Cleared Rings + Breakout FX) -->
+      <div class="portrait-card">
+        <div class="medallion-box">
+          <div class="inner-viewport"><div class="medallion-inner" id="inner-deep-sapper"><img src="./assets/PORTRAIT_INNER_DeepSapper.png" alt="Deep Sapper Content" /></div></div>
+          <img class="medallion-ring" src="./assets/PORTRAIT_RING_DeepSapper.png" alt="Stationary Barbed-Wire Frame" />
+          <canvas class="breakout-canvas" id="fx-deep-sapper"></canvas>
+        </div>
+        <div class="unit-name">Deep Sapper</div>
+        <div class="unit-role">Demolitionist</div>
+        <div class="anim-tag" id="tag-deep-sapper">2.5D Breakout · Detonator Embers</div>
+      </div>
+
+      <div class="portrait-card">
+        <div class="medallion-box">
+          <div class="inner-viewport"><div class="medallion-inner" id="inner-runesmith"><img src="./assets/PORTRAIT_INNER_Runesmith.png" alt="Runesmith Content" /></div></div>
+          <img class="medallion-ring" src="./assets/PORTRAIT_RING_Runesmith.png" alt="Stationary Barbed-Wire Frame" />
+          <canvas class="breakout-canvas" id="fx-runesmith"></canvas>
+        </div>
+        <div class="unit-name">Runesmith</div>
+        <div class="unit-role">Artificer</div>
+        <div class="anim-tag" id="tag-runesmith">2.5D Breakout · Runic Anvil Arcs</div>
+      </div>
+
+      <div class="portrait-card">
+        <div class="medallion-box">
+          <div class="inner-viewport"><div class="medallion-inner" id="inner-blight-alchemist"><img src="./assets/PORTRAIT_INNER_BlightAlchemist.png" alt="Blight Alchemist Content" /></div></div>
+          <img class="medallion-ring" src="./assets/PORTRAIT_RING_BlightAlchemist.png" alt="Stationary Barbed-Wire Frame" />
+          <canvas class="breakout-canvas" id="fx-blight-alchemist"></canvas>
+        </div>
+        <div class="unit-name">Blight Alchemist</div>
+        <div class="unit-role">Alchemist</div>
+        <div class="anim-tag" id="tag-blight-alchemist">2.5D Breakout · Toxic Wisps</div>
+      </div>
+
+      <div class="portrait-card">
+        <div class="medallion-box">
+          <div class="inner-viewport"><div class="medallion-inner" id="inner-crypt-warden"><img src="./assets/PORTRAIT_INNER_CryptWarden.png" alt="Crypt Warden Content" /></div></div>
+          <img class="medallion-ring" src="./assets/PORTRAIT_RING_CryptWarden.png" alt="Stationary Barbed-Wire Frame" />
+          <canvas class="breakout-canvas" id="fx-crypt-warden"></canvas>
+        </div>
+        <div class="unit-name">Crypt Warden</div>
+        <div class="unit-role">Sentinel</div>
+        <div class="anim-tag" id="tag-crypt-warden">2.5D Breakout · Bastion Shockwaves</div>
+      </div>
+
+      <div class="portrait-card">
+        <div class="medallion-box">
+          <div class="inner-viewport"><div class="medallion-inner" id="inner-hound-master"><img src="./assets/PORTRAIT_INNER_HoundMaster.png" alt="Hound Master Content" /></div></div>
+          <img class="medallion-ring" src="./assets/PORTRAIT_RING_HoundMaster.png" alt="Stationary Barbed-Wire Frame" />
+          <canvas class="breakout-canvas" id="fx-hound-master"></canvas>
+        </div>
+        <div class="unit-name">Hound Master</div>
+        <div class="unit-role">Beastmaster</div>
+        <div class="anim-tag" id="tag-hound-master">2.5D Breakout · Chain Sparks</div>
+      </div>
+
+      <div class="portrait-card">
+        <div class="medallion-box">
+          <div class="inner-viewport"><div class="medallion-inner" id="inner-veil-weaver"><img src="./assets/PORTRAIT_INNER_VeilWeaver.png" alt="Veil Weaver Content" /></div></div>
+          <img class="medallion-ring" src="./assets/PORTRAIT_RING_VeilWeaver.png" alt="Stationary Barbed-Wire Frame" />
+          <canvas class="breakout-canvas" id="fx-veil-weaver"></canvas>
+        </div>
+        <div class="unit-name">Veil Weaver</div>
+        <div class="unit-role">Arcanist</div>
+        <div class="anim-tag" id="tag-veil-weaver">2.5D Breakout · Veil Lightning</div>
+      </div>
+
+      <div class="portrait-card">
+        <div class="medallion-box">
+          <div class="inner-viewport"><div class="medallion-inner" id="inner-iron-pionier"><img src="./assets/PORTRAIT_INNER_IronPionier.png" alt="Iron Pionier Content" /></div></div>
+          <img class="medallion-ring" src="./assets/PORTRAIT_RING_IronPionier.png" alt="Stationary Barbed-Wire Frame" />
+          <canvas class="breakout-canvas" id="fx-iron-pionier"></canvas>
+        </div>
+        <div class="unit-name">Iron Pionier</div>
+        <div class="unit-role">Engineer</div>
+        <div class="anim-tag" id="tag-iron-pionier">2.5D Breakout · Drill Glint</div>
+      </div>
+
+      <div class="portrait-card">
+        <div class="medallion-box">
+          <div class="inner-viewport"><div class="medallion-inner" id="inner-omen-seer"><img src="./assets/PORTRAIT_INNER_OmenSeer.png" alt="Omen Seer Content" /></div></div>
+          <img class="medallion-ring" src="./assets/PORTRAIT_RING_OmenSeer.png" alt="Stationary Barbed-Wire Frame" />
+          <canvas class="breakout-canvas" id="fx-omen-seer"></canvas>
+        </div>
+        <div class="unit-name">Omen Seer</div>
+        <div class="unit-role">Augur</div>
+        <div class="anim-tag" id="tag-omen-seer">2.5D Breakout · Astral Arcs</div>
+      </div>
+
+      <div class="portrait-card">
+        <div class="medallion-box">
+          <div class="inner-viewport"><div class="medallion-inner" id="inner-pyre-executioner"><img src="./assets/PORTRAIT_INNER_PyreExecutioner.png" alt="Pyre Executioner Content" /></div></div>
+          <img class="medallion-ring" src="./assets/PORTRAIT_RING_PyreExecutioner.png" alt="Stationary Barbed-Wire Frame" />
+          <canvas class="breakout-canvas" id="fx-pyre-executioner"></canvas>
+        </div>
+        <div class="unit-name">Pyre Executioner</div>
+        <div class="unit-role">Executioner</div>
+        <div class="anim-tag" id="tag-pyre-executioner">2.5D Breakout · Pyre Flames</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3. Blood-Dripping Panel & Metallic Buttons -->
+  <section class="panel">
+    <h2>Panel Frame &amp; Embossed Button States <span>Normal · Hover Crimson · Active Molten Gold</span></h2>
+    <div class="frame-btn-grid">
+      <div class="frame-demo">
+        <img src="./assets/variant_c/UI_Panel_Blood_C.png" alt="Variant C Blood Dripping Gothic Panel" />
+        <canvas class="fx-canvas blood-layer" id="bloodPanel"></canvas>
+      </div>
+      <div class="btn-stack">
+        <div class="btn-demo"><img src="./assets/variant_c/UI_Btn_Normal_C.png" alt="Normal Button" /><span>Normal · Iron</span></div>
+        <div class="btn-demo"><img src="./assets/variant_c/UI_Btn_Hover_C.png" alt="Hover Button" /><span>Hover · Smoldering</span></div>
+        <div class="btn-demo"><img src="./assets/variant_c/UI_Btn_Active_C.png" alt="Active Button" /><span>Active · Molten Gold</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Palette, Typography, Clasp & Resource Icons -->
+  <section class="panel">
+    <h2>Palette, Typography, Clasp &amp; Resource Icons <span>OFL Cinzel + Cascadia Mono · Top Bar Icons</span></h2>
+    <div class="ref-grid">
+      <div class="swatch-card"><div class="swatch-chip" style="background:#08090c"></div><div><div class="unit-name" style="font-size:13px">Obsidian Slate</div><div class="unit-role" style="margin:0">#08090c · HUD Frame</div></div></div>
+      <div class="swatch-card"><div class="swatch-chip" style="background:#f2c74d"></div><div><div class="unit-name" style="font-size:13px">Ritual Gold</div><div class="unit-role" style="margin:0">#f2c74d · Trim &amp; Titles</div></div></div>
+      <div class="swatch-card"><div class="swatch-chip" style="background:#8f1111"></div><div><div class="unit-name" style="font-size:13px">Venous Crimson</div><div class="unit-role" style="margin:0">#8f1111 · Blood Vial</div></div></div>
+      <div class="swatch-card"><img src="./assets/UI_Sidebar_Clasp.png" alt="Sidebar Clasp" style="width:42px;height:42px;object-fit:contain" /><div><div class="unit-name" style="font-size:13px">Sidebar Clasp</div><div class="unit-role" style="margin:0">Tab Toggle &amp; Roster</div></div></div>
+      <div class="swatch-card"><img src="./assets/ICO_Gold.png" alt="Gold" style="width:36px;height:36px" /><div><div class="unit-name" style="font-size:13px">Gold</div><div class="unit-role" style="margin:0">Treasury Glimmer</div></div></div>
+      <div class="swatch-card"><img src="./assets/ICO_Stone.png" alt="Stone" style="width:36px;height:36px" /><div><div class="unit-name" style="font-size:13px">Stone</div><div class="unit-role" style="margin:0">Masonry Stock</div></div></div>
+      <div class="swatch-card"><img src="./assets/ICO_Ore.png" alt="Ore" style="width:36px;height:36px" /><div><div class="unit-name" style="font-size:13px">Ore</div><div class="unit-role" style="margin:0">Smelting Veins</div></div></div>
+      <div class="swatch-card"><img src="./assets/ICO_Wood.png" alt="Wood" style="width:36px;height:36px" /><div><div class="unit-name" style="font-size:13px">Wood</div><div class="unit-role" style="margin:0">Fungal Timber</div></div></div>
+      <div class="swatch-card"><img src="./assets/ICO_Food.png" alt="Food" style="width:36px;height:36px" /><div><div class="unit-name" style="font-size:13px">Food</div><div class="unit-role" style="margin:0">Pen Rations</div></div></div>
+      <div class="swatch-card"><img src="./assets/ICO_Water.png" alt="Water" style="width:36px;height:36px" /><div><div class="unit-name" style="font-size:13px">Water</div><div class="unit-role" style="margin:0">Subterranean Seep</div></div></div>
+      <div class="swatch-card"><img src="./assets/ICO_Essence.png" alt="Essence" style="width:36px;height:36px" /><div><div class="unit-name" style="font-size:13px">Essence</div><div class="unit-role" style="margin:0">Arcane Conduit</div></div></div>
+      <div class="swatch-card"><img src="./assets/ICO_Crew.png" alt="Crew" style="width:36px;height:36px" /><div><div class="unit-name" style="font-size:13px">Crew</div><div class="unit-role" style="margin:0">Roster &amp; Inspector</div></div></div>
+    </div>
+    <p style="margin-top:14px;font-size:12px;color:var(--muted)">
+      System Modals: <strong>Options Modal</strong> ([O] · Blood Drips ON/OFF, Speed, Audio) ·
+      <strong>Debug Panel</strong> ([F12] · Live Command Console) ·
+      <strong>Crew Roster &amp; Inspector</strong> ([C] · 15-Species Catalog &amp; Unit Telemetry).
+    </p>
+  </section>
+
+  <!-- 5. 15-Unit Baked 4x1 Flipbooks -->
+  <section class="panel">
+    <h2>15-Species Baked 1024×256 Flipbooks <span>UE5 Runtime &amp; Style Sheet Parity</span></h2>
+    <div class="sheet-strip-grid" id="unitSheetGrid"></div>
+  </section>
+
+  <!-- 6. 15 Room Types Animated Icons -->
+  <section class="panel">
+    <h2>15 Dungeon Room Sprite Sheets <span>Animated 4×1 Room Badges</span></h2>
+    <div class="room-strip-grid" id="roomStripGrid"></div>
+  </section>
+</div>
+
+<script>
+// Toggle blood drips for rating / censor control
+let bloodOn = true;
+function toggleBlood() {
+  bloodOn = !bloodOn;
+  document.body.classList.toggle('no-blood', !bloodOn);
+  const b = document.getElementById('btnBlood');
+  b.textContent = bloodOn ? 'Blood Drips: ON' : 'Blood Drips: OFF';
+  b.classList.toggle('active', bloodOn);
+}
+
+// Helper to size FX canvas sharply
+function setupCanvas(id) {
+  const c = document.getElementById(id);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const r = c.getBoundingClientRect();
+  c.width = Math.max(1, Math.round(r.width * dpr));
+  c.height = Math.max(1, Math.round(r.height * dpr));
+  const ctx = c.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { c, ctx, w: r.width, h: r.height };
+}
+
+function playCss(elId, cls, tagId, msg) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  el.classList.remove(cls);
+  void el.offsetWidth;
+  el.classList.add(cls);
+  if (tagId && msg) {
+    const tag = document.getElementById(tagId);
+    const prev = tag.textContent;
+    tag.textContent = msg;
+    setTimeout(() => { tag.textContent = prev; }, 1100);
+  }
+}
+
+// Trigger animations state
+const fxState = {
+  delverSparks: [],
+  arrow: null,
+  boltFlash: 0,
+  lightningTimer: 0.4,
+  activeBolts: [],
+  embers: Array.from({ length: 24 }, () => ({ x: Math.random(), y: Math.random(), s: 1 + Math.random()*2.2, v: 0.14 + Math.random()*0.2 })),
+  stalkerDust: Array.from({ length: 18 }, () => ({ x: 0.25 + Math.random()*0.5, y: 0.35 + Math.random()*0.4, a: Math.random()*6.28, r: 1 + Math.random()*2 }))
+};
+
+function spawnPickaxeSparks() {
+  for (let i = 0; i < 18; i++) {
+    const ang = -Math.PI * 0.72 + Math.random() * Math.PI * 1.15;
+    const spd = 65 + Math.random() * 140;
+    fxState.delverSparks.push({ x: 0.65, y: 0.36, vx: Math.cos(ang)*spd, vy: Math.sin(ang)*spd - 30, life: 0.65 + Math.random()*0.3 });
+  }
+}
+
+function fireArrow() {
+  fxState.arrow = { x: 0.50, y: 0.58, vx: 1.55, vy: 0.14, life: 0.52 };
+  fxState.boltFlash = 1.0;
+  const tag = document.getElementById('tag-arbalest');
+  tag.textContent = '2.5D ARROW BREAKOUT!';
+  setTimeout(() => { tag.textContent = '2.5D Breakout · Live Bow & Arrow'; }, 900);
+}
+
+function spawnLightning(count = 3) {
+  fxState.activeBolts = [];
+  for (let b = 0; b < count; b++) {
+    const pts = [];
+    let x = 0.42 + Math.random() * 0.16;
+    let y = 0.57;
+    pts.push({ x, y });
+    const dirX = (Math.random() - 0.5) * 2.2;
+    const steps = 6 + Math.floor(Math.random() * 3);
+    for (let i = 1; i <= steps; i++) {
+      x += dirX * 0.065 + (Math.random() - 0.5) * 0.08;
+      y -= 0.075 + Math.random() * 0.03;
+      pts.push({ x: Math.max(0.04, Math.min(0.96, x)), y: Math.max(0.03, y) });
+    }
+    fxState.activeBolts.push({ pts, life: 0.20 + Math.random() * 0.18, color: Math.random() > 0.4 ? '#6fd4ff' : '#c084ff' });
+  }
+}
+
+function triggerAllShrugs() {
+  const ids = [
+    ['inner-delver-hero', 'tag-delver-hero'],
+    ['inner-delver-bar', 'tag-delver-bar'],
+    ['inner-brute', 'tag-brute'],
+    ['inner-scribe', 'tag-scribe'],
+    ['inner-arbalest', 'tag-arbalest'],
+    ['inner-stalker', 'tag-stalker'],
+    ['inner-marshal', 'tag-marshal'],
+    ['inner-deep-sapper', 'tag-deep-sapper'],
+    ['inner-runesmith', 'tag-runesmith'],
+    ['inner-blight-alchemist', 'tag-blight-alchemist'],
+    ['inner-crypt-warden', 'tag-crypt-warden'],
+    ['inner-hound-master', 'tag-hound-master'],
+    ['inner-veil-weaver', 'tag-veil-weaver'],
+    ['inner-iron-pionier', 'tag-iron-pionier'],
+    ['inner-omen-seer', 'tag-omen-seer'],
+    ['inner-pyre-executioner', 'tag-pyre-executioner']
+  ];
+  ids.forEach(([i, t]) => playCss(i, 'do-shrug', t, 'Shrug · Contempt'));
+}
+
+function triggerAllSpecials() {
+  playCss('inner-delver-hero', 'do-pickaxe', 'tag-delver-hero', 'Sharpening Pickaxe!');
+  spawnPickaxeSparks();
+  playCss('inner-brute', 'do-spin', 'tag-brute', '360° HELMET SPIN!');
+  spawnLightning(5);
+  fireArrow();
+}
+
+// Random autonomous loop timers
+function scheduleRandom(fn, minMs, maxMs) {
+  setTimeout(() => { fn(); scheduleRandom(fn, minMs, maxMs); }, minMs + Math.random() * (maxMs - minMs));
+}
+scheduleRandom(() => { playCss('inner-delver-hero', 'do-pickaxe', 'tag-delver-hero', 'Checking Pickaxe'); spawnPickaxeSparks(); }, 2800, 6200);
+scheduleRandom(() => { playCss('inner-brute', 'do-spin', 'tag-brute', '360° Helmet Spin'); }, 4200, 9000);
+scheduleRandom(() => { fireArrow(); }, 2600, 5800);
+scheduleRandom(() => {
+  const ids = ['inner-delver-hero','inner-delver-bar','inner-brute','inner-scribe','inner-arbalest','inner-stalker','inner-marshal'];
+  const pick = ids[Math.floor(Math.random() * ids.length)];
+  playCss(pick, 'do-shrug', pick.replace('inner-','tag-'), 'Shrug · Contempt');
+}, 5000, 9500);
+
+// Animated blood drip particles
+function makeDripSet(n) {
+  return Array.from({ length: n }, () => ({ x: 0.08 + Math.random()*0.84, y: Math.random()*0.6, v: 0.14 + Math.random()*0.18, r: 2 + Math.random()*2.5 }));
+}
+const topDrips = makeDripSet(14);
+const panelDrips = makeDripSet(10);
+
+let lastT = performance.now();
+function render(now) {
+  const dt = Math.min(0.05, (now - lastT) / 1000);
+  lastT = now;
+  const t = now / 1000;
+
+  // 1. Scribe animated crackling lightning
+  fxState.lightningTimer -= dt;
+  if (fxState.lightningTimer <= 0) {
+    spawnLightning(2 + Math.floor(Math.random() * 3));
+    fxState.lightningTimer = 0.22 + Math.random() * 0.65;
+  }
+  {
+    const { ctx, w, h } = setupCanvas('fx-scribe');
+    ctx.clearRect(0, 0, w, h);
+    for (let i = fxState.activeBolts.length - 1; i >= 0; i--) {
+      const b = fxState.activeBolts[i];
+      b.life -= dt;
+      if (b.life <= 0) { fxState.activeBolts.splice(i, 1); continue; }
+      const alpha = Math.min(1, b.life * 6);
+      ctx.save();
+      ctx.strokeStyle = b.color;
+      ctx.globalAlpha = alpha;
+      ctx.lineWidth = 2.4;
+      ctx.shadowColor = b.color;
+      ctx.shadowBlur = 14;
+      ctx.beginPath();
+      b.pts.forEach((p, idx) => {
+        if (idx === 0) ctx.moveTo(p.x * w, p.y * h);
+        else ctx.lineTo(p.x * w, p.y * h);
+      });
+      ctx.stroke();
+      ctx.lineWidth = 1.0;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+      ctx.restore();
+    }
+    // Pulsing tome aura
+    const g = ctx.createRadialGradient(w*0.5, h*0.62, 4, w*0.5, h*0.62, w*0.32);
+    const pulse = 0.16 + 0.10 * Math.sin(t * 7.5);
+    g.addColorStop(0, `rgba(110,185,255,${pulse})`);
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  // 2. Arbalest glowing fired bolt + cast shadow BREAKING OUT past the right barbed-wire rim!
+  {
+    const { ctx, w, h } = setupCanvas('fx-arbalest');
+    ctx.clearRect(0, 0, w, h);
+    if (fxState.boltFlash > 0) {
+      fxState.boltFlash = Math.max(0, fxState.boltFlash - dt * 4.0);
+      const fg = ctx.createRadialGradient(w*0.58, h*0.58, 2, w*0.58, h*0.58, w*0.24);
+      fg.addColorStop(0, `rgba(255,220,120,${fxState.boltFlash * 0.85})`);
+      fg.addColorStop(1, 'rgba(255,100,20,0)');
+      ctx.fillStyle = fg;
+      ctx.fillRect(0, 0, w, h);
+    }
+    if (fxState.arrow) {
+      const a = fxState.arrow;
+      a.x += a.vx * dt;
+      a.y += a.vy * dt;
+      a.life -= dt;
+      const tailX = (a.x - 0.22) * w;
+      const tailY = (a.y - 0.02) * h;
+      const tipX = a.x * w;
+      const tipY = a.y * h;
+      ctx.save();
+      // Cast shadow onto the barbed-wire iron ring
+      ctx.strokeStyle = 'rgba(0,0,0,0.68)';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(tailX, tailY + 7);
+      ctx.lineTo(tipX, tipY + 7);
+      ctx.stroke();
+      // Glowing arrow shaft + ember trail breaking outside ring
+      ctx.strokeStyle = '#ffbe48';
+      ctx.shadowColor = '#ff7d1a';
+      ctx.shadowBlur = 16;
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(tailX, tailY);
+      ctx.lineTo(tipX, tipY);
+      ctx.stroke();
+      ctx.fillStyle = '#fff5cc';
+      ctx.beginPath();
+      ctx.moveTo(tipX + 9, tipY + 1);
+      ctx.lineTo(tipX - 8, tipY - 6);
+      ctx.lineTo(tipX - 8, tipY + 7);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+      if (a.life <= 0 || a.x > 0.99) fxState.arrow = null;
+    }
+  }
+
+  // 3. Delver Hero pickaxe sparks & glint sweep
+  {
+    const { ctx, w, h } = setupCanvas('fx-delver-hero');
+    ctx.clearRect(0, 0, w, h);
+    for (let i = fxState.delverSparks.length - 1; i >= 0; i--) {
+      const s = fxState.delverSparks[i];
+      s.x += (s.vx / w) * dt;
+      s.y += (s.vy / h) * dt;
+      s.vy += 180 * dt;
+      s.life -= dt;
+      if (s.life <= 0) { fxState.delverSparks.splice(i, 1); continue; }
+      ctx.fillStyle = `rgba(255,210,110,${Math.min(1, s.life * 2)})`;
+      ctx.beginPath();
+      ctx.arc(s.x*w, s.y*h, 2.2, 0, Math.PI*2);
+      ctx.fill();
+    }
+  }
+
+  // 4. Delver Bar swinging warm lantern flicker
+  {
+    const { ctx, w, h } = setupCanvas('fx-delver-bar');
+    ctx.clearRect(0, 0, w, h);
+    const sway = Math.sin(t * 2.4) * w * 0.04;
+    const flick = 0.28 + 0.10 * Math.sin(t * 9.3) + 0.05 * Math.cos(t * 17.1);
+    const lg = ctx.createRadialGradient(w*0.63 + sway, h*0.72, 2, w*0.63 + sway, h*0.72, w*0.30);
+    lg.addColorStop(0, `rgba(255,205,90,${flick})`);
+    lg.addColorStop(0.5, `rgba(255,120,30,${flick*0.45})`);
+    lg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = lg;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  // 5. Brute crimson eye flare & rising furnace sparks breaking spikes
+  {
+    const { ctx, w, h } = setupCanvas('fx-brute');
+    ctx.clearRect(0, 0, w, h);
+    const p = 0.28 + 0.24 * Math.abs(Math.sin(t * 3.1));
+    [0.455, 0.545].forEach(ex => {
+      const eg = ctx.createRadialGradient(w*ex, h*0.455, 1, w*ex, h*0.455, w*0.075);
+      eg.addColorStop(0, `rgba(255,48,38,${p})`);
+      eg.addColorStop(1, 'rgba(255,0,0,0)');
+      ctx.fillStyle = eg;
+      ctx.fillRect(0, 0, w, h);
+    });
+    for (let k = 0; k < 6; k++) {
+      const phase = (t * 0.35 + k * 0.19) % 1.0;
+      const ex = w * (0.28 + ((k * 17) % 44) * 0.01 + Math.sin(t * 2 + k) * 0.03);
+      const ey = h * (0.42 - phase * 0.34);
+      ctx.fillStyle = `rgba(255,115,38,${(1 - phase) * 0.78})`;
+      ctx.beginPath();
+      ctx.arc(ex, ey, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // 6. Vein Stalker emerald ore wisps breaking outside side spikes
+  {
+    const { ctx, w, h } = setupCanvas('fx-stalker');
+    ctx.clearRect(0, 0, w, h);
+    fxState.stalkerDust.forEach((d, idx) => {
+      d.a += dt * 1.4;
+      const side = idx % 2 === 0 ? -1 : 1;
+      const x = (0.5 + side * (0.24 + (idx % 5) * 0.045) + Math.sin(d.a)*0.03) * w;
+      const y = ((0.64 - ((t * 0.11 + d.a * 0.09) % 0.42)) * h);
+      ctx.fillStyle = `rgba(170,255,95,${0.42 + 0.34*Math.sin(d.a*2)})`;
+      ctx.beginPath();
+      ctx.arc(x, y, d.r, 0, Math.PI*2);
+      ctx.fill();
+    });
+  }
+
+  // 7. Ash Marshal rising embers drifting outside the barbed-wire spikes
+  {
+    const { ctx, w, h } = setupCanvas('fx-marshal');
+    ctx.clearRect(0, 0, w, h);
+    fxState.embers.forEach(e => {
+      e.y -= e.v * dt;
+      e.x += Math.sin(t * 2 + e.s * 3) * 0.025 * dt;
+      if (e.y < 0.04) { e.y = 0.86; e.x = 0.16 + Math.random()*0.68; }
+      ctx.fillStyle = `rgba(255,155,40,${Math.sin(e.y * Math.PI) * 0.85})`;
+      ctx.beginPath();
+      ctx.arc(e.x*w, e.y*h, e.s, 0, Math.PI*2);
+      ctx.fill();
+    });
+  }
+
+  // 8. Units #7..#15 animated breakout canvases
+  [
+    { id: 'fx-deep-sapper',     color: '255,142,42',  mode: 'radial' },
+    { id: 'fx-runesmith',       color: '255,198,72',  mode: 'arcs' },
+    { id: 'fx-blight-alchemist',color: '124,230,80',  mode: 'wisps' },
+    { id: 'fx-crypt-warden',    color: '140,178,228', mode: 'arcs' },
+    { id: 'fx-hound-master',    color: '238,128,56',  mode: 'radial' },
+    { id: 'fx-veil-weaver',     color: '185,123,255', mode: 'arcs' },
+    { id: 'fx-iron-pionier',    color: '232,192,98',  mode: 'radial' },
+    { id: 'fx-omen-seer',       color: '104,194,255', mode: 'arcs' },
+    { id: 'fx-pyre-executioner',color: '255,78,26',   mode: 'wisps' }
+  ].forEach((u, uIdx) => {
+    const { ctx, w, h } = setupCanvas(u.id);
+    ctx.clearRect(0, 0, w, h);
+    for (let k = 0; k < 6; k++) {
+      const ang = t * (u.mode === 'arcs' ? 1.4 : 0.9) + k * (Math.PI / 3) + uIdx * 0.5;
+      const rad = 0.36 + 0.08 * Math.sin(t * 3 + k);
+      const px = (0.5 + Math.cos(ang) * rad) * w;
+      const py = (0.5 + Math.sin(ang) * rad) * h;
+      ctx.fillStyle = `rgba(${u.color},0.85)`;
+      ctx.beginPath();
+      ctx.arc(px, py, 2.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  });
+
+  // 9. Animated blood drips on Top Bar & Panel Frame
+  if (bloodOn) {
+    [ { id: 'bloodTopbar', set: topDrips, yStart: 0.74 }, { id: 'bloodPanel', set: panelDrips, yStart: 0.84 } ].forEach(cfg => {
+      const { ctx, w, h } = setupCanvas(cfg.id);
+      ctx.clearRect(0, 0, w, h);
+      cfg.set.forEach(d => {
+        d.y += d.v * dt;
+        if (d.y > 1.04) { d.y = cfg.yStart; d.x = 0.08 + Math.random()*0.84; }
+        if (d.y >= cfg.yStart) {
+          ctx.fillStyle = 'rgba(150,14,18,0.88)';
+          ctx.beginPath();
+          ctx.ellipse(d.x*w, d.y*h, d.r, d.r*1.6, 0, 0, Math.PI*2);
+          ctx.fill();
+          ctx.fillStyle = 'rgba(235,90,90,0.55)';
+          ctx.beginPath();
+          ctx.arc(d.x*w - d.r*0.3, d.y*h - d.r*0.5, d.r*0.35, 0, Math.PI*2);
+          ctx.fill();
+        }
+      });
+    });
+  }
+
+  requestAnimationFrame(render);
+}
+const UNIT_SHEETS_15 = [
+  { name: 'Delver', sprite: './assets/ICO_ANIM_Unit_Delver.png' },
+  { name: 'Ironclad Brute', sprite: './assets/ICO_ANIM_Unit_Brute.png' },
+  { name: 'Vein Stalker', sprite: './assets/ICO_ANIM_Unit_VeinStalker.png' },
+  { name: 'Glyph Scribe', sprite: './assets/ICO_ANIM_Unit_GlyphScribe.png' },
+  { name: 'Cinder Arbalest', sprite: './assets/ICO_ANIM_Unit_CinderArbalest.png' },
+  { name: 'Ash Marshal', sprite: './assets/ICO_ANIM_Unit_AshMarshal.png' },
+  { name: 'Deep Sapper', sprite: './assets/ICO_ANIM_Unit_DeepSapper.png' },
+  { name: 'Runesmith', sprite: './assets/ICO_ANIM_Unit_Runesmith.png' },
+  { name: 'Blight Alchemist', sprite: './assets/ICO_ANIM_Unit_BlightAlchemist.png' },
+  { name: 'Crypt Warden', sprite: './assets/ICO_ANIM_Unit_CryptWarden.png' },
+  { name: 'Hound Master', sprite: './assets/ICO_ANIM_Unit_HoundMaster.png' },
+  { name: 'Veil Weaver', sprite: './assets/ICO_ANIM_Unit_VeilWeaver.png' },
+  { name: 'Iron Pionier', sprite: './assets/ICO_ANIM_Unit_IronPionier.png' },
+  { name: 'Omen Seer', sprite: './assets/ICO_ANIM_Unit_OmenSeer.png' },
+  { name: 'Pyre Executioner', sprite: './assets/ICO_ANIM_Unit_PyreExecutioner.png' }
+];
+const ROOM_SHEETS_15 = [
+  { name: 'Dungeon Heart', sprite: './assets/ICO_ANIM_Room_DungeonHeart.png' },
+  { name: 'Treasury', sprite: './assets/ICO_ANIM_Room_Treasury.png' },
+  { name: 'Stockpile', sprite: './assets/ICO_ANIM_Room_Stockpile.png' },
+  { name: 'Lair', sprite: './assets/ICO_ANIM_Room_Lair.png' },
+  { name: 'Animal Pen', sprite: './assets/ICO_ANIM_Room_AnimalPen.png' },
+  { name: 'Feed Hall', sprite: './assets/ICO_ANIM_Room_FeedHall.png' },
+  { name: 'Training Chamber', sprite: './assets/ICO_ANIM_Room_TrainingChamber.png' },
+  { name: 'Archive', sprite: './assets/ICO_ANIM_Room_Archive.png' },
+  { name: 'Forge', sprite: './assets/ICO_ANIM_Room_Forge.png' },
+  { name: 'Infirmary', sprite: './assets/ICO_ANIM_Room_Infirmary.png' },
+  { name: 'Guard Post', sprite: './assets/ICO_ANIM_Room_GuardPost.png' },
+  { name: 'Ritual Chamber', sprite: './assets/ICO_ANIM_Room_RitualChamber.png' },
+  { name: 'Gatehouse', sprite: './assets/ICO_ANIM_Room_Gatehouse.png' },
+  { name: 'Recruitment Portal', sprite: './assets/ICO_ANIM_Room_RecruitmentPortal.png' },
+  { name: 'Prison', sprite: './assets/ICO_ANIM_Room_Prison.png' }
+];
+
+(function populateCatalogGrids() {
+  const ug = document.getElementById('unitSheetGrid');
+  if (ug) {
+    ug.innerHTML = UNIT_SHEETS_15.map(u =>
+      `<div class="sheet-card"><img src="${u.sprite}" alt="${u.name}" /><div class="lbl">${u.name}</div></div>`
+    ).join('');
+  }
+  const rg = document.getElementById('roomStripGrid');
+  if (rg) {
+    rg.innerHTML = ROOM_SHEETS_15.map(r =>
+      `<div class="room-card"><div class="sprite-frame" style="background-image:url('${r.sprite}')"></div><div class="unit-name" style="font-size:12px">${r.name}</div></div>`
+    ).join('');
+  }
+})();
+
+requestAnimationFrame(render);
+</script>
+</body>
+</html>

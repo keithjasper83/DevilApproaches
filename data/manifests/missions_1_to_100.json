@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "proof_layouts": [
+    {
+      "mission_id": "mission_001_compact_chamber",
+      "width": 24,
+      "height": 24,
+      "heart": [12, 12],
+      "gate": [12, 4],
+      "enemies": [
+        {"role": "Soldier", "tile": [12, 6]},
+        {"role": "Archer", "tile": [10, 5]}
+      ],
+      "obstacles": ["door", "trap"]
+    },
+    {
+      "mission_id": "mission_002_long_corridor",
+      "width": 32,
+      "height": 84,
+      "chamber_size": [20, 20],
+      "corridor_size": [2, 60],
+      "heart": [16, 12],
+      "gate": [16, 78],
+      "enemies": [
+        {"role": "Tank", "tile": [16, 30]},
+        {"role": "Soldier", "tile": [15, 45]},
+        {"role": "Archer", "tile": [16, 62]},
+        {"role": "Spellcaster", "tile": [16, 74]}
+      ],
+      "obstacles": ["door", "trap", "alternate_dig_route"]
+    }
+  ],
+  "missions_count": 100,
+  "progression_formula": {
+    "base_width": 24,
+    "base_height": 24,
+    "base_enemies": 2,
+    "enemies_per_5_missions": 1,
+    "base_raid_pressure": 1.0,
+    "pressure_per_mission": 0.04
+  }
+}

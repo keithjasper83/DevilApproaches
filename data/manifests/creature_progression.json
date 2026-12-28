@@ -1,0 +1,402 @@
+{
+  "schema_version": "1.0.0",
+  "level_cap": 20,
+  "skirmish_time_limit_seconds": 18000,
+  "xp_table": {
+    "1": 0, "2": 120, "3": 280, "4": 500, "5": 780,
+    "6": 1140, "7": 1580, "8": 2120, "9": 2760, "10": 3520,
+    "11": 4420, "12": 5460, "13": 6660, "14": 8040, "15": 9620,
+    "16": 11420, "17": 13460, "18": 15760, "19": 18340, "20": 21240
+  },
+  "action_xp_awards": {
+    "dig_tile": 25,
+    "haul_gold": 15,
+    "claim_tile": 15,
+    "fortify_tile": 20,
+    "combat_hit": 18,
+    "combat_assist": 14,
+    "combat_kill": 35,
+    "protect_heart_or_ally": 22,
+    "scout_reveal_tiles": 20,
+    "discovery_new_seam_or_pocket": 60,
+    "craft_forge_item": 45,
+    "study_archive": 40,
+    "train_chamber": 40,
+    "ritual_rite": 55,
+    "pen_husbandry": 35
+  },
+  "anti_farming_rules": {
+    "idle_ticks_grant_xp": false,
+    "cancelled_orders_grant_xp": false,
+    "repeat_discovery_grants_xp": false,
+    "no_op_cycle_grants_xp": false,
+    "late_recruit_catchup_multiplier": 1.35
+  },
+  "skirmish_endgame": {
+    "time_limit_seconds": 18000,
+    "victory_if_heart_hp_gt_zero": true,
+    "tie_break_order": ["heart_hp", "active_crew_plus_rooms", "gold_stored"]
+  },
+  "species": [
+    {
+      "species_id": "sp_delver",
+      "display_name": "Delver Caste",
+      "alternate_titles": ["Tunnel-Kin", "Stone-Biter"],
+      "name_pool": ["Malakor", "Bram", "Krag", "Durn", "Tock", "Vorn"],
+      "role": "worker",
+      "recruitment": {"cost_gold": 120, "room_required": "dungeon_heart"},
+      "wage_gold_per_cycle_milli": 45000,
+      "story": {
+        "hook": "Bound by oath to carve the Deephold's veins.",
+        "motive": "Seeks the mythic Mother-Seam beneath the bedrock.",
+        "conflict": "Resents idle garrison duty when stone awaits.",
+        "beats": [
+          {"beat": 1, "trigger": "dig_10_tiles", "text": "The stone remembers our picks.", "consequence": "+5 Digging"},
+          {"beat": 2, "trigger": "haul_500_gold", "text": "Every nugget feeds the Heart.", "consequence": "+5 Hauling"},
+          {"beat": 3, "trigger": "reach_level_10", "text": "No wall in the Deephold can hold me.", "consequence": "+10% Dig Speed"}
+        ]
+      },
+      "rooms": {"upgrade_rooms": ["fieldwork", "forge"], "need_rooms": ["lair", "animal_pen"], "min_tier": 1},
+      "specializations": [
+        {"id": "spec_delver_excavator", "name": "Deep Excavator", "unlock_level": 6, "tradeoff": "+8 Digging, -2 Combat"},
+        {"id": "spec_delver_quartermaster", "name": "Vault Hauler", "unlock_level": 6, "tradeoff": "+8 Hauling, -2 Digging"}
+      ]
+    },
+    {
+      "species_id": "sp_ironclad",
+      "display_name": "Ironclad Brute",
+      "alternate_titles": ["Bulwark", "Gate-Breaker"],
+      "name_pool": ["Gorgath", "Thrain", "Kaelen", "Balgor", "Mord"],
+      "role": "heavy_defender",
+      "recruitment": {"cost_gold": 250, "room_required": "training_chamber"},
+      "wage_gold_per_cycle_milli": 110000,
+      "story": {
+        "hook": "An exiled siege-captain seeking a worthy gate to hold.",
+        "motive": "Proves his iron against surface crusaders.",
+        "conflict": "Despises retreat and fragile casters.",
+        "beats": [
+          {"beat": 1, "trigger": "survive_1_raid", "text": "Their blades broke on my plate.", "consequence": "+15 MaxHP"},
+          {"beat": 2, "trigger": "train_5_sessions", "text": "Steel is only as strong as the arm behind it.", "consequence": "+4 Combat"},
+          {"beat": 3, "trigger": "reach_level_10", "text": "I am the living bastion of this hold.", "consequence": "+10% Armor"}
+        ]
+      },
+      "rooms": {"upgrade_rooms": ["training_chamber"], "need_rooms": ["lair", "animal_pen"], "min_tier": 1},
+      "specializations": [
+        {"id": "spec_ironclad_juggernaut", "name": "Siege Juggernaut", "unlock_level": 6, "tradeoff": "+60 MaxHP, -2 Agility"},
+        {"id": "spec_ironclad_vanguard", "name": "Gate Vanguard", "unlock_level": 6, "tradeoff": "+6 Combat, -20 MaxHP"}
+      ]
+    },
+    {
+      "species_id": "sp_nightrunner",
+      "display_name": "Vein Stalker",
+      "alternate_titles": ["Shadow-Eye", "Deep-Scout"],
+      "name_pool": ["Vex", "Nyx", "Sable", "Kestrel", "Riven"],
+      "role": "scout",
+      "recruitment": {"cost_gold": 180, "room_required": "lair"},
+      "wage_gold_per_cycle_milli": 85000,
+      "story": {
+        "hook": "A subterranean tracker who maps unlit caverns.",
+        "motive": "Hunts hidden seams and rival pockets.",
+        "conflict": "Refuses to stand still in cramped garrisons.",
+        "beats": [
+          {"beat": 1, "trigger": "reveal_50_tiles", "text": "I know every draft in these tunnels.", "consequence": "+4 Perception"},
+          {"beat": 2, "trigger": "discover_gold_or_pocket", "text": "Found something glittering in the dark.", "consequence": "+4 Agility"},
+          {"beat": 3, "trigger": "reach_level_10", "text": "Nothing moves unseen in my domain.", "consequence": "+15% Move Speed"}
+        ]
+      },
+      "rooms": {"upgrade_rooms": ["fieldwork", "training_chamber"], "need_rooms": ["lair"], "min_tier": 1},
+      "specializations": [
+        {"id": "spec_stalker_pathfinder", "name": "Tunnel Pathfinder", "unlock_level": 6, "tradeoff": "+6 Perception, -2 Combat"},
+        {"id": "spec_stalker_assassin", "name": "Shadow Blade", "unlock_level": 6, "tradeoff": "+6 Combat, -2 Endurance"}
+      ]
+    },
+    {
+      "species_id": "sp_glyphscribe",
+      "display_name": "Glyph Scribe",
+      "alternate_titles": ["Ink-Bound", "Rune-Scholar"],
+      "name_pool": ["Aurelius", "Vesper", "Theron", "Orin", "Caelum"],
+      "role": "caster",
+      "recruitment": {"cost_gold": 220, "room_required": "archive"},
+      "wage_gold_per_cycle_milli": 95000,
+      "story": {
+        "hook": "A scholar of forbidden subterranean sigils.",
+        "motive": "Decodes the Heart's ancient ley-channels.",
+        "conflict": "Needs quiet Archive time away from brawls.",
+        "beats": [
+          {"beat": 1, "trigger": "study_3_sessions", "text": "The old ink still hums with power.", "consequence": "+4 Research"},
+          {"beat": 2, "trigger": "unlock_1_tech", "text": "A new sigil is bound to the Heart.", "consequence": "+4 Intellect"},
+          {"beat": 3, "trigger": "reach_level_10", "text": "My wards are stronger than basalt.", "consequence": "+15% Arcane Power"}
+        ]
+      },
+      "rooms": {"upgrade_rooms": ["archive", "ritual_chamber"], "need_rooms": ["lair"], "min_tier": 1},
+      "specializations": [
+        {"id": "spec_scribe_archivist", "name": "Grand Archivist", "unlock_level": 6, "tradeoff": "+8 Research, -10 MaxHP"},
+        {"id": "spec_scribe_warder", "name": "Glyph Warder", "unlock_level": 6, "tradeoff": "+6 Combat, -3 Research"}
+      ]
+    },
+    {
+      "species_id": "sp_arbalest",
+      "display_name": "Cinder Arbalest",
+      "alternate_titles": ["Ember-Bolt", "Ash-Marksman"],
+      "name_pool": ["Flinn", "Cinder", "Garrett", "Vane", "Pyre"],
+      "role": "ranged_dps",
+      "recruitment": {"cost_gold": 210, "room_required": "training_chamber"},
+      "wage_gold_per_cycle_milli": 90000,
+      "story": {
+        "hook": "A siege-crossbowman who fires ember-tipped bolts.",
+        "motive": "Keeps enemies pinned before they reach the Heart.",
+        "conflict": "Vulnerable if forced into melee.",
+        "beats": [
+          {"beat": 1, "trigger": "combat_10_hits", "text": "Every bolt finds a seam.", "consequence": "+3 Perception"},
+          {"beat": 2, "trigger": "survive_2_raids", "text": "They never even crossed the threshold.", "consequence": "+4 Combat"},
+          {"beat": 3, "trigger": "reach_level_10", "text": "Cinder-bolts burn hotter than pitch.", "consequence": "+15% Ranged Damage"}
+        ]
+      },
+      "rooms": {"upgrade_rooms": ["training_chamber"], "need_rooms": ["lair"], "min_tier": 1},
+      "specializations": [
+        {"id": "spec_arbalest_sniper", "name": "Longshot", "unlock_level": 6, "tradeoff": "+6 Perception, -15 MaxHP"},
+        {"id": "spec_arbalest_repeater", "name": "Volley Repeater", "unlock_level": 6, "tradeoff": "+5 Agility, -2 Combat"}
+      ]
+    },
+    {
+      "species_id": "sp_ashmarshal",
+      "display_name": "Ash Marshal",
+      "alternate_titles": ["Banner-Lord", "Cinder-Commander"],
+      "name_pool": ["Cassian", "Valerius", "Dorian", "Kael"],
+      "role": "support_commander",
+      "recruitment": {"cost_gold": 280, "room_required": "training_chamber"},
+      "wage_gold_per_cycle_milli": 120000,
+      "story": {
+        "hook": "A disgraced legionary who commands by ash and horn.",
+        "motive": "Forges an unbroken subterranean phalanx.",
+        "conflict": "Clashes with chaotic lone wolves.",
+        "beats": [
+          {"beat": 1, "trigger": "assist_5_allies", "text": "Hold the line together!", "consequence": "+5 Morale Aura"},
+          {"beat": 2, "trigger": "survive_2_raids", "text": "Discipline wins where fury fails.", "consequence": "+4 Combat"},
+          {"beat": 3, "trigger": "reach_level_10", "text": "None fall while my banner stands.", "consequence": "+10% Crew Armor"}
+        ]
+      },
+      "rooms": {"upgrade_rooms": ["training_chamber"], "need_rooms": ["lair"], "min_tier": 2},
+      "specializations": [
+        {"id": "spec_marshal_tactician", "name": "Phalanx Tactician", "unlock_level": 6, "tradeoff": "+6 Resilience, -2 Combat"},
+        {"id": "spec_marshal_warlord", "name": "Ash Warlord", "unlock_level": 6, "tradeoff": "+6 Combat, -2 Resilience"}
+      ]
+    },
+    {
+      "species_id": "sp_deepsapper",
+      "display_name": "Deep Sapper",
+      "alternate_titles": ["Blast-Miner", "Powder-Kin"],
+      "name_pool": ["Boomer", "Rik", "Soot", "Grim", "Fizz"],
+      "role": "demolitions",
+      "recruitment": {"cost_gold": 200, "room_required": "forge"},
+      "wage_gold_per_cycle_milli": 95000,
+      "story": {
+        "hook": "A powder-obsessed miner who clears rock with charges.",
+        "motive": "Finds the loudest way through any obstacle.",
+        "conflict": "Sometimes singes nearby allies.",
+        "beats": [
+          {"beat": 1, "trigger": "dig_15_tiles", "text": "More powder, less pickaxe!", "consequence": "+5 Digging"},
+          {"beat": 2, "trigger": "craft_3_charges", "text": "That'll crack even granite.", "consequence": "+4 Crafting"},
+          {"beat": 3, "trigger": "reach_level_10", "text": "Stand back—this one's a beauty.", "consequence": "+20% Blast Damage"}
+        ]
+      },
+      "rooms": {"upgrade_rooms": ["forge", "fieldwork"], "need_rooms": ["lair"], "min_tier": 1},
+      "specializations": [
+        {"id": "spec_sapper_breacher", "name": "Breach Specialist", "unlock_level": 6, "tradeoff": "+6 Digging, -15 MaxHP"},
+        {"id": "spec_sapper_grenadier", "name": "Alchemical Grenadier", "unlock_level": 6, "tradeoff": "+6 Combat, -3 Digging"}
+      ]
+    },
+    {
+      "species_id": "sp_runesmith",
+      "display_name": "Runesmith",
+      "alternate_titles": ["Anvil-Binder", "Forge-Master"],
+      "name_pool": ["Brokk", "Sindri", "Durin", "Thorek", "Magni"],
+      "role": "crafter",
+      "recruitment": {"cost_gold": 260, "room_required": "forge"},
+      "wage_gold_per_cycle_milli": 115000,
+      "story": {
+        "hook": "A master smith who inscribes runes into living steel.",
+        "motive": "Forges arms worthy of the Deephold.",
+        "conflict": "Refuses to work without ore and a proper Forge.",
+        "beats": [
+          {"beat": 1, "trigger": "craft_5_items", "text": "The anvil sings true.", "consequence": "+5 Crafting"},
+          {"beat": 2, "trigger": "upgrade_1_room", "text": "Good stone deserves good iron.", "consequence": "+4 Endurance"},
+          {"beat": 3, "trigger": "reach_level_10", "text": "My runes never dull.", "consequence": "+15% Craft Speed"}
+        ]
+      },
+      "rooms": {"upgrade_rooms": ["forge"], "need_rooms": ["lair"], "min_tier": 1},
+      "specializations": [
+        {"id": "spec_runesmith_armorer", "name": "Master Armorer", "unlock_level": 6, "tradeoff": "+8 Crafting, -2 Combat"},
+        {"id": "spec_runesmith_battlesmith", "name": "Battle-Smith", "unlock_level": 6, "tradeoff": "+6 Combat, -3 Crafting"}
+      ]
+    },
+    {
+      "species_id": "sp_alchemist",
+      "display_name": "Blight Alchemist",
+      "alternate_titles": ["Vial-Brewer", "Plague-Chemist"],
+      "name_pool": ["Marrow", "Vile", "Gideon", "corvus", "Blight"],
+      "role": "support_debuff",
+      "recruitment": {"cost_gold": 230, "room_required": "archive"},
+      "wage_gold_per_cycle_milli": 100000,
+      "story": {
+        "hook": "A subterranean apothecary brewing fungal toxins.",
+        "motive": "Turns dungeon dampness into weaponized blight.",
+        "conflict": "Treats allies as test subjects if unchecked.",
+        "beats": [
+          {"beat": 1, "trigger": "study_3_sessions", "text": "A drop of this dissolves plate.", "consequence": "+4 Research"},
+          {"beat": 2, "trigger": "assist_5_combats", "text": "Breathe deep, intruders.", "consequence": "+4 Intellect"},
+          {"beat": 3, "trigger": "reach_level_10", "text": "Even stone weeps at my touch.", "consequence": "+20% Blight Duration"}
+        ]
+      },
+      "rooms": {"upgrade_rooms": ["archive", "ritual_chamber"], "need_rooms": ["lair"], "min_tier": 1},
+      "specializations": [
+        {"id": "spec_alchemist_apothecary", "name": "Fungal Apothecary", "unlock_level": 6, "tradeoff": "+6 Research, -2 Combat"},
+        {"id": "spec_alchemist_plague", "name": "Plague-Brewer", "unlock_level": 6, "tradeoff": "+6 Combat, -3 Research"}
+      ]
+    },
+    {
+      "species_id": "sp_cryptwarden",
+      "display_name": "Crypt Warden",
+      "alternate_titles": ["Bone-Sentinel", "Tomb-Guard"],
+      "name_pool": ["Moros", "Vane", "Krell", "Thane"],
+      "role": "heavy_defender",
+      "recruitment": {"cost_gold": 270, "room_required": "training_chamber"},
+      "wage_gold_per_cycle_milli": 115000,
+      "story": {
+        "hook": "An ancient sentinel sworn to guard the Heart's vaults.",
+        "motive": "Preserves the silence of the lower crypts.",
+        "conflict": "Slow to march, immovable once planted.",
+        "beats": [
+          {"beat": 1, "trigger": "protect_heart_3_times", "text": "None pass the threshold.", "consequence": "+25 MaxHP"},
+          {"beat": 2, "trigger": "train_5_sessions", "text": "Vigilance is eternal.", "consequence": "+4 Resilience"},
+          {"beat": 3, "trigger": "reach_level_10", "text": "I outlast empires.", "consequence": "+15% Ward"}
+        ]
+      },
+      "rooms": {"upgrade_rooms": ["training_chamber", "ritual_chamber"], "need_rooms": ["lair"], "min_tier": 2},
+      "specializations": [
+        {"id": "spec_warden_sentinel", "name": "Heart Sentinel", "unlock_level": 6, "tradeoff": "+50 MaxHP, -2 Agility"},
+        {"id": "spec_warden_reaper", "name": "Crypt Reaper", "unlock_level": 6, "tradeoff": "+6 Combat, -20 MaxHP"}
+      ]
+    },
+    {
+      "species_id": "sp_houndmaster",
+      "display_name": "Hound Master",
+      "alternate_titles": ["Beast-Keeper", "Pack-Caller"],
+      "name_pool": ["Fenris", "Garr", "Hound", "Torin"],
+      "role": "beast_handler",
+      "recruitment": {"cost_gold": 190, "room_required": "animal_pen"},
+      "wage_gold_per_cycle_milli": 85000,
+      "story": {
+        "hook": "A handler who breeds and commands subterranean beasts.",
+        "motive": "Keeps the Animal Pen thriving and the pack fed.",
+        "conflict": "Fiercely protective of his beasts.",
+        "beats": [
+          {"beat": 1, "trigger": "tend_pen_5_times", "text": "Good beasts, strong pack.", "consequence": "+5 Pen Yield"},
+          {"beat": 2, "trigger": "survive_1_raid", "text": "Sic 'em!", "consequence": "+4 Combat"},
+          {"beat": 3, "trigger": "reach_level_10", "text": "The pack hunts as one.", "consequence": "+15% Pack Speed"}
+        ]
+      },
+      "rooms": {"upgrade_rooms": ["animal_pen", "training_chamber"], "need_rooms": ["lair"], "min_tier": 1},
+      "specializations": [
+        {"id": "spec_houndmaster_breeder", "name": "Pen Breeder", "unlock_level": 6, "tradeoff": "+6 Crafting, -2 Combat"},
+        {"id": "spec_houndmaster_alpha", "name": "Pack Alpha", "unlock_level": 6, "tradeoff": "+6 Combat, -2 Crafting"}
+      ]
+    },
+    {
+      "species_id": "sp_veilweaver",
+      "display_name": "Veil Weaver",
+      "alternate_titles": ["Mist-Binder", "Shroud-Mage"],
+      "name_pool": ["Lyra", "Sylas", "Nyxia", "Vael"],
+      "role": "caster",
+      "recruitment": {"cost_gold": 250, "room_required": "ritual_chamber"},
+      "wage_gold_per_cycle_milli": 105000,
+      "story": {
+        "hook": "A weaver of subterranean mist and shadow-wards.",
+        "motive": "Shrouds the dungeon's approaches from prying eyes.",
+        "conflict": "Weakened in bright, open chambers.",
+        "beats": [
+          {"beat": 1, "trigger": "study_3_sessions", "text": "The mist obeys my loom.", "consequence": "+4 Intellect"},
+          {"beat": 2, "trigger": "perform_2_rites", "text": "A veil of shadow settles.", "consequence": "+4 Research"},
+          {"beat": 3, "trigger": "reach_level_10", "text": "They strike at ghosts.", "consequence": "+15% Evasion Aura"}
+        ]
+      },
+      "rooms": {"upgrade_rooms": ["archive", "ritual_chamber"], "need_rooms": ["lair"], "min_tier": 2},
+      "specializations": [
+        {"id": "spec_weaver_shroud", "name": "Shroud Weaver", "unlock_level": 6, "tradeoff": "+6 Agility, -2 Combat"},
+        {"id": "spec_weaver_hexer", "name": "Hex Weaver", "unlock_level": 6, "tradeoff": "+6 Combat, -2 Agility"}
+      ]
+    },
+    {
+      "species_id": "sp_pionier",
+      "display_name": "Iron Pionier",
+      "alternate_titles": ["Fortifier", "Wall-Wright"],
+      "name_pool": ["Krag", "Vance", "Bram", "Orik"],
+      "role": "engineer",
+      "recruitment": {"cost_gold": 210, "room_required": "forge"},
+      "wage_gold_per_cycle_milli": 95000,
+      "story": {
+        "hook": "A combat engineer who reinforces walls and chokepoints.",
+        "motive": "Turns rough dirt into fortified bastions.",
+        "conflict": "Prefers building over chasing raiders.",
+        "beats": [
+          {"beat": 1, "trigger": "fortify_10_tiles", "text": "Reinforced and braced.", "consequence": "+5 Crafting"},
+          {"beat": 2, "trigger": "build_2_rooms", "text": "A proper hold needs proper walls.", "consequence": "+4 Endurance"},
+          {"beat": 3, "trigger": "reach_level_10", "text": "Let them break against our stone.", "consequence": "+15% Fortify Speed"}
+        ]
+      },
+      "rooms": {"upgrade_rooms": ["forge", "fieldwork"], "need_rooms": ["lair"], "min_tier": 1},
+      "specializations": [
+        {"id": "spec_pionier_bulwark", "name": "Bastion Wright", "unlock_level": 6, "tradeoff": "+6 Endurance, -2 Digging"},
+        {"id": "spec_pionier_siege", "name": "Siege Engineer", "unlock_level": 6, "tradeoff": "+6 Combat, -2 Endurance"}
+      ]
+    },
+    {
+      "species_id": "sp_omenseer",
+      "display_name": "Omen Seer",
+      "alternate_titles": ["Doom-Reader", "Star-Blind"],
+      "name_pool": ["Aurelia", "Malakor", "Vespera", "Orin"],
+      "role": "support_caster",
+      "recruitment": {"cost_gold": 260, "room_required": "ritual_chamber"},
+      "wage_gold_per_cycle_milli": 110000,
+      "story": {
+        "hook": "A blind prophet who reads raids in the Heart's pulse.",
+        "motive": "Warns the Deephold before disaster strikes.",
+        "conflict": "Speaks in riddles that frustrate soldiers.",
+        "beats": [
+          {"beat": 1, "trigger": "study_3_sessions", "text": "I hear their footsteps days away.", "consequence": "+5 Perception"},
+          {"beat": 2, "trigger": "survive_2_raids", "text": "As the omen foretold.", "consequence": "+4 Intellect"},
+          {"beat": 3, "trigger": "reach_level_10", "text": "Fate bends to the Heart.", "consequence": "+15% Raid Warning"}
+        ]
+      },
+      "rooms": {"upgrade_rooms": ["archive", "ritual_chamber"], "need_rooms": ["lair"], "min_tier": 2},
+      "specializations": [
+        {"id": "spec_seer_oracle", "name": "Deep Oracle", "unlock_level": 6, "tradeoff": "+6 Research, -15 MaxHP"},
+        {"id": "spec_seer_harbinger", "name": "Doom Harbinger", "unlock_level": 6, "tradeoff": "+6 Combat, -3 Research"}
+      ]
+    },
+    {
+      "species_id": "sp_pyreexec",
+      "display_name": "Pyre Executioner",
+      "alternate_titles": ["Flame-Axe", "Cinder-Judge"],
+      "name_pool": ["Ignis", "Kael", "Pyre", "Vulcan"],
+      "role": "heavy_dps",
+      "recruitment": {"cost_gold": 300, "room_required": "training_chamber"},
+      "wage_gold_per_cycle_milli": 130000,
+      "story": {
+        "hook": "A towering executioner wielding a white-hot greataxe.",
+        "motive": "Burns away every intruder who dares enter.",
+        "conflict": "High upkeep and demands constant battle.",
+        "beats": [
+          {"beat": 1, "trigger": "kill_3_raiders", "text": "Ashes to ashes.", "consequence": "+5 Combat"},
+          {"beat": 2, "trigger": "train_5_sessions", "text": "The blade hungers.", "consequence": "+4 Strength"},
+          {"beat": 3, "trigger": "reach_level_10", "text": "None survive the pyre.", "consequence": "+20% Cleave Damage"}
+        ]
+      },
+      "rooms": {"upgrade_rooms": ["training_chamber"], "need_rooms": ["lair", "animal_pen"], "min_tier": 2},
+      "specializations": [
+        {"id": "spec_pyre_cleaver", "name": "Infernal Cleaver", "unlock_level": 6, "tradeoff": "+8 Combat, -20 MaxHP"},
+        {"id": "spec_pyre_warden", "name": "Cinder Warden", "unlock_level": 6, "tradeoff": "+40 MaxHP, -2 Combat"}
+      ]
+    }
+  ]
+}

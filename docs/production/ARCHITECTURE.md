@@ -1,10 +1,12 @@
-# Devil Approaches — Unreal Engine 5.7 Architecture
+# Devil Approaches — Unreal Engine 5.9 Architecture
+
+For current source ownership and entry points, use the [source map](SOURCE_MAP.md). The implemented runtime uses `ADungeonPlayerController` for both cameras and `AChunkVisualBuilder` for chunk, floor and room presentation. The tree below describes the original architecture proposal.
 
 ## 1. Module Split & Dependency Rules
 
 ```
 unreal/DevilApproaches/
-├── DevilApproaches.uproject          # UE 5.7 descriptor (Windows x64 primary, portable)
+├── DevilApproaches.uproject          # UE 5.9 descriptor (Windows x64 primary, portable)
 ├── Config/
 │   ├── DefaultEngine.ini             # Lumen/Nanite/VSM scalable defaults + Enhanced Input
 │   └── DefaultGame.ini               # Project metadata, version, asset registry rules

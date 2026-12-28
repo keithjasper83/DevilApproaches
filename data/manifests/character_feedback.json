@@ -1,0 +1,393 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Character personality, emotional feedback states, anti-repetition cooldown rules, and diegetic cue definitions for Devil Approaches (C02-C05 active feedback, C06 silent dread only).",
+  "cooldown_rules": {
+    "per_unit_cooldown_min_sec": 8.0,
+    "per_unit_cooldown_max_sec": 20.0,
+    "global_cooldown_sec": 4.0,
+    "anti_repetition": {
+      "strategy": "shuffle_bag_no_immediate_repeat",
+      "min_history_window": 2,
+      "reset_on_empty_bag": true
+    },
+    "mood_decay_sec": 12.0,
+    "priority_order": [
+      "Warning",
+      "Angry",
+      "Hungry",
+      "Exhausted",
+      "Annoyed",
+      "Approving",
+      "Satisfied",
+      "Neutral"
+    ]
+  },
+  "mood_definitions": {
+    "Neutral": {
+      "label": "Steady",
+      "icon_tag": "icon_mood_neutral",
+      "accent_hex": "#A6A199"
+    },
+    "Satisfied": {
+      "label": "Satisfied",
+      "icon_tag": "icon_mood_satisfied",
+      "accent_hex": "#C8A44D"
+    },
+    "Approving": {
+      "label": "Approving",
+      "icon_tag": "icon_mood_approving",
+      "accent_hex": "#E09B3D"
+    },
+    "Annoyed": {
+      "label": "Annoyed",
+      "icon_tag": "icon_mood_annoyed",
+      "accent_hex": "#C96A2B"
+    },
+    "Angry": {
+      "label": "Furious",
+      "icon_tag": "icon_mood_angry",
+      "accent_hex": "#B83227"
+    },
+    "Warning": {
+      "label": "Alert",
+      "icon_tag": "icon_mood_warning",
+      "accent_hex": "#F27324"
+    },
+    "Hungry": {
+      "label": "Hungry",
+      "icon_tag": "icon_mood_hungry",
+      "accent_hex": "#9E7B42"
+    },
+    "Exhausted": {
+      "label": "Exhausted",
+      "icon_tag": "icon_mood_exhausted",
+      "accent_hex": "#6E7B8B"
+    }
+  },
+  "archetypes": [
+    {
+      "character_id": "CHR_C02_COMMANDER_MASTER",
+      "story_id": "C02",
+      "display_name": "Veteran Commander",
+      "species_alignment": ["sp_ironclad", "sp_war_marshal"],
+      "personality": "Pragmatic, clipped military cadence. Trusts masonry, rations, and choke points over prophecy.",
+      "per_unit_cooldown_sec": 12.0,
+      "voice_enabled": true,
+      "triggers": {
+        "positive": [
+          {
+            "event_id": "room_fortified",
+            "mood": "Approving",
+            "icon_tag": "icon_mood_approving",
+            "cues": [
+              "Good masonry. That choke point holds.",
+              "Stone first, steel second. Well placed.",
+              "Solid line. Keep the flank braced."
+            ]
+          },
+          {
+            "event_id": "raid_repelled",
+            "mood": "Satisfied",
+            "icon_tag": "icon_mood_satisfied",
+            "cues": [
+              "Breach closed. Reset the watch.",
+              "Clean hold. Sharpen blades and patch the wall.",
+              "They bled on our stone. Back to drills."
+            ]
+          },
+          {
+            "event_id": "unit_trained",
+            "mood": "Approving",
+            "icon_tag": "icon_mood_approving",
+            "cues": [
+              "Stance improved. Do it again under load.",
+              "Steel bends before masonry does. Better."
+            ]
+          }
+        ],
+        "negative": [
+          {
+            "event_id": "raid_detected",
+            "mood": "Warning",
+            "icon_tag": "icon_mood_warning",
+            "cues": [
+              "Movement in the seam. Man the line.",
+              "Breach telemetry spiking. Shield wall forward."
+            ]
+          },
+          {
+            "event_id": "wall_breached",
+            "mood": "Angry",
+            "icon_tag": "icon_mood_angry",
+            "cues": [
+              "Who left that shaft unbraced? Seal it now!",
+              "Shoddy stonework costs blood. Patch that gap!"
+            ]
+          },
+          {
+            "event_id": "ration_shortage",
+            "mood": "Annoyed",
+            "icon_tag": "icon_mood_annoyed",
+            "cues": [
+              "Empty mess bowls break morale faster than raiders.",
+              "Soldiers fight on rations, not excuses."
+            ]
+          },
+          {
+            "event_id": "low_energy",
+            "mood": "Exhausted",
+            "icon_tag": "icon_mood_exhausted",
+            "cues": [
+              "The line needs a cycle off the iron.",
+              "Rotate the watch before someone drops."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "character_id": "CHR_C03_ARCHIVIST_MASTER",
+      "story_id": "C03",
+      "display_name": "Archivist",
+      "species_alignment": ["sp_scourge_scribe"],
+      "personality": "Restrained, clinical scholar. Tracks ancient glyphs, deeds of ownership, and systemic risk.",
+      "per_unit_cooldown_sec": 15.0,
+      "voice_enabled": true,
+      "triggers": {
+        "positive": [
+          {
+            "event_id": "archive_built",
+            "mood": "Satisfied",
+            "icon_tag": "icon_mood_satisfied",
+            "cues": [
+              "Quiet stacks. Adequate slate lighting.",
+              "Catalog space secured. The ledgers may breathe."
+            ]
+          },
+          {
+            "event_id": "research_completed",
+            "mood": "Approving",
+            "icon_tag": "icon_mood_approving",
+            "cues": [
+              "Cross-reference confirmed. The mark predates our hold.",
+              "A measurable advantage, recorded cleanly."
+            ]
+          }
+        ],
+        "negative": [
+          {
+            "event_id": "anomaly_detected",
+            "mood": "Warning",
+            "icon_tag": "icon_mood_warning",
+            "cues": [
+              "Thermal variance beneath the lower strata. Documenting.",
+              "That fracture pattern is not natural erosion."
+            ]
+          },
+          {
+            "event_id": "archive_interrupted",
+            "mood": "Annoyed",
+            "icon_tag": "icon_mood_annoyed",
+            "cues": [
+              "Dust on open tablets invites misreading.",
+              "Please keep excavation vibration off the archive wall."
+            ]
+          },
+          {
+            "event_id": "low_food",
+            "mood": "Hungry",
+            "icon_tag": "icon_mood_hungry",
+            "cues": [
+              "Focus degrades without regular fungal ration.",
+              "The ledger shows declining caloric reserve."
+            ]
+          },
+          {
+            "event_id": "low_energy",
+            "mood": "Exhausted",
+            "icon_tag": "icon_mood_exhausted",
+            "cues": [
+              "My hand shakes on the caliper. Brief respite required.",
+              "Dim eyes miss fine glyphs."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "character_id": "CHR_C04_OVERSEER_MASTER",
+      "story_id": "C04",
+      "display_name": "Overseer",
+      "species_alignment": ["sp_delver", "sp_nightrunner", "sp_bolt_hunter"],
+      "personality": "Weary, direct, ground-level foreman. Speaks for the workforce, ore seams, and daily survival.",
+      "per_unit_cooldown_sec": 10.0,
+      "voice_enabled": true,
+      "triggers": {
+        "positive": [
+          {
+            "event_id": "ore_claimed",
+            "mood": "Satisfied",
+            "icon_tag": "icon_mood_satisfied",
+            "cues": [
+              "Rich seam. Carts are running full.",
+              "Good rock, clean haul. Gold buys tomorrow."
+            ]
+          },
+          {
+            "event_id": "room_built",
+            "mood": "Approving",
+            "icon_tag": "icon_mood_approving",
+            "cues": [
+              "Proper roof overhead. Crew likes that.",
+              "Braced and swept. Ready for work."
+            ]
+          },
+          {
+            "event_id": "crew_fed",
+            "mood": "Satisfied",
+            "icon_tag": "icon_mood_satisfied",
+            "cues": [
+              "Hot trough keeps the picks swinging.",
+              "Full bellies, fewer chipped timber braces."
+            ]
+          }
+        ],
+        "negative": [
+          {
+            "event_id": "low_food",
+            "mood": "Hungry",
+            "icon_tag": "icon_mood_hungry",
+            "cues": [
+              "Trough is scraping dry down in the gallery.",
+              "Crew can't haul stone on thin water."
+            ]
+          },
+          {
+            "event_id": "low_energy",
+            "mood": "Exhausted",
+            "icon_tag": "icon_mood_exhausted",
+            "cues": [
+              "Half the shift is asleep standing up.",
+              "Lantern oil and backs are both running low."
+            ]
+          },
+          {
+            "event_id": "job_backlog",
+            "mood": "Annoyed",
+            "icon_tag": "icon_mood_annoyed",
+            "cues": [
+              "Too many chalk marks, not enough picks.",
+              "Pick a priority vein or the carts jam."
+            ]
+          },
+          {
+            "event_id": "raid_detected",
+            "mood": "Warning",
+            "icon_tag": "icon_mood_warning",
+            "cues": [
+              "Hold picks! Something cracked the drift!",
+              "Back from the seam—trouble on the line!"
+            ]
+          },
+          {
+            "event_id": "unpaid_wages",
+            "mood": "Angry",
+            "icon_tag": "icon_mood_angry",
+            "cues": [
+              "No coin in the ledger, no work in the pit!",
+              "You owe this shift brass, not promises!"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "character_id": "CHR_C05_ENVOY_MASTER",
+      "story_id": "C05",
+      "display_name": "Captured Envoy",
+      "species_alignment": [],
+      "personality": "Quiet, echo-tinted omen bearer. Speaks sparse historical fragments rather than exposition.",
+      "per_unit_cooldown_sec": 18.0,
+      "voice_enabled": true,
+      "triggers": {
+        "positive": [
+          {
+            "event_id": "seal_studied",
+            "mood": "Approving",
+            "icon_tag": "icon_mood_approving",
+            "cues": [
+              "You finally read the lock instead of the wall.",
+              "Close. The old hinge remembers."
+            ]
+          }
+        ],
+        "negative": [
+          {
+            "event_id": "raid_detected",
+            "mood": "Warning",
+            "icon_tag": "icon_mood_warning",
+            "cues": [
+              "They are not raiding. They are fleeing.",
+              "Another seam answers the debt."
+            ]
+          },
+          {
+            "event_id": "deep_excavation",
+            "mood": "Warning",
+            "icon_tag": "icon_mood_warning",
+            "cues": [
+              "Stop digging downward. The stone is warm.",
+              "Every strike rings a bell you cannot hear."
+            ]
+          },
+          {
+            "event_id": "containment_struck",
+            "mood": "Annoyed",
+            "icon_tag": "icon_mood_annoyed",
+            "cues": [
+              "Iron dampens sound. It does not delay arrival.",
+              "Strike the bars if it comforts you."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "character_id": "CHR_C06_DEVIL_GATE_MASTER",
+      "story_id": "C06",
+      "display_name": "The Devil",
+      "species_alignment": [],
+      "personality": "Silent monumental dread. Never speaks dialogue cues in Acts 1-4; communicates only through diegetic world pressure.",
+      "per_unit_cooldown_sec": 20.0,
+      "voice_enabled": false,
+      "silent_dread_only": true,
+      "triggers": {
+        "positive": [],
+        "negative": [
+          {
+            "event_id": "deep_seal_tremor",
+            "mood": "Warning",
+            "icon_tag": "icon_dread_tremor",
+            "cues": [],
+            "diegetic_cues": [
+              "sub_bass_seismic_hum",
+              "hanging_chain_sway",
+              "falling_ceiling_grit"
+            ]
+          },
+          {
+            "event_id": "portcullis_heat_spike",
+            "mood": "Warning",
+            "icon_tag": "icon_dread_ember",
+            "cues": [],
+            "diegetic_cues": [
+              "molten_seam_flare",
+              "upward_drifting_ash",
+              "distant_iron_groan"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

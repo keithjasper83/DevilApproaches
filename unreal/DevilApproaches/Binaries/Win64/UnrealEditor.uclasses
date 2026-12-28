@@ -1,0 +1,42 @@
+{
+  "BuildId": "61469031",
+  "Modules": {
+    "DevilApproaches": {
+      "Classes": [
+        "CharacterFeedbackComponent",
+        "ChunkVisualBuilder",
+        "DebugRuntimeApiSubsystem",
+        "DevilApproachesGameMode",
+        "DevilApproachesHUD",
+        "DungeonAudioSubsystem",
+        "DungeonPlayerController",
+        "DungeonSimSubsystem"
+      ],
+      "Structs": [
+        "ChunkHISMSet",
+        "CrumbleShard",
+        "DungeonMusicStateSpec",
+        "DungeonVODuckingPolicy"
+      ],
+      "Enums": [
+        "ECharacterMood",
+        "EDungeonAudioBus",
+        "EDungeonMusicState",
+        "EHUDFlowState",
+        "ERosterTab"
+      ],
+      "Delegates": [
+        "OnDungeonAudioBusVolumeChanged__DelegateSignature",
+        "OnDungeonMusicStateChanged__DelegateSignature"
+      ],
+      "ScriptNames": {}
+    },
+    "DevilCore": {
+      "Classes": [],
+      "Structs": [],
+      "Enums": [],
+      "Delegates": [],
+      "ScriptNames": {}
+    }
+  }
+}

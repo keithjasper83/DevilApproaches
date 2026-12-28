@@ -1,0 +1,9 @@
+{
+	"SourceFiles": [
+		"C:\\Dev\\DevilApproaches\\unreal\\DevilApproaches\\Source\\DevilApproaches\\DevilApproaches.Build.cs",
+		"C:\\Dev\\DevilApproaches\\unreal\\DevilApproaches\\Source\\DevilCore\\DevilCore.Build.cs",
+		"C:\\Dev\\DevilApproaches\\unreal\\DevilApproaches\\Source\\DevilApproaches.Target.cs",
+		"C:\\Dev\\DevilApproaches\\unreal\\DevilApproaches\\Source\\DevilApproachesEditor.Target.cs"
+	],
+	"EngineVersion": "5.9.0"
+}

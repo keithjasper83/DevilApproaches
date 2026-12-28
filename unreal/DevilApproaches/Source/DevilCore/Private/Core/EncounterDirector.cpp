@@ -44,4 +44,14 @@ std::vector<ScheduledEncounter> EncounterDirector::tick(double simTimeSec, int32
     return triggeredNow;
 }
 
+void EncounterDirector::restoreState(uint64_t rngState,
+                                     const std::vector<ScheduledEncounter>& queue,
+                                     double nextScheduleCheckSec,
+                                     uint64_t nextEncounterId) {
+    rng_.setState(rngState);
+    queue_ = queue;
+    nextScheduleCheckSec_ = nextScheduleCheckSec;
+    nextEncounterId_ = (nextEncounterId == 0) ? 1 : nextEncounterId;
+}
+
 } // namespace devil::core
