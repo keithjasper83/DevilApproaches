@@ -370,3 +370,6 @@ test_ai
 
 # UnrealBuildTool compilation database contains local engine and compiler paths.
 /compile_commands.json
+
+# Unreal Editor asset registry caches are generated locally.
+/unreal/DevilApproaches/Intermediate/CachedAssetRegistry*
