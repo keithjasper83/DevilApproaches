@@ -1202,6 +1202,115 @@ DEFINE_FUNCTION(UDungeonAudioSubsystem::execGetPreviousMusicState)
 }
 // ********** End Class UDungeonAudioSubsystem Function GetPreviousMusicState **********************
 
+// ********** Begin Class UDungeonAudioSubsystem Function GetRecentPlayedSfx ***********************
+#ifdef UHT_STATICS
+#error UHT_STATICS already defined
+#endif
+#define UHT_STATICS Z_Construct_UFunction_UDungeonAudioSubsystem_GetRecentPlayedSfx_Statics
+struct UHT_STATICS
+{
+	struct DungeonAudioSubsystem_eventGetRecentPlayedSfx_Parms
+	{
+		TArray<FString> ReturnValue;
+	};
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Type_MetaData[] = {
+		{ "Category", "DevilApproaches|Audio" },
+		{ "ModuleRelativePath", "Public/DungeonAudioSubsystem.h" },
+	};
+#endif // WITH_METADATA
+
+// ********** Begin Function GetRecentPlayedSfx constinit property declarations ********************
+	static const UECodeGen_Private::FStrPropertyParams NewProp_ReturnValue_Inner;
+	static const UECodeGen_Private::FArrayPropertyParams NewProp_ReturnValue;
+	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
+// ********** End Function GetRecentPlayedSfx constinit property declarations **********************
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+
+// ********** Begin Function GetRecentPlayedSfx Property Definitions *******************************
+const UECodeGen_Private::FStrPropertyParams UHT_STATICS::NewProp_ReturnValue_Inner = { "ReturnValue", nullptr, (EPropertyFlags)0x0000000000000000, UECodeGen_Private::EPropertyGenFlags::Str, nullptr, nullptr, 1, 0, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FArrayPropertyParams UHT_STATICS::NewProp_ReturnValue = { "ReturnValue", nullptr, (EPropertyFlags)0x0010000000000580, UECodeGen_Private::EPropertyGenFlags::Array, nullptr, nullptr, 1, STRUCT_OFFSET(DungeonAudioSubsystem_eventGetRecentPlayedSfx_Parms, ReturnValue), EArrayPropertyFlags::None, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FPropertyParamsBase* const UHT_STATICS::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_ReturnValue_Inner,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_ReturnValue,
+};
+static_assert(UE_ARRAY_COUNT(UHT_STATICS::PropPointers) < 2048);
+// ********** End Function GetRecentPlayedSfx Property Definitions *********************************
+const UECodeGen_Private::FFunctionParams UHT_STATICS::FuncParams = { { (FTypeConstructFunc*)Z_Construct_UClass_UDungeonAudioSubsystem, nullptr, "GetRecentPlayedSfx", UHT_STATICS::PropPointers, UE_ARRAY_COUNT(UHT_STATICS::PropPointers), DataSizeOf<UHT_STATICS::DungeonAudioSubsystem_eventGetRecentPlayedSfx_Parms>(), RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x54020401, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(UHT_STATICS::Type_MetaData), UHT_STATICS::Type_MetaData)},  };
+static_assert(sizeof(UHT_STATICS::DungeonAudioSubsystem_eventGetRecentPlayedSfx_Parms) < MAX_uint16);
+UFunction* Z_Construct_UFunction_UDungeonAudioSubsystem_GetRecentPlayedSfx(ETypeConstructPhase Phase)
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, UHT_STATICS::FuncParams);
+	}
+	return ReturnFunction;
+}
+#undef UHT_STATICS
+DEFINE_FUNCTION(UDungeonAudioSubsystem::execGetRecentPlayedSfx)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(TArray<FString>*)Z_Param__Result=P_THIS->GetRecentPlayedSfx();
+	P_NATIVE_END;
+}
+// ********** End Class UDungeonAudioSubsystem Function GetRecentPlayedSfx *************************
+
+// ********** Begin Class UDungeonAudioSubsystem Function GetTotalSfxPlayedCount *******************
+#ifdef UHT_STATICS
+#error UHT_STATICS already defined
+#endif
+#define UHT_STATICS Z_Construct_UFunction_UDungeonAudioSubsystem_GetTotalSfxPlayedCount_Statics
+struct UHT_STATICS
+{
+	struct DungeonAudioSubsystem_eventGetTotalSfxPlayedCount_Parms
+	{
+		int32 ReturnValue;
+	};
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Type_MetaData[] = {
+		{ "Category", "DevilApproaches|Audio" },
+		{ "ModuleRelativePath", "Public/DungeonAudioSubsystem.h" },
+	};
+#endif // WITH_METADATA
+
+// ********** Begin Function GetTotalSfxPlayedCount constinit property declarations ****************
+	static const UECodeGen_Private::FIntPropertyParams NewProp_ReturnValue;
+	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
+// ********** End Function GetTotalSfxPlayedCount constinit property declarations ******************
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+
+// ********** Begin Function GetTotalSfxPlayedCount Property Definitions ***************************
+const UECodeGen_Private::FIntPropertyParams UHT_STATICS::NewProp_ReturnValue = { "ReturnValue", nullptr, (EPropertyFlags)0x0010000000000580, UECodeGen_Private::EPropertyGenFlags::Int, nullptr, nullptr, 1, STRUCT_OFFSET(DungeonAudioSubsystem_eventGetTotalSfxPlayedCount_Parms, ReturnValue), METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FPropertyParamsBase* const UHT_STATICS::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_ReturnValue,
+};
+static_assert(UE_ARRAY_COUNT(UHT_STATICS::PropPointers) < 2048);
+// ********** End Function GetTotalSfxPlayedCount Property Definitions *****************************
+const UECodeGen_Private::FFunctionParams UHT_STATICS::FuncParams = { { (FTypeConstructFunc*)Z_Construct_UClass_UDungeonAudioSubsystem, nullptr, "GetTotalSfxPlayedCount", UHT_STATICS::PropPointers, UE_ARRAY_COUNT(UHT_STATICS::PropPointers), DataSizeOf<UHT_STATICS::DungeonAudioSubsystem_eventGetTotalSfxPlayedCount_Parms>(), RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x54020401, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(UHT_STATICS::Type_MetaData), UHT_STATICS::Type_MetaData)},  };
+static_assert(sizeof(UHT_STATICS::DungeonAudioSubsystem_eventGetTotalSfxPlayedCount_Parms) < MAX_uint16);
+UFunction* Z_Construct_UFunction_UDungeonAudioSubsystem_GetTotalSfxPlayedCount(ETypeConstructPhase Phase)
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, UHT_STATICS::FuncParams);
+	}
+	return ReturnFunction;
+}
+#undef UHT_STATICS
+DEFINE_FUNCTION(UDungeonAudioSubsystem::execGetTotalSfxPlayedCount)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(int32*)Z_Param__Result=P_THIS->GetTotalSfxPlayedCount();
+	P_NATIVE_END;
+}
+// ********** End Class UDungeonAudioSubsystem Function GetTotalSfxPlayedCount *********************
+
 // ********** Begin Class UDungeonAudioSubsystem Function GetVODuckingPolicy ***********************
 #ifdef UHT_STATICS
 #error UHT_STATICS already defined
@@ -1434,6 +1543,63 @@ DEFINE_FUNCTION(UDungeonAudioSubsystem::execIsVODuckingActive)
 }
 // ********** End Class UDungeonAudioSubsystem Function IsVODuckingActive **************************
 
+// ********** Begin Class UDungeonAudioSubsystem Function PlayCharacterClickSfx ********************
+#ifdef UHT_STATICS
+#error UHT_STATICS already defined
+#endif
+#define UHT_STATICS Z_Construct_UFunction_UDungeonAudioSubsystem_PlayCharacterClickSfx_Statics
+struct UHT_STATICS
+{
+	struct DungeonAudioSubsystem_eventPlayCharacterClickSfx_Parms
+	{
+		FString CharacterFolder;
+	};
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Type_MetaData[] = {
+		{ "Category", "DevilApproaches|Audio" },
+		{ "ModuleRelativePath", "Public/DungeonAudioSubsystem.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_CharacterFolder_MetaData[] = {
+		{ "NativeConst", "" },
+	};
+#endif // WITH_METADATA
+
+// ********** Begin Function PlayCharacterClickSfx constinit property declarations *****************
+	static const UECodeGen_Private::FStrPropertyParams NewProp_CharacterFolder;
+	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
+// ********** End Function PlayCharacterClickSfx constinit property declarations *******************
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+
+// ********** Begin Function PlayCharacterClickSfx Property Definitions ****************************
+const UECodeGen_Private::FStrPropertyParams UHT_STATICS::NewProp_CharacterFolder = { "CharacterFolder", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Str, nullptr, nullptr, 1, STRUCT_OFFSET(DungeonAudioSubsystem_eventPlayCharacterClickSfx_Parms, CharacterFolder), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_CharacterFolder_MetaData), NewProp_CharacterFolder_MetaData) };
+const UECodeGen_Private::FPropertyParamsBase* const UHT_STATICS::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_CharacterFolder,
+};
+static_assert(UE_ARRAY_COUNT(UHT_STATICS::PropPointers) < 2048);
+// ********** End Function PlayCharacterClickSfx Property Definitions ******************************
+const UECodeGen_Private::FFunctionParams UHT_STATICS::FuncParams = { { (FTypeConstructFunc*)Z_Construct_UClass_UDungeonAudioSubsystem, nullptr, "PlayCharacterClickSfx", UHT_STATICS::PropPointers, UE_ARRAY_COUNT(UHT_STATICS::PropPointers), DataSizeOf<UHT_STATICS::DungeonAudioSubsystem_eventPlayCharacterClickSfx_Parms>(), RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x04020401, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(UHT_STATICS::Type_MetaData), UHT_STATICS::Type_MetaData)},  };
+static_assert(sizeof(UHT_STATICS::DungeonAudioSubsystem_eventPlayCharacterClickSfx_Parms) < MAX_uint16);
+UFunction* Z_Construct_UFunction_UDungeonAudioSubsystem_PlayCharacterClickSfx(ETypeConstructPhase Phase)
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, UHT_STATICS::FuncParams);
+	}
+	return ReturnFunction;
+}
+#undef UHT_STATICS
+DEFINE_FUNCTION(UDungeonAudioSubsystem::execPlayCharacterClickSfx)
+{
+	P_GET_PROPERTY(FStrProperty,Z_Param_CharacterFolder);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->PlayCharacterClickSfx(Z_Param_CharacterFolder);
+	P_NATIVE_END;
+}
+// ********** End Class UDungeonAudioSubsystem Function PlayCharacterClickSfx **********************
+
 // ********** Begin Class UDungeonAudioSubsystem Function PlaySfxAtLocation ************************
 #ifdef UHT_STATICS
 #error UHT_STATICS already defined
@@ -1558,6 +1724,86 @@ DEFINE_FUNCTION(UDungeonAudioSubsystem::execPlaySfxCue)
 	P_NATIVE_END;
 }
 // ********** End Class UDungeonAudioSubsystem Function PlaySfxCue *********************************
+
+// ********** Begin Class UDungeonAudioSubsystem Function PlaySfxCueVaried *************************
+#ifdef UHT_STATICS
+#error UHT_STATICS already defined
+#endif
+#define UHT_STATICS Z_Construct_UFunction_UDungeonAudioSubsystem_PlaySfxCueVaried_Statics
+struct UHT_STATICS
+{
+	struct DungeonAudioSubsystem_eventPlaySfxCueVaried_Parms
+	{
+		FString BaseCuePrefix;
+		int32 VariantCount;
+		float PitchMin;
+		float PitchMax;
+		float VolumeScale;
+	};
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Type_MetaData[] = {
+		{ "Category", "DevilApproaches|Audio" },
+		{ "CPP_Default_PitchMax", "1.060000" },
+		{ "CPP_Default_PitchMin", "0.940000" },
+		{ "CPP_Default_VolumeScale", "1.000000" },
+		{ "ModuleRelativePath", "Public/DungeonAudioSubsystem.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_BaseCuePrefix_MetaData[] = {
+		{ "NativeConst", "" },
+	};
+#endif // WITH_METADATA
+
+// ********** Begin Function PlaySfxCueVaried constinit property declarations **********************
+	static const UECodeGen_Private::FStrPropertyParams NewProp_BaseCuePrefix;
+	static const UECodeGen_Private::FIntPropertyParams NewProp_VariantCount;
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_PitchMin;
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_PitchMax;
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_VolumeScale;
+	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
+// ********** End Function PlaySfxCueVaried constinit property declarations ************************
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+
+// ********** Begin Function PlaySfxCueVaried Property Definitions *********************************
+const UECodeGen_Private::FStrPropertyParams UHT_STATICS::NewProp_BaseCuePrefix = { "BaseCuePrefix", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Str, nullptr, nullptr, 1, STRUCT_OFFSET(DungeonAudioSubsystem_eventPlaySfxCueVaried_Parms, BaseCuePrefix), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_BaseCuePrefix_MetaData), NewProp_BaseCuePrefix_MetaData) };
+const UECodeGen_Private::FIntPropertyParams UHT_STATICS::NewProp_VariantCount = { "VariantCount", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Int, nullptr, nullptr, 1, STRUCT_OFFSET(DungeonAudioSubsystem_eventPlaySfxCueVaried_Parms, VariantCount), METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FFloatPropertyParams UHT_STATICS::NewProp_PitchMin = { "PitchMin", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Float, nullptr, nullptr, 1, STRUCT_OFFSET(DungeonAudioSubsystem_eventPlaySfxCueVaried_Parms, PitchMin), METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FFloatPropertyParams UHT_STATICS::NewProp_PitchMax = { "PitchMax", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Float, nullptr, nullptr, 1, STRUCT_OFFSET(DungeonAudioSubsystem_eventPlaySfxCueVaried_Parms, PitchMax), METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FFloatPropertyParams UHT_STATICS::NewProp_VolumeScale = { "VolumeScale", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Float, nullptr, nullptr, 1, STRUCT_OFFSET(DungeonAudioSubsystem_eventPlaySfxCueVaried_Parms, VolumeScale), METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FPropertyParamsBase* const UHT_STATICS::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_BaseCuePrefix,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_VariantCount,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_PitchMin,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_PitchMax,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_VolumeScale,
+};
+static_assert(UE_ARRAY_COUNT(UHT_STATICS::PropPointers) < 2048);
+// ********** End Function PlaySfxCueVaried Property Definitions ***********************************
+const UECodeGen_Private::FFunctionParams UHT_STATICS::FuncParams = { { (FTypeConstructFunc*)Z_Construct_UClass_UDungeonAudioSubsystem, nullptr, "PlaySfxCueVaried", UHT_STATICS::PropPointers, UE_ARRAY_COUNT(UHT_STATICS::PropPointers), DataSizeOf<UHT_STATICS::DungeonAudioSubsystem_eventPlaySfxCueVaried_Parms>(), RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x04020401, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(UHT_STATICS::Type_MetaData), UHT_STATICS::Type_MetaData)},  };
+static_assert(sizeof(UHT_STATICS::DungeonAudioSubsystem_eventPlaySfxCueVaried_Parms) < MAX_uint16);
+UFunction* Z_Construct_UFunction_UDungeonAudioSubsystem_PlaySfxCueVaried(ETypeConstructPhase Phase)
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, UHT_STATICS::FuncParams);
+	}
+	return ReturnFunction;
+}
+#undef UHT_STATICS
+DEFINE_FUNCTION(UDungeonAudioSubsystem::execPlaySfxCueVaried)
+{
+	P_GET_PROPERTY(FStrProperty,Z_Param_BaseCuePrefix);
+	P_GET_PROPERTY(FIntProperty,Z_Param_VariantCount);
+	P_GET_PROPERTY(FFloatProperty,Z_Param_PitchMin);
+	P_GET_PROPERTY(FFloatProperty,Z_Param_PitchMax);
+	P_GET_PROPERTY(FFloatProperty,Z_Param_VolumeScale);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->PlaySfxCueVaried(Z_Param_BaseCuePrefix,Z_Param_VariantCount,Z_Param_PitchMin,Z_Param_PitchMax,Z_Param_VolumeScale);
+	P_NATIVE_END;
+}
+// ********** End Class UDungeonAudioSubsystem Function PlaySfxCueVaried ***************************
 
 // ********** Begin Class UDungeonAudioSubsystem Function RegisterMusicSound ***********************
 #ifdef UHT_STATICS
@@ -2076,12 +2322,16 @@ struct UHT_STATICS
 		{ .NameUTF8 = UTF8TEXT("GetMasterVolume"), .Pointer = &UDungeonAudioSubsystem::execGetMasterVolume },
 		{ .NameUTF8 = UTF8TEXT("GetMusicStateSpec"), .Pointer = &UDungeonAudioSubsystem::execGetMusicStateSpec },
 		{ .NameUTF8 = UTF8TEXT("GetPreviousMusicState"), .Pointer = &UDungeonAudioSubsystem::execGetPreviousMusicState },
+		{ .NameUTF8 = UTF8TEXT("GetRecentPlayedSfx"), .Pointer = &UDungeonAudioSubsystem::execGetRecentPlayedSfx },
+		{ .NameUTF8 = UTF8TEXT("GetTotalSfxPlayedCount"), .Pointer = &UDungeonAudioSubsystem::execGetTotalSfxPlayedCount },
 		{ .NameUTF8 = UTF8TEXT("GetVODuckingPolicy"), .Pointer = &UDungeonAudioSubsystem::execGetVODuckingPolicy },
 		{ .NameUTF8 = UTF8TEXT("IsBusMuted"), .Pointer = &UDungeonAudioSubsystem::execIsBusMuted },
 		{ .NameUTF8 = UTF8TEXT("IsCrossfading"), .Pointer = &UDungeonAudioSubsystem::execIsCrossfading },
 		{ .NameUTF8 = UTF8TEXT("IsVODuckingActive"), .Pointer = &UDungeonAudioSubsystem::execIsVODuckingActive },
+		{ .NameUTF8 = UTF8TEXT("PlayCharacterClickSfx"), .Pointer = &UDungeonAudioSubsystem::execPlayCharacterClickSfx },
 		{ .NameUTF8 = UTF8TEXT("PlaySfxAtLocation"), .Pointer = &UDungeonAudioSubsystem::execPlaySfxAtLocation },
 		{ .NameUTF8 = UTF8TEXT("PlaySfxCue"), .Pointer = &UDungeonAudioSubsystem::execPlaySfxCue },
+		{ .NameUTF8 = UTF8TEXT("PlaySfxCueVaried"), .Pointer = &UDungeonAudioSubsystem::execPlaySfxCueVaried },
 		{ .NameUTF8 = UTF8TEXT("RegisterMusicSound"), .Pointer = &UDungeonAudioSubsystem::execRegisterMusicSound },
 		{ .NameUTF8 = UTF8TEXT("SetBusMuted"), .Pointer = &UDungeonAudioSubsystem::execSetBusMuted },
 		{ .NameUTF8 = UTF8TEXT("SetBusVolume"), .Pointer = &UDungeonAudioSubsystem::execSetBusVolume },
@@ -2104,12 +2354,16 @@ struct UHT_STATICS
 		{ &Z_Construct_UFunction_UDungeonAudioSubsystem_GetMasterVolume, "GetMasterVolume" }, // 6028124fec77d841dafa8c97cdbd773712ba4248
 		{ &Z_Construct_UFunction_UDungeonAudioSubsystem_GetMusicStateSpec, "GetMusicStateSpec" }, // 7baa0dc3a6a04b1f4264a0661d7133009c75f386
 		{ &Z_Construct_UFunction_UDungeonAudioSubsystem_GetPreviousMusicState, "GetPreviousMusicState" }, // 9e93a671740b62cfd5da408c9151a09680604fa0
+		{ &Z_Construct_UFunction_UDungeonAudioSubsystem_GetRecentPlayedSfx, "GetRecentPlayedSfx" }, // ac5d5df74915d1d5c7bf3a15774e7ca5cbb1939c
+		{ &Z_Construct_UFunction_UDungeonAudioSubsystem_GetTotalSfxPlayedCount, "GetTotalSfxPlayedCount" }, // b64bf2636a1a8b45624083a23c4228fab5b9d6b2
 		{ &Z_Construct_UFunction_UDungeonAudioSubsystem_GetVODuckingPolicy, "GetVODuckingPolicy" }, // 7679e2efd52429321aae64dce92c1e0355b7ab83
 		{ &Z_Construct_UFunction_UDungeonAudioSubsystem_IsBusMuted, "IsBusMuted" }, // cb8a65e8e6f2511221c3a7958e1954c2b2c58da7
 		{ &Z_Construct_UFunction_UDungeonAudioSubsystem_IsCrossfading, "IsCrossfading" }, // b4dfd42ff45fc8654b8cd862790dfef07ae3878a
 		{ &Z_Construct_UFunction_UDungeonAudioSubsystem_IsVODuckingActive, "IsVODuckingActive" }, // 36ea601f5c883c12fe68d8cc23ab1866d4c26319
+		{ &Z_Construct_UFunction_UDungeonAudioSubsystem_PlayCharacterClickSfx, "PlayCharacterClickSfx" }, // 0bcf6480ae9331cde49e08c8324015a1c9d9c2ae
 		{ &Z_Construct_UFunction_UDungeonAudioSubsystem_PlaySfxAtLocation, "PlaySfxAtLocation" }, // 42b346d22dc2811e6f0b0d2496e6c46cc7c25b6a
 		{ &Z_Construct_UFunction_UDungeonAudioSubsystem_PlaySfxCue, "PlaySfxCue" }, // 7e692a8629f1bb2183cbf3c9cfe9fe7a590f9013
+		{ &Z_Construct_UFunction_UDungeonAudioSubsystem_PlaySfxCueVaried, "PlaySfxCueVaried" }, // 1dd07b95a3431f5b0c71a372c9f16d3dc6c284e5
 		{ &Z_Construct_UFunction_UDungeonAudioSubsystem_RegisterMusicSound, "RegisterMusicSound" }, // 90811a679d15bd5da4fb22849a083f07a3dc50c2
 		{ &Z_Construct_UFunction_UDungeonAudioSubsystem_SetBusMuted, "SetBusMuted" }, // 2c4711bf3f0ad3bafe7d184094d0f7dcb3be3074
 		{ &Z_Construct_UFunction_UDungeonAudioSubsystem_SetBusVolume, "SetBusVolume" }, // 519c39b45c11317dca73017e8521a8810004d5c1
@@ -2232,10 +2486,10 @@ struct UHT_STATICS
 		{ Z_Construct_UScriptStruct_FDungeonMusicStateSpec, Z_Construct_UScriptStruct_FDungeonMusicStateSpec_Statics::NewStructOps, TEXT("DungeonMusicStateSpec"),&Z_Registration_Info_UScriptStruct_FDungeonMusicStateSpec, CONSTRUCT_RELOAD_VERSION_INFO(FStructReloadVersionInfo, sizeof(FDungeonMusicStateSpec), 2003582156U) },
 	};
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_UDungeonAudioSubsystem, TEXT("UDungeonAudioSubsystem"), &Z_Registration_Info_UClass_UDungeonAudioSubsystem, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UDungeonAudioSubsystem), 2058295200U) },
+		{ Z_Construct_UClass_UDungeonAudioSubsystem, TEXT("UDungeonAudioSubsystem"), &Z_Registration_Info_UClass_UDungeonAudioSubsystem, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(UDungeonAudioSubsystem), 266517450U) },
 	};
 }; // UHT_STATICS 
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_Dev_DevilApproaches_unreal_DevilApproaches_Source_DevilApproaches_Public_DungeonAudioSubsystem_h__Script_DevilApproaches_ad509de4b99b7bd23a60602c248f09ade2b0a3d6{
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_Dev_DevilApproaches_unreal_DevilApproaches_Source_DevilApproaches_Public_DungeonAudioSubsystem_h__Script_DevilApproaches_0ebd255c4ce379dc20c2c92b181e2cbbae80ab98{
 	TEXT("/Script/DevilApproaches"),
 	UHT_STATICS::ClassInfo, UE_ARRAY_COUNT(UHT_STATICS::ClassInfo),
 	UHT_STATICS::ScriptStructInfo, UE_ARRAY_COUNT(UHT_STATICS::ScriptStructInfo),

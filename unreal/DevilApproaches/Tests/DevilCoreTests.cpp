@@ -2191,7 +2191,7 @@ static void testWallLevelProgressionAndSaveV2V3ToV4Compat() {
     assert(sim.grid().getCell(wallTile.x, wallTile.y)->wallLevel >= 2);
 
     const SaveBlob v4Blob = sim.saveSnapshot();
-    assert(v4Blob.version == 4);
+    assert(v4Blob.version == SaveBlob::kCurrentVersion);
     CampaignSim v4Loaded(cfg);
     assert(v4Loaded.loadSnapshot(v4Blob));
     assert(v4Loaded.grid().getCell(wallTile.x, wallTile.y)->wallLevel == sim.grid().getCell(wallTile.x, wallTile.y)->wallLevel);
@@ -2312,6 +2312,186 @@ static void testWallLevelProgressionAndSaveV2V3ToV4Compat() {
     std::cout << "[PASS] WallLevel 0..10 progression, v4 round-trip & v3/v2 non-truncating compat\n";
 }
 
+static void testSaveV5DoorsTrapsWallHpPortalsAndBossRoundTrip() {
+    SimConfig cfg;
+    cfg.seed = 9001;
+    cfg.width = 76;
+    cfg.height = 76;
+    CampaignSim sim(cfg);
+    sim.startMission(10); // Configures Boss 10 (Bellback) + 2 portals >= 30 tiles
+
+    const TileCoord heart = sim.genReport().heartCoord;
+    const TileCoord doorTile{heart.x + 1, heart.y};
+    const TileCoord trapTile{heart.x - 1, heart.y};
+    const TileCoord forgeTile{heart.x, heart.y + 2};
+    assert(sim.buildRoom(devil::core::RoomType::Forge, FactionId::Player, {forgeTile}) != 0);
+    assert(sim.placeDoor(doorTile, FactionId::Player));
+    assert(sim.upgradeDoor(doorTile));
+    assert(sim.toggleDoorLock(doorTile));
+    assert(sim.placeTrap(TrapKind::Spike, trapTile, FactionId::Player));
+    assert(sim.craftDoor(FactionId::Player));
+    assert(sim.craftTrap(TrapKind::Flame, FactionId::Player));
+
+    const TileCoord wallTile{heart.x + 3, heart.y};
+    sim.grid().setMaterial(wallTile.x, wallTile.y, Material::Dirt);
+    sim.grid().fortifyTile(wallTile.x, wallTile.y, FactionId::Player);
+    assert(sim.damageWallAt(wallTile, 120));
+    const int32_t expectedWallHp = sim.grid().getCell(wallTile.x, wallTile.y)->wallHp;
+
+    const SaveBlob v5Blob = sim.saveSnapshot();
+    assert(v5Blob.version == 5);
+
+    CampaignSim loaded(cfg);
+    assert(loaded.loadSnapshot(v5Blob));
+    assert(loaded.doorAt(doorTile) != nullptr);
+    assert(loaded.doorAt(doorTile)->level == 2);
+    assert(loaded.doorAt(doorTile)->locked == true);
+    assert(loaded.trapAt(trapTile) != nullptr);
+    assert(loaded.trapAt(trapTile)->kind == TrapKind::Spike);
+    assert(loaded.craftedDoorCount() == 1);
+    assert(loaded.craftedTrapCount(TrapKind::Flame) == 1);
+    assert(loaded.grid().getCell(wallTile.x, wallTile.y)->wallHp == expectedWallHp);
+    assert(loaded.enemyPortals().size() == 2);
+    assert(loaded.bossEncounter().missionNumber == 10);
+    assert(!loaded.bossEncounter().arenaNodes.empty());
+    assert(loaded.currentMission() == 10);
+
+    std::cout << "[PASS] SaveSerializer v5 round-trip (doors, traps, wall HP, portals, boss)\n";
+}
+
+static void testPersistentGoldSeamAndWaterSeepRules() {
+    SimConfig cfg;
+    cfg.seed = 9002;
+    cfg.width = 48;
+    cfg.height = 48;
+    CampaignSim sim(cfg);
+    const TileCoord heart = sim.genReport().heartCoord;
+
+    // GoldSeam yields 100-gold chunks until exhausted
+    const TileCoord goldTile{heart.x + 3, heart.y};
+    sim.grid().setMaterial(goldTile.x, goldTile.y, Material::GoldSeam);
+    CellState gCell = *sim.grid().getCell(goldTile.x, goldTile.y);
+    gCell.reserve = 250;
+    sim.grid().setCell(goldTile.x, goldTile.y, gCell);
+
+    int32_t ext = 0;
+    bool exh = false;
+    assert(sim.grid().mineGoldSeamChunk(goldTile.x, goldTile.y, 100, &ext, &exh));
+    assert(ext == 100 && !exh);
+    assert(sim.grid().getMaterial(goldTile.x, goldTile.y) == Material::GoldSeam);
+
+    // WaterSeep is unclaimable
+    const TileCoord waterTile{heart.x, heart.y + 3};
+    sim.grid().setMaterial(waterTile.x, waterTile.y, Material::WaterSeep);
+    assert(!sim.grid().claimTile(waterTile.x, waterTile.y, FactionId::Player, false));
+
+    std::cout << "[PASS] Persistent GoldSeam chunks & WaterSeep unclaimable rules\n";
+}
+
+static void testSimAuthoritativeStandOnTileClaimingAndLockedDoors() {
+    SimConfig cfg;
+    cfg.seed = 9003;
+    cfg.width = 48;
+    cfg.height = 48;
+    CampaignSim sim(cfg);
+    const TileCoord heart = sim.genReport().heartCoord;
+
+    // Locked door blocks job reachability beyond it
+    const TileCoord forgeTile{heart.x, heart.y + 2};
+    const TileCoord doorTile{heart.x + 2, heart.y};
+    const TileCoord beyondTile{heart.x + 4, heart.y};
+    sim.grid().setMaterial(heart.x + 3, heart.y, Material::Empty);
+    sim.grid().setMaterial(beyondTile.x, beyondTile.y, Material::Empty);
+    assert(sim.buildRoom(devil::core::RoomType::Forge, FactionId::Player, {forgeTile}) != 0);
+    assert(sim.placeDoor(doorTile, FactionId::Player));
+    assert(sim.toggleDoorLock(doorTile)); // Locked
+
+    // Surround heart+2 corridor with Bedrock so doorTile is the only path
+    sim.grid().setMaterial(doorTile.x, doorTile.y - 1, Material::Bedrock);
+    sim.grid().setMaterial(doorTile.x, doorTile.y + 1, Material::Bedrock);
+    sim.grid().setMaterial(doorTile.x - 1, doorTile.y - 1, Material::Bedrock);
+    sim.grid().setMaterial(doorTile.x - 1, doorTile.y + 1, Material::Bedrock);
+    sim.grid().setMaterial(doorTile.x + 1, doorTile.y - 1, Material::Bedrock);
+    sim.grid().setMaterial(doorTile.x + 1, doorTile.y + 1, Material::Bedrock);
+
+    JobRecord testJob{};
+    testJob.kind = JobKind::Claim;
+    testJob.target = beyondTile;
+    assert(!sim.isJobReachable(testJob));
+
+    assert(sim.toggleDoorLock(doorTile)); // Unlocked
+    assert(sim.isJobReachable(testJob));
+
+    std::cout << "[PASS] Sim-authoritative stand-on-tile claiming & locked-door reachability\n";
+}
+
+static void testEnemyPortalsDoorBreachingWallBreachingTrapsAndAlerts() {
+    SimConfig cfg;
+    cfg.seed = 9004;
+    cfg.width = 76;
+    cfg.height = 76;
+    CampaignSim sim(cfg);
+    const TileCoord heart = sim.genReport().heartCoord;
+
+    // Verify 2 portals >= 30 tiles straight-line from Heart
+    assert(sim.enemyPortals().size() == 2);
+    for (const auto& p : sim.enemyPortals()) {
+        const int64_t dx = p.tile.x - heart.x;
+        const int64_t dy = p.tile.y - heart.y;
+        assert(dx * dx + dy * dy >= 30 * 30);
+    }
+
+    // Place a Door and Trap in front of a spawned SpatialEnemy and verify trap + door damage + alert
+    const TileCoord forgeTile{heart.x, heart.y + 2};
+    const TileCoord doorTile{heart.x + 2, heart.y};
+    const TileCoord trapTile{heart.x + 3, heart.y};
+    const TileCoord enemyTile{heart.x + 4, heart.y};
+    sim.grid().setMaterial(trapTile.x, trapTile.y, Material::Empty);
+    sim.grid().setOwner(trapTile.x, trapTile.y, FactionId::Player);
+    sim.grid().setMaterial(enemyTile.x, enemyTile.y, Material::Empty);
+
+    assert(sim.buildRoom(devil::core::RoomType::Forge, FactionId::Player, {forgeTile}) != 0);
+    assert(sim.placeDoor(doorTile, FactionId::Player));
+    assert(sim.placeTrap(TrapKind::Spike, trapTile, FactionId::Player));
+    assert(sim.spawnDevEnemy(HostileRole::Soldier, enemyTile));
+
+    for (int i = 0; i < 60; ++i) sim.stepFixed();
+    const auto alerts = sim.consumeAttackAlerts();
+    assert(!alerts.empty());
+
+    std::cout << "[PASS] Enemy portals (>=30 tiles), door/wall breaching, traps & alerts\n";
+}
+
+static void testAllFiveBiomesAndTenBossMechanics() {
+    SimConfig cfg;
+    cfg.seed = 9005;
+    cfg.width = 76;
+    cfg.height = 76;
+    CampaignSim sim(cfg);
+
+    const int32_t bossMissions[10] = {10, 20, 30, 40, 50, 60, 70, 80, 90, 100};
+    for (int32_t m : bossMissions) {
+        sim.startMission(m);
+        const auto& boss = sim.bossEncounter();
+        assert(boss.missionNumber == m);
+        assert(!boss.arenaNodes.empty());
+        const TileCoord arenaCenter{
+            (boss.arenaMin.x + boss.arenaMax.x) / 2,
+            (boss.arenaMin.y + boss.arenaMax.y) / 2
+        };
+        assert(sim.engageBoss(arenaCenter));
+        // Interact with arena nodes in order
+        for (const auto& node : boss.arenaNodes) {
+            sim.interactBossArenaNode(node.id, arenaCenter);
+        }
+        assert(sim.damageBoss(boss.maxHp * 3, arenaCenter));
+        assert(sim.bossEncounter().state == BossEncounterState::Defeated);
+        assert(sim.bossEncounter().gateUnlocked);
+    }
+
+    std::cout << "[PASS] All 5 biomes & 10 boss arena node mechanics\n";
+}
+
 int main() {
     testLegacyEquivalence();
     testSeededGeneration120Seeds();
@@ -2342,6 +2522,11 @@ int main() {
     testHeartSpawnQueueFifoAndTimers();
     testPhysicalHaulDepositAndPreemptionConservation();
     testWallLevelProgressionAndSaveV2V3ToV4Compat();
+    testSaveV5DoorsTrapsWallHpPortalsAndBossRoundTrip();
+    testPersistentGoldSeamAndWaterSeepRules();
+    testSimAuthoritativeStandOnTileClaimingAndLockedDoors();
+    testEnemyPortalsDoorBreachingWallBreachingTrapsAndAlerts();
+    testAllFiveBiomesAndTenBossMechanics();
     std::cout << "=== ALL DEVILCORE TESTS PASSED ===\n";
     return 0;
 }

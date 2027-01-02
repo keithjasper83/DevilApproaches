@@ -24,6 +24,7 @@
 #include "Misc/FileHelper.h"
 #include "Misc/Parse.h"
 #include "Misc/Paths.h"
+#include "UnrealClient.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
 #include "Serialization/JsonWriter.h"
@@ -467,6 +468,16 @@ TSharedPtr<FJsonObject> UDebugRuntimeApiSubsystem::BuildStateJsonObject() const
     Root->SetNumberField(TEXT("maxDungeonHeartHP"), Sim.maxDungeonHeartHP());
     Root->SetStringField(TEXT("outcome"), OutcomeToString(Sim.outcome()));
     Root->SetStringField(TEXT("menuFlowPhase"), MenuFlowPhaseToString(SimSub->GetMenuFlowPhase()));
+    if (UDungeonAudioSubsystem* AudioSub = GetGameInstance() ? GetGameInstance()->GetSubsystem<UDungeonAudioSubsystem>() : nullptr)
+    {
+        Root->SetNumberField(TEXT("totalSfxPlayed"), AudioSub->GetTotalSfxPlayedCount());
+        TArray<TSharedPtr<FJsonValue>> SfxArr;
+        for (const FString& Entry : AudioSub->GetRecentPlayedSfx())
+        {
+            SfxArr.Add(MakeShared<FJsonValueString>(Entry));
+        }
+        Root->SetArrayField(TEXT("recentPlayedSfx"), SfxArr);
+    }
     Root->SetNumberField(TEXT("queuedCrewCount"), SimSub->GetQueuedSpawnCount());
     Root->SetNumberField(TEXT("fortifiedWallsMaxLevel"), SimSub->GetFortifiedWallsMaxLevel());
 
@@ -744,6 +755,20 @@ bool UDebugRuntimeApiSubsystem::ExecuteCommand(const FString& CommandLine, FStri
             PC->QuickLoad();
         }
         return Finish(true, bContinue ? TEXT("MenuFlowPhase -> LoadingIntoGame (continue)") : TEXT("MenuFlowPhase -> LoadingIntoGame (new_game)"));
+    }
+
+    if (Cmd == TEXT("gallery"))
+    {
+        if (!HUD) return Finish(false, TEXT("HUD unavailable"));
+        if (Tokens.Num() >= 2 && Tokens[1].Equals(TEXT("close"), ESearchCase::IgnoreCase))
+        {
+            HUD->CloseGalleryFromDebug();
+            return Finish(true, TEXT("Gallery closed"));
+        }
+        const int32 TabIdx = (Tokens.Num() >= 2) ? FCString::Atoi(*Tokens[1]) : 0;
+        const int32 ItemIdx = (Tokens.Num() >= 3) ? FCString::Atoi(*Tokens[2]) : 0;
+        HUD->OpenGalleryFromDebug(TabIdx, ItemIdx);
+        return Finish(true, FString::Printf(TEXT("Gallery opened tab=%d item=%d"), TabIdx, ItemIdx));
     }
 
     if (Cmd == TEXT("status"))
@@ -1037,9 +1062,13 @@ bool UDebugRuntimeApiSubsystem::ExecuteCommand(const FString& CommandLine, FStri
         {
             RoomType = devil::core::RoomType::Stockpile; GoldPerTile = 45; StonePerTile = 15;
         }
+        else if (RoomTok == TEXT("workshop") || RoomTok == TEXT("forge"))
+        {
+            RoomType = devil::core::RoomType::Forge; GoldPerTile = 90; StonePerTile = 30;
+        }
         else
         {
-            return Finish(false, TEXT("Unknown room type. Use: treasury|lair|pen|training|archive|stockpile"));
+            return Finish(false, TEXT("Unknown room type. Use: treasury|lair|pen|training|archive|stockpile|workshop"));
         }
 
         int32 X0 = FCString::Atoi(*Tokens[2]);
@@ -1199,6 +1228,69 @@ bool UDebugRuntimeApiSubsystem::ExecuteCommand(const FString& CommandLine, FStri
         return Finish(true, FString::Printf(TEXT("Gold adjusted by %+lld -> %lldG"), Amount, NewGold));
     }
 
+    if (Cmd == TEXT("craft_door"))
+    {
+        const bool bRes = SimSub->GetSim().craftDoor();
+        return Finish(bRes, bRes ? TEXT("Crafted Door in Workshop.") : TEXT("Need Workshop (Forge), 100G + 40 Ore."));
+    }
+    if (Cmd == TEXT("craft_trap"))
+    {
+        const bool bRes = SimSub->GetSim().craftTrap(devil::core::TrapKind::Spike);
+        return Finish(bRes, bRes ? TEXT("Crafted Spike Trap in Workshop.") : TEXT("Need Workshop (Forge), 80G + 30 Ore."));
+    }
+    if (Cmd == TEXT("place_door") && Tokens.Num() >= 3)
+    {
+        const int32 X = FCString::Atoi(*Tokens[1]);
+        const int32 Y = FCString::Atoi(*Tokens[2]);
+        const bool bRes = SimSub->GetSim().placeDoor({X, Y});
+        return Finish(bRes, bRes ? TEXT("Placed Door.") : TEXT("Failed to place Door."));
+    }
+    if (Cmd == TEXT("lock_door") && Tokens.Num() >= 3)
+    {
+        const int32 X = FCString::Atoi(*Tokens[1]);
+        const int32 Y = FCString::Atoi(*Tokens[2]);
+        const bool bRes = SimSub->GetSim().toggleDoorLock({X, Y});
+        return Finish(bRes, bRes ? TEXT("Toggled Door lock.") : TEXT("No Door at tile."));
+    }
+    if (Cmd == TEXT("upgrade_door") && Tokens.Num() >= 3)
+    {
+        const int32 X = FCString::Atoi(*Tokens[1]);
+        const int32 Y = FCString::Atoi(*Tokens[2]);
+        const bool bRes = SimSub->GetSim().upgradeDoor({X, Y});
+        return Finish(bRes, bRes ? TEXT("Upgraded Door.") : TEXT("Failed to upgrade Door."));
+    }
+    if (Cmd == TEXT("place_trap") && Tokens.Num() >= 3)
+    {
+        const int32 X = FCString::Atoi(*Tokens[1]);
+        const int32 Y = FCString::Atoi(*Tokens[2]);
+        const bool bRes = SimSub->GetSim().placeTrap(devil::core::TrapKind::Spike, {X, Y});
+        return Finish(bRes, bRes ? TEXT("Placed Spike Trap.") : TEXT("Failed to place Spike Trap."));
+    }
+    if (Cmd == TEXT("damage_door") && Tokens.Num() >= 4)
+    {
+        const int32 X = FCString::Atoi(*Tokens[1]);
+        const int32 Y = FCString::Atoi(*Tokens[2]);
+        const int32 Dmg = FCString::Atoi(*Tokens[3]);
+        const bool bRes = SimSub->GetSim().damageDoor({X, Y}, Dmg);
+        return Finish(bRes, bRes ? TEXT("Damaged Door (alert emitted).") : TEXT("No Door at tile."));
+    }
+    if (Cmd == TEXT("damage_wall") && Tokens.Num() >= 4)
+    {
+        const int32 X = FCString::Atoi(*Tokens[1]);
+        const int32 Y = FCString::Atoi(*Tokens[2]);
+        const int32 Dmg = FCString::Atoi(*Tokens[3]);
+        const bool bRes = SimSub->GetSim().damageWallAt({X, Y}, Dmg);
+        return Finish(bRes, bRes ? TEXT("Damaged Wall (alert emitted).") : TEXT("No damageable wall at tile."));
+    }
+    if (Cmd == TEXT("test_alert"))
+    {
+        SimSub->GetSim().emitAttackAlert(
+            devil::core::AttackAlertKind::DungeonUnderAttack,
+            SimSub->GetSim().genReport().heartCoord,
+            "YOUR DUNGEON IS UNDER ATTACK!");
+        return Finish(true, TEXT("Emitted sinister Dungeon Under Attack alert."));
+    }
+
     if (Cmd == TEXT("res"))
     {
         if (Tokens.Num() < 3 || !Tokens[1].IsNumeric() || !Tokens[2].IsNumeric())
@@ -1292,6 +1384,13 @@ bool UDebugRuntimeApiSubsystem::ExecuteCommand(const FString& CommandLine, FStri
         return Finish(bTopBarFits, FString::Printf(
             TEXT("dpi_probe %dx%d scale=%.3f virtualW=%.1f virtualH=%.1f topBarBudget=1662 fits=%s"),
             W, H, Scale, VirtualW, VirtualH, bTopBarFits ? TEXT("true") : TEXT("false")));
+    }
+
+    if (Cmd == TEXT("shot") && Tokens.Num() >= 2)
+    {
+        const FString OutPath = Tokens[1].TrimStartAndEnd();
+        FScreenshotRequest::RequestScreenshot(OutPath, true, false);
+        return Finish(true, FString::Printf(TEXT("Requested screenshot -> %s"), *OutPath));
     }
 
     return Finish(false, FString::Printf(TEXT("Unknown command '%s'. Type 'help' for commands."), *Cmd));

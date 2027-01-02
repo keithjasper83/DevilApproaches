@@ -32,6 +32,9 @@ struct ActiveRaider {
     int32_t maxHp = 50;
     int32_t attack = 8;
     double attackCooldownSec = 0.0;
+    TileCoord tile{0, 0};
+    float moveAccum = 0.0f;
+    uint64_t portalId = 0;
 };
 
 struct ObjectiveProgress {
@@ -84,11 +87,29 @@ struct CampaignMetaSnapshot {
     uint64_t nextSpawnQueueId = 1;
     std::vector<SpawnQueueEntry> spawnQueue;
     std::map<EntityId, int32_t> workerCarryGold;
+
+    // v5 fields: defenses, portals, spatial enemies, unit positions, mission & boss state
+    int32_t craftedDoors = 0;
+    std::map<TrapKind, int32_t> craftedTraps;
+    uint64_t nextDefenseId = 1;
+    std::map<TileCoord, DoorInstance> doors;
+    std::map<TileCoord, TrapInstance> traps;
+    std::vector<EnemyPortal> enemyPortals;
+    uint64_t nextPortalId = 1;
+    std::vector<SpatialEnemy> spatialEnemies;
+    EntityId nextSpatialEnemyId = 1;
+    std::map<EntityId, TileCoord> workerTilePositions;
+    int32_t currentMission = 1;
+    BiomeId currentBiome = BiomeId::Deephold;
+    TileCoord dungeonGateCoord{-1, -1};
+    bool dungeonGateClaimed = false;
+    RoomAuraUpgrade delverSpeedUpgrade{};
+    BossEncounterRuntime bossEncounter{};
 };
 
 struct SaveBlob {
     static constexpr uint32_t kMagic = 0x44415631; // "DAV1"
-    static constexpr uint32_t kCurrentVersion = 4;
+    static constexpr uint32_t kCurrentVersion = 5;
 
     uint32_t magic = kMagic;
     uint32_t version = kCurrentVersion;

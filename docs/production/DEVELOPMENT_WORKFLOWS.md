@@ -8,6 +8,7 @@ Run these commands from the repository root in Windows PowerShell. `tools/devil.
 | Change a simulation rule, room, unit, job, or input | `/devil-gameplay` | Open its owner in the [source map](SOURCE_MAP.md), change the narrow behavior, run core or input coverage, then a fresh playthrough if the loop is affected. |
 | Verify a build or investigate a crash | `/devil-qa` | Use a named native suite or the crash command. Each fresh run has a separate log and save directory. |
 | Import or validate approved assets | `/devil-assets` | Validate the content and use the existing importer for the affected asset family. Remote generation uses the existing batch tools and reviewed recipes. |
+| Upgrade procedural Gothic meshes, kits, or 2D PBR/UI generators | `gothic-graphics` ([gothic-graphics.md](../../.agents/agents/gothic-graphics.md)) | Run headless Blender 5.3+ (`generate_gallery_sanctum.py` and `generate_gothic_assets.py -- --meshes-only` with `--python-exit-code 1`), verify dais clearances and `gallery_lighting_hooks.json`, then re-import via UE 5.9. |
 | Make a Windows package | `/devil-release` | Run the local gates and package to a new archive directory. Smoke-test the packaged executable before reporting it as verified. |
 
 ## Build, run and capture

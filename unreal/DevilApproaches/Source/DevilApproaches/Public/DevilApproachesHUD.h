@@ -144,6 +144,8 @@ public:
     void HandleSessionAction(int32 ActionIndex);
     void HandleGlossarySelectRoom(devil::core::RoomType RoomType);
     bool TriggerMainMenuAction(bool bContinue);
+    void OpenGalleryFromDebug(int32 TabIdx, int32 ItemIdx);
+    void CloseGalleryFromDebug();
 
 private:
     void EnsureResourcesLoaded();

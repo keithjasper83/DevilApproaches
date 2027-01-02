@@ -377,22 +377,24 @@ void ADevilApproachesGameMode::BeginPlay()
         }
     }
 
+    // Low-height radial HeartLight (Z = 105 cm, character chest height) casting crisp radial shadows
+    // from pillars, braziers, and walking characters directly through the ground-level mist
     TWeakObjectPtr<APointLight> WeakHeartLight;
-    if (APointLight* HeartLight = World->SpawnActor<APointLight>(HeartWorld + FVector(0.0f, 0.0f, 240.0f), FRotator::ZeroRotator))
+    if (APointLight* HeartLight = World->SpawnActor<APointLight>(HeartWorld + FVector(0.0f, 0.0f, 105.0f), FRotator::ZeroRotator))
     {
         HeartLight->Tags.Add(TEXT("DungeonHeartLight"));
         if (UPointLightComponent* Comp = Cast<UPointLightComponent>(HeartLight->GetLightComponent()))
         {
-            Comp->SetIntensity(14000.0f);
-            Comp->SetAttenuationRadius(2600.0f);
-            Comp->SetSourceRadius(32.0f);
-            Comp->SetLightColor(FLinearColor(1.0f, 0.32f, 0.12f));
+            Comp->SetIntensity(18000.0f);
+            Comp->SetAttenuationRadius(2200.0f);
+            Comp->SetSourceRadius(14.0f);
+            Comp->SetLightColor(FLinearColor(1.0f, 0.42f, 0.18f));
             Comp->SetMobility(EComponentMobility::Movable);
             Comp->SetCastShadows(true);
             Comp->SetCastVolumetricShadow(true);
-            Comp->SetVolumetricScatteringIntensity(3.0f);
+            Comp->SetVolumetricScatteringIntensity(14.0f);
             Comp->LightingChannels.bChannel0 = true;
-            Comp->LightingChannels.bChannel1 = false;
+            Comp->LightingChannels.bChannel1 = true;
         }
         WeakHeartLight = HeartLight;
     }
@@ -443,14 +445,15 @@ void ADevilApproachesGameMode::BeginPlay()
             if (!Self || !W) return;
 
             UDungeonSimSubsystem* ActiveSimSub = WeakSimSub.Get();
-            if (ActiveSimSub && ActiveSimSub->IsEffectivePaused())
+            const bool bOnMainMenu = ActiveSimSub && (ActiveSimSub->GetMenuFlowPhase() != EMenuFlowPhase::InGame);
+            if (!bOnMainMenu && ActiveSimSub && ActiveSimSub->IsEffectivePaused())
             {
                 return;
             }
 
-            const float SpeedMult = ActiveSimSub ? static_cast<float>(ActiveSimSub->GetSim().speedMultiplier()) : 1.0f;
+            const float SpeedMult = bOnMainMenu ? 1.0f : (ActiveSimSub ? static_cast<float>(ActiveSimSub->GetSim().speedMultiplier()) : 1.0f);
             const bool bThreatActive = ActiveSimSub ? ActiveSimSub->GetSim().isWaveActive() : false;
-            constexpr float CalmHeartRateMultiplier = 0.33f; // tunable 0.25..0.50
+            constexpr float CalmHeartRateMultiplier = 0.48f;
             static float CurrentHeartRateMultiplier = CalmHeartRateMultiplier;
             CurrentHeartRateMultiplier = FMath::FInterpTo(
                 CurrentHeartRateMultiplier,
@@ -461,11 +464,11 @@ void ADevilApproachesGameMode::BeginPlay()
             Self->HeartSimTimeAccum += SimStep;
             const float T = Self->HeartSimTimeAccum;
 
-            // Continuous inhale/exhale + double-beat lub-dub pulse curve (subtle amplitude)
+            // Continuous inhale/exhale + double-beat lub-dub pulse curve
             const float PulseAlpha = ComputeHeartPulseAlpha(T);
             const float InhaleExhale = 0.5f + 0.5f * FMath::Sin(T * 1.4f);
             Self->HeartFlowPhaseAccum += SimStep * (0.55f + 0.95f * PulseAlpha);
-            const float Beat = 1.0f + 0.025f * InhaleExhale + 0.03f * PulseAlpha;
+            const float Beat = 1.0f + 0.045f * InhaleExhale + 0.075f * PulseAlpha;
             const float BobZ = 6.0f * FMath::Sin(T * 1.8f);
             const float SpinYaw = FMath::Fmod(T * 24.0f, 360.0f);
 
@@ -536,21 +539,23 @@ void ADevilApproachesGameMode::BeginPlay()
         0.03f,
         true);
 
-    // Subtle damp subterranean slate mist with crisp volumetric shadows tuned for 1440p
-    if (AExponentialHeightFog* FogActor = World->SpawnActor<AExponentialHeightFog>(FVector::ZeroVector, FRotator::ZeroRotator))
+    // Dense ground-level subterranean mist (hugs Z = 0..150 cm where characters walk, fades cleanly above)
+    // so characters & pillars carve long radial 3D shadow corridors through the low-lying mist
+    if (AExponentialHeightFog* FogActor = World->SpawnActor<AExponentialHeightFog>(FVector(0.0f, 0.0f, 40.0f), FRotator::ZeroRotator))
     {
         if (UExponentialHeightFogComponent* FogComp = FogActor->GetComponent())
         {
-            FogComp->SetFogDensity(0.011f);
-            FogComp->SetFogHeightFalloff(0.16f);
-            FogComp->SetFogInscatteringColor(FLinearColor(0.06f, 0.08f, 0.14f, 1.0f));
-            FogComp->SetStartDistance(280.0f);
-            FogComp->SetFogMaxOpacity(0.58f);
+            FogComp->SetFogDensity(0.16f);
+            FogComp->SetFogHeightFalloff(1.45f);
+            FogComp->SetFogInscatteringColor(FLinearColor(0.08f, 0.11f, 0.18f, 1.0f));
+            FogComp->SetStartDistance(520.0f);
+            FogComp->SetFogMaxOpacity(0.55f);
             FogComp->bEnableVolumetricFog = true;
-            FogComp->SetVolumetricFogScatteringDistribution(0.72f);
-            FogComp->SetVolumetricFogExtinctionScale(1.10f);
-            FogComp->SetVolumetricFogDistance(3600.0f);
-            FogComp->SetVolumetricFogAlbedo(FColor(150, 168, 205));
+            FogComp->SetVolumetricFogStartDistance(0.0f);
+            FogComp->SetVolumetricFogScatteringDistribution(0.76f);
+            FogComp->SetVolumetricFogExtinctionScale(3.6f);
+            FogComp->SetVolumetricFogDistance(4200.0f);
+            FogComp->SetVolumetricFogAlbedo(FColor(195, 208, 228));
         }
     }
 
@@ -563,43 +568,47 @@ void ADevilApproachesGameMode::BeginPlay()
         S.bOverride_AutoExposureMethod = true;
         S.AutoExposureMethod = AEM_Histogram;
         S.bOverride_AutoExposureBias = true;
-        S.AutoExposureBias = 0.12f;
+        S.AutoExposureBias = 0.30f;
         S.bOverride_AutoExposureMinBrightness = true;
         S.AutoExposureMinBrightness = 0.25f;
         S.bOverride_AutoExposureMaxBrightness = true;
         S.AutoExposureMaxBrightness = 2.0f;
 
         S.bOverride_BloomIntensity = true;
-        S.BloomIntensity = 0.38f;
+        S.BloomIntensity = 0.40f;
         S.bOverride_BloomThreshold = true;
-        S.BloomThreshold = 0.95f;
+        S.BloomThreshold = 0.92f;
 
         S.bOverride_VignetteIntensity = true;
-        S.VignetteIntensity = 0.45f;
+        S.VignetteIntensity = 0.42f;
 
         S.bOverride_ColorContrast = true;
-        S.ColorContrast = FVector4(1.08f, 1.06f, 1.05f, 1.0f);
+        S.ColorContrast = FVector4(1.06f, 1.05f, 1.04f, 1.0f);
         S.bOverride_ColorSaturation = true;
-        S.ColorSaturation = FVector4(0.92f, 0.90f, 0.95f, 1.0f);
+        S.ColorSaturation = FVector4(0.95f, 0.93f, 0.97f, 1.0f);
         S.bOverride_ColorGain = true;
-        S.ColorGain = FVector4(1.04f, 0.99f, 0.96f, 1.0f);
+        S.ColorGain = FVector4(1.04f, 1.00f, 0.97f, 1.0f);
         S.bOverride_ColorGamma = true;
-        S.ColorGamma = FVector4(0.98f, 0.97f, 1.00f, 1.0f);
+        S.ColorGamma = FVector4(1.01f, 1.00f, 1.02f, 1.0f);
 
         S.bOverride_FilmSlope = true;
-        S.FilmSlope = 0.88f;
+        S.FilmSlope = 0.86f;
         S.bOverride_FilmToe = true;
-        S.FilmToe = 0.58f;
+        S.FilmToe = 0.50f;
     }
 
     TArray<AActor*> ExistingSkyLights;
     UGameplayStatics::GetAllActorsOfClass(World, ASkyLight::StaticClass(), ExistingSkyLights);
-    if (ExistingSkyLights.Num() > 0)
+    ASkyLight* Sky = ExistingSkyLights.Num() > 0
+        ? Cast<ASkyLight>(ExistingSkyLights[0])
+        : World->SpawnActor<ASkyLight>(FVector::ZeroVector, FRotator::ZeroRotator);
+    if (Sky)
     {
-        if (USkyLightComponent* Comp = Cast<ASkyLight>(ExistingSkyLights[0])->GetLightComponent())
+        if (USkyLightComponent* Comp = Sky->GetLightComponent())
         {
-            Comp->SetIntensity(0.45f);
-            Comp->SetLightColor(FLinearColor(0.32f, 0.38f, 0.56f));
+            Comp->SetMobility(EComponentMobility::Movable);
+            Comp->SetIntensity(1.15f);
+            Comp->SetLightColor(FLinearColor(0.42f, 0.50f, 0.70f));
         }
     }
 

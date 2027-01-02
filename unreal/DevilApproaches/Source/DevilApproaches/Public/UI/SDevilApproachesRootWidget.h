@@ -96,6 +96,28 @@ private:
     bool bLoadingDismissed = false;
     TSharedPtr<SWidget> MainMenuOverlay;
     TSharedPtr<SButton> NewGameButton;
+    TSharedPtr<SButton> GalleryButton;
+    TSharedPtr<SWidget> GalleryModalOverlay;
+    TSharedPtr<SImage> GalleryPreviewImage;
+    TSharedPtr<STextBlock> GalleryTitleText;
+    TSharedPtr<STextBlock> GalleryDescText;
+    TSharedPtr<STextBlock> GalleryAnimCaptionText;
+    TSharedPtr<FSlateBrush> GalleryRTBrush;
+    TSharedPtr<FSlateBrush> GalleryConceptBrush;
+    TArray<TStrongObjectPtr<class UTexture2D>> GalleryConceptTextures;
+    TSharedPtr<FSlateBrush> MainMenuCrestBrush;
+    TSharedPtr<FSlateBrush> MainMenuRibbonBrush;
+    int32 HoveredMenuIndex = 0;
+    int32 GalleryTabIndex = 0; // 0=Player, 1=Bosses, 2=Dungeon Dwellers, 3=Concepts
+    int32 GalleryItemIndex = 0;
+    bool bGalleryOpen = false;
+    bool bGalleryDragging = false;
+public:
+    void OpenGalleryModal(int32 TabIdx, int32 ItemIdx);
+    void CloseGalleryModal();
+
+private:
+    void RefreshGalleryEntry();
     TSharedPtr<SWidget> CreditsModal;
     TSharedPtr<STextBlock> MenuEasterEggText;
     TSharedPtr<STextBlock> SelectedMissionText;

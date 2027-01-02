@@ -235,7 +235,7 @@ std::vector<TileCoord> buildCorridorPath(TileCoord start, TileCoord goal) {
     return path;
 }
 
-MissionResult runSingleMission(const MissionSpec& spec, int32_t speed, double maxSimSec, uint64_t baseSeed) {
+MissionResult runSingleMission(const MissionSpec& spec, int32_t speed, double maxSimSec, uint64_t baseSeed, bool tacticalBot) {
     const auto wallStart = std::chrono::steady_clock::now();
 
     SimConfig cfg;
@@ -454,6 +454,28 @@ MissionResult runSingleMission(const MissionSpec& spec, int32_t speed, double ma
                 }
             }
 
+            // 2.5 Tactical Bot: build Workshop (Forge), place Doors & Traps on portal approaches
+            if (tacticalBot && !sim.hasWorkshop(FactionId::Player) && availGold >= 90 && availStone >= 30) {
+                auto fTiles = findOwnedEmptyTiles(1);
+                if (!fTiles.empty()) {
+                    sim.buildRoomWithCost(RoomType::Forge, FactionId::Player, fTiles, 90 * kMilliScale, 30 * kMilliScale);
+                }
+            }
+            if (tacticalBot && sim.hasWorkshop(FactionId::Player)) {
+                if (availGold >= 100 && sim.economy().getAvailable(ResourceType::Ore) >= 40 * kMilliScale) {
+                    const TileCoord dTile{heart.x, heart.y - 2};
+                    if (!sim.doorAt(dTile) && sim.grid().getMaterial(dTile.x, dTile.y) == Material::Empty) {
+                        sim.placeDoor(dTile, FactionId::Player);
+                    }
+                }
+                if (availGold >= 80 && sim.economy().getAvailable(ResourceType::Ore) >= 30 * kMilliScale) {
+                    const TileCoord tTile{heart.x + 2, heart.y};
+                    if (!sim.trapAt(tTile) && sim.grid().getMaterial(tTile.x, tTile.y) == Material::Empty) {
+                        sim.placeTrap(TrapKind::Spike, tTile, FactionId::Player);
+                    }
+                }
+            }
+
             // Room upgrades when reserves are healthy
             if (availGold >= 550 && availStone >= 200) {
                 for (const auto& [rid, r] : sim.rooms().allRooms()) {
@@ -482,6 +504,16 @@ MissionResult runSingleMission(const MissionSpec& spec, int32_t speed, double ma
                 SpeciesId hireSpecies = SpeciesId::IroncladBrute;
                 if (delverCount < targetDelvers) {
                     hireSpecies = SpeciesId::Delver;
+                } else if (tacticalBot) {
+                    static constexpr SpeciesId kTacticalRoster[14] = {
+                        SpeciesId::IroncladBrute, SpeciesId::VeinStalker, SpeciesId::GlyphScribe,
+                        SpeciesId::CinderArbalest, SpeciesId::AshMarshal, SpeciesId::DeepSapper,
+                        SpeciesId::Runesmith, SpeciesId::BlightAlchemist, SpeciesId::CryptWarden,
+                        SpeciesId::HoundMaster, SpeciesId::VeilWeaver, SpeciesId::IronPionier,
+                        SpeciesId::OmenSeer, SpeciesId::PyreExecutioner
+                    };
+                    const size_t idx = static_cast<size_t>((spec.missionId + sim.activeCrewCount() + sim.queuedSpawnCount()) % 14);
+                    hireSpecies = kTacticalRoster[idx];
                 } else if (spec.missionId >= 50 && availGold >= 390) {
                     hireSpecies = (spec.missionId % 20 == 0) ? SpeciesId::AshMarshal : SpeciesId::PyreExecutioner;
                 } else if (spec.missionId >= 25 && availGold >= 340) {
@@ -639,6 +671,13 @@ MissionResult runSingleMission(const MissionSpec& spec, int32_t speed, double ma
                             withdrawingFromBoss = true;
                             bossWithdrawTimer = 0.0;
                         } else {
+                            if (tacticalBot) {
+                                for (const auto& node : sim.bossEncounter().arenaNodes) {
+                                    if (node.active) {
+                                        sim.interactBossArenaNode(node.id, attackerTile);
+                                    }
+                                }
+                            }
                             if (now - lastBossOpeningAt >= 8.0 && (now - bossEngageTime) >= 3.0) {
                                 if (sim.triggerBossOpening(spec.openingDamageRatio, spec.vulnWindowSec)) {
                                     lastBossOpeningAt = now;
@@ -768,10 +807,14 @@ int main(int argc, char** argv) {
     double maxSimSec = 600.0;
     int32_t maxMissions = 100;
     uint64_t seed = 20261227ULL;
+    bool tacticalBot = false;
 
     for (int i = 1; i < argc; ++i) {
         const std::string arg = argv[i];
-        if (arg == "--spec" && i + 1 < argc) {
+        if (arg == "--bot" && i + 1 < argc) {
+            std::string b = argv[++i];
+            tacticalBot = (b == "tactical");
+        } else if (arg == "--spec" && i + 1 < argc) {
             specPath = argv[++i];
         } else if (arg == "--out" && i + 1 < argc) {
             outPath = argv[++i];
@@ -795,7 +838,7 @@ int main(int argc, char** argv) {
         std::vector<MissionResult> results;
         results.reserve(specs.size());
         for (const auto& spec : specs) {
-            results.push_back(runSingleMission(spec, speed, maxSimSec, seed));
+            results.push_back(runSingleMission(spec, speed, maxSimSec, seed, tacticalBot));
         }
 
         if (!outPath.empty()) {

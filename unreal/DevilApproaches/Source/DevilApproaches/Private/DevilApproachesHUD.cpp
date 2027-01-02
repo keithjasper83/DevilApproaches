@@ -982,3 +982,19 @@ bool ADevilApproachesHUD::TriggerMainMenuAction(bool bContinue)
     if (!RootWidget.IsValid()) return false;
     return RootWidget->TriggerMainMenuAction(bContinue);
 }
+
+void ADevilApproachesHUD::OpenGalleryFromDebug(int32 TabIdx, int32 ItemIdx)
+{
+    if (RootWidget.IsValid())
+    {
+        RootWidget->OpenGalleryModal(TabIdx, ItemIdx);
+    }
+}
+
+void ADevilApproachesHUD::CloseGalleryFromDebug()
+{
+    if (RootWidget.IsValid())
+    {
+        RootWidget->CloseGalleryModal();
+    }
+}

@@ -2,6 +2,7 @@
 #include "Core/CoreTypes.hpp"
 #include "Core/WorldGrid.hpp"
 #include <cstdint>
+#include <functional>
 #include <set>
 #include <unordered_map>
 #include <vector>
@@ -32,6 +33,16 @@ public:
 
     // Hierarchical A* path from start to goal (inclusive). Returns empty if unreachable.
     std::vector<TileCoord> findPath(TileCoord start, TileCoord goal) const;
+
+    // Faction/door-aware traversal helpers (returns empty/false if unreachable).
+    bool isReachableFiltered(TileCoord start, TileCoord goal,
+                             const std::function<bool(TileCoord)>& canTraverse) const;
+    std::vector<TileCoord> findPathFiltered(TileCoord start, TileCoord goal,
+                                            const std::function<bool(TileCoord)>& canTraverse,
+                                            const std::function<int32_t(TileCoord)>& stepCost = nullptr) const;
+    // Breach-aware A*: tileCost(coord) <= 0 means impassable; > 0 is traversal/breach cost.
+    std::vector<TileCoord> findBreachPath(TileCoord start, TileCoord goal,
+                                          const std::function<int32_t(TileCoord)>& tileCost) const;
 
     int32_t clusterSize() const noexcept { return clusterSize_; }
     size_t regionCount() const noexcept { return regions_.size(); }

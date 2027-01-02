@@ -59,7 +59,10 @@ enum class EBuildTool : uint8
     AnimalPen,
     TrainingChamber,
     Archive,
-    Stockpile
+    Stockpile,
+    Workshop,
+    Door,
+    Trap
 };
 
 /**
@@ -140,10 +143,23 @@ private:
     void ClearSelectedRoom();
     void ClearUnitActors();
     void SyncDelverLanternVisibility(uint64 UnitId, bool bVisible);
+public:
+    // Main Menu 3D Gallery Stage (off-map pedestal + SceneCapture2D + mouse-rotate + anim cycle + boss smoke)
+    void OpenGalleryStage(const FString& CharacterFolder, bool bIsBoss);
+    void CloseGalleryStage();
+    void RotateGalleryCharacter(float DeltaYaw);
+    void CycleGalleryAnimation(int32 Dir);
+    void TickGalleryStage(float DeltaTime);
+    UTextureRenderTarget2D* GetGalleryRenderTarget() const { return GalleryRenderTarget; }
+    FString GetGalleryAnimCaption() const { return GalleryAnimCaption; }
+
+private:
     void SyncUnitActors(float SimDelta);
     void SyncHUDAndAudio(float DeltaTime);
     void BroadcastUnitMood(ECharacterMood Mood, const FString& CueLine);
     void PlaySfx(const FString& CueId);
+    void PlaySfxVaried(const FString& BasePrefix, int32 VariantCount, float PitchMin = 0.94f, float PitchMax = 1.06f);
+    void PlayCharacterSfx(const FString& CharacterFolder);
     void Toast(const FString& Message);
 
     UPROPERTY()
@@ -167,6 +183,54 @@ private:
     UPROPERTY(Transient)
     ASkeletalMeshActor* ActiveBossActor = nullptr;
 
+    UPROPERTY(Transient)
+    class UTextureRenderTarget2D* GalleryRenderTarget = nullptr;
+
+    UPROPERTY(Transient)
+    class USceneCaptureComponent2D* GalleryCaptureComp = nullptr;
+
+    UPROPERTY(Transient)
+    AActor* GalleryStageActor = nullptr;
+
+    UPROPERTY(Transient)
+    ASkeletalMeshActor* GalleryPreviewActor = nullptr;
+
+    UPROPERTY(Transient)
+    TArray<AActor*> GallerySceneActors;
+
+    UPROPERTY(Transient)
+    TArray<AActor*> GalleryHeroLights;
+
+    TWeakObjectPtr<class AExponentialHeightFog> SavedGalleryFogActor;
+    FVector SavedFogLocation = FVector::ZeroVector;
+    float SavedFogDensity = 0.16f;
+    float SavedFogFalloff = 1.45f;
+    float SavedFogStartDist = 520.0f;
+    float SavedFogMaxOpacity = 0.55f;
+    float SavedVolumetricDist = 4200.0f;
+    float SavedVolumetricExtinction = 3.6f;
+    float SavedVolumetricScattering = 0.76f;
+    FLinearColor SavedFogInscatter = FLinearColor(0.08f, 0.11f, 0.18f, 1.0f);
+    FColor SavedVolumetricAlbedo = FColor(195, 208, 228);
+    bool bGalleryFogSaved = false;
+
+    TArray<TWeakObjectPtr<UPointLightComponent>> GalleryFlickerLights;
+    float GalleryFlickerTimeSec = 0.0f;
+
+    UPROPERTY(Transient)
+    TArray<class UStaticMeshComponent*> GallerySmokePuffs;
+
+    void EnsureGalleryChamberSpawned(UWorld* World, const FVector& StageOrigin);
+    void DestroyGalleryChamber();
+
+    FString GalleryCharFolder;
+    bool bGalleryIsBoss = false;
+    int32 GalleryAnimIndex = 0;
+    float GalleryAnimTimerSec = 0.0f;
+    float GallerySmokeElapsedSec = 0.0f;
+    float GalleryYawDeg = 180.0f;
+    FString GalleryAnimCaption = TEXT("Animation: Idle");
+
     bool bGlideInitialized = false;
     float GlideElapsedSec = 0.0f;
     FVector GlideStartLoc = FVector::ZeroVector;
@@ -174,6 +238,12 @@ private:
     TMap<uint64, devil::core::SpeciesId> UnitSpecies;
     TMap<uint64, FVector> UnitWanderTargets;
     TMap<uint64, float> UnitWanderWait;
+    TMap<uint64, float> UnitWaterSloshCooldown;
+    TMap<uint64, float> UnitDigSfxCooldown;
+    TMap<uint64, float> UnitCombatSfxCooldown;
+    TMap<uint64, bool> UnitWasCarryingGold;
+    TMap<uint64, devil::core::TileCoord> UnitLastDoorTile;
+    TMap<uint64, float> SpatialEnemyWaterCooldown;
 
     TWeakObjectPtr<ADevilApproachesHUD> BoundHUD;
 

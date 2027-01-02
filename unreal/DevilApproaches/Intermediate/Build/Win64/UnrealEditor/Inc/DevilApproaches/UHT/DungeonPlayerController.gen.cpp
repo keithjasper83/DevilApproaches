@@ -13,8 +13,12 @@ void EmptyLinkFunctionForGeneratedCodeDungeonPlayerController() {}
 
 // ********** Begin Cross Module References ********************************************************
 ENGINE_API UClass* Z_Construct_UClass_APlayerController(ETypeConstructPhase);
+ENGINE_API UClass* Z_Construct_UClass_AActor(ETypeConstructPhase);
 ENGINE_API UClass* Z_Construct_UClass_ACameraActor(ETypeConstructPhase);
+ENGINE_API UClass* Z_Construct_UClass_USceneCaptureComponent2D(ETypeConstructPhase);
 ENGINE_API UClass* Z_Construct_UClass_ASkeletalMeshActor(ETypeConstructPhase);
+ENGINE_API UClass* Z_Construct_UClass_UStaticMeshComponent(ETypeConstructPhase);
+ENGINE_API UClass* Z_Construct_UClass_UTextureRenderTarget2D(ETypeConstructPhase);
 // ********** End Cross Module References **********************************************************
 
 // ********** Begin Same Module References *********************************************************
@@ -59,6 +63,29 @@ struct UHT_STATICS
 	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_ActiveBossActor_MetaData[] = {
 		{ "ModuleRelativePath", "Public/DungeonPlayerController.h" },
 	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_GalleryRenderTarget_MetaData[] = {
+		{ "ModuleRelativePath", "Public/DungeonPlayerController.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_GalleryCaptureComp_MetaData[] = {
+		{ "EditInline", "true" },
+		{ "ModuleRelativePath", "Public/DungeonPlayerController.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_GalleryStageActor_MetaData[] = {
+		{ "ModuleRelativePath", "Public/DungeonPlayerController.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_GalleryPreviewActor_MetaData[] = {
+		{ "ModuleRelativePath", "Public/DungeonPlayerController.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_GallerySceneActors_MetaData[] = {
+		{ "ModuleRelativePath", "Public/DungeonPlayerController.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_GalleryHeroLights_MetaData[] = {
+		{ "ModuleRelativePath", "Public/DungeonPlayerController.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_GallerySmokePuffs_MetaData[] = {
+		{ "EditInline", "true" },
+		{ "ModuleRelativePath", "Public/DungeonPlayerController.h" },
+	};
 	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_CreatureCamera_MetaData[] = {
 		{ "ModuleRelativePath", "Public/DungeonPlayerController.h" },
 	};
@@ -74,6 +101,16 @@ struct UHT_STATICS
 	static const UECodeGen_Private::FUInt64PropertyParams NewProp_SpatialEnemyActors_Key_KeyProp;
 	static const UECodeGen_Private::FMapPropertyParams NewProp_SpatialEnemyActors;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_ActiveBossActor;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_GalleryRenderTarget;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_GalleryCaptureComp;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_GalleryStageActor;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_GalleryPreviewActor;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_GallerySceneActors_Inner;
+	static const UECodeGen_Private::FArrayPropertyParams NewProp_GallerySceneActors;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_GalleryHeroLights_Inner;
+	static const UECodeGen_Private::FArrayPropertyParams NewProp_GalleryHeroLights;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_GallerySmokePuffs_Inner;
+	static const UECodeGen_Private::FArrayPropertyParams NewProp_GallerySmokePuffs;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_CreatureCamera;
 	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
 // ********** End Class ADungeonPlayerController constinit property declarations *******************
@@ -94,6 +131,16 @@ const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_SpatialEnemy
 const UECodeGen_Private::FUInt64PropertyParams UHT_STATICS::NewProp_SpatialEnemyActors_Key_KeyProp = { "SpatialEnemyActors_Key", nullptr, (EPropertyFlags)0x0000000000000000, UECodeGen_Private::EPropertyGenFlags::UInt64, nullptr, nullptr, 1, 0, METADATA_PARAMS(0, nullptr) };
 const UECodeGen_Private::FMapPropertyParams UHT_STATICS::NewProp_SpatialEnemyActors = { "SpatialEnemyActors", nullptr, (EPropertyFlags)0x0040000000002000, UECodeGen_Private::EPropertyGenFlags::Map, nullptr, nullptr, 1, STRUCT_OFFSET(ADungeonPlayerController, SpatialEnemyActors), EMapPropertyFlags::None, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_SpatialEnemyActors_MetaData), NewProp_SpatialEnemyActors_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_ActiveBossActor = { "ActiveBossActor", nullptr, (EPropertyFlags)0x0040000000002000, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, STRUCT_OFFSET(ADungeonPlayerController, ActiveBossActor), Z_Construct_UClass_ASkeletalMeshActor, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_ActiveBossActor_MetaData), NewProp_ActiveBossActor_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_GalleryRenderTarget = { "GalleryRenderTarget", nullptr, (EPropertyFlags)0x0040000000002000, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, STRUCT_OFFSET(ADungeonPlayerController, GalleryRenderTarget), Z_Construct_UClass_UTextureRenderTarget2D, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_GalleryRenderTarget_MetaData), NewProp_GalleryRenderTarget_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_GalleryCaptureComp = { "GalleryCaptureComp", nullptr, (EPropertyFlags)0x0040000000082008, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, STRUCT_OFFSET(ADungeonPlayerController, GalleryCaptureComp), Z_Construct_UClass_USceneCaptureComponent2D, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_GalleryCaptureComp_MetaData), NewProp_GalleryCaptureComp_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_GalleryStageActor = { "GalleryStageActor", nullptr, (EPropertyFlags)0x0040000000002000, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, STRUCT_OFFSET(ADungeonPlayerController, GalleryStageActor), Z_Construct_UClass_AActor, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_GalleryStageActor_MetaData), NewProp_GalleryStageActor_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_GalleryPreviewActor = { "GalleryPreviewActor", nullptr, (EPropertyFlags)0x0040000000002000, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, STRUCT_OFFSET(ADungeonPlayerController, GalleryPreviewActor), Z_Construct_UClass_ASkeletalMeshActor, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_GalleryPreviewActor_MetaData), NewProp_GalleryPreviewActor_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_GallerySceneActors_Inner = { "GallerySceneActors", nullptr, (EPropertyFlags)0x0000000000000000, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, 0, Z_Construct_UClass_AActor, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FArrayPropertyParams UHT_STATICS::NewProp_GallerySceneActors = { "GallerySceneActors", nullptr, (EPropertyFlags)0x0040000000002000, UECodeGen_Private::EPropertyGenFlags::Array, nullptr, nullptr, 1, STRUCT_OFFSET(ADungeonPlayerController, GallerySceneActors), EArrayPropertyFlags::None, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_GallerySceneActors_MetaData), NewProp_GallerySceneActors_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_GalleryHeroLights_Inner = { "GalleryHeroLights", nullptr, (EPropertyFlags)0x0000000000000000, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, 0, Z_Construct_UClass_AActor, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FArrayPropertyParams UHT_STATICS::NewProp_GalleryHeroLights = { "GalleryHeroLights", nullptr, (EPropertyFlags)0x0040000000002000, UECodeGen_Private::EPropertyGenFlags::Array, nullptr, nullptr, 1, STRUCT_OFFSET(ADungeonPlayerController, GalleryHeroLights), EArrayPropertyFlags::None, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_GalleryHeroLights_MetaData), NewProp_GalleryHeroLights_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_GallerySmokePuffs_Inner = { "GallerySmokePuffs", nullptr, (EPropertyFlags)0x0000000000080008, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, 0, Z_Construct_UClass_UStaticMeshComponent, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FArrayPropertyParams UHT_STATICS::NewProp_GallerySmokePuffs = { "GallerySmokePuffs", nullptr, (EPropertyFlags)0x0040008000002008, UECodeGen_Private::EPropertyGenFlags::Array, nullptr, nullptr, 1, STRUCT_OFFSET(ADungeonPlayerController, GallerySmokePuffs), EArrayPropertyFlags::None, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_GallerySmokePuffs_MetaData), NewProp_GallerySmokePuffs_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_CreatureCamera = { "CreatureCamera", nullptr, (EPropertyFlags)0x0144000000002000, UECodeGen_Private::EPropertyGenFlags::Object | UECodeGen_Private::EPropertyGenFlags::ObjectPtr, nullptr, nullptr, 1, STRUCT_OFFSET(ADungeonPlayerController, CreatureCamera), Z_Construct_UClass_ACameraActor, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_CreatureCamera_MetaData), NewProp_CreatureCamera_MetaData) };
 const UECodeGen_Private::FPropertyParamsBase* const UHT_STATICS::PropPointers[] = {
 	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_StrategyCam,
@@ -105,6 +152,16 @@ const UECodeGen_Private::FPropertyParamsBase* const UHT_STATICS::PropPointers[] 
 	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_SpatialEnemyActors_Key_KeyProp,
 	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_SpatialEnemyActors,
 	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_ActiveBossActor,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_GalleryRenderTarget,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_GalleryCaptureComp,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_GalleryStageActor,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_GalleryPreviewActor,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_GallerySceneActors_Inner,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_GallerySceneActors,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_GalleryHeroLights_Inner,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_GalleryHeroLights,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_GallerySmokePuffs_Inner,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_GallerySmokePuffs,
 	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_CreatureCamera,
 };
 static_assert(UE_ARRAY_COUNT(UHT_STATICS::PropPointers) < 2048);
@@ -175,10 +232,10 @@ ADungeonPlayerController::~ADungeonPlayerController() {}
 struct UHT_STATICS
 {
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_ADungeonPlayerController, TEXT("ADungeonPlayerController"), &Z_Registration_Info_UClass_ADungeonPlayerController, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(ADungeonPlayerController), 1289389805U) },
+		{ Z_Construct_UClass_ADungeonPlayerController, TEXT("ADungeonPlayerController"), &Z_Registration_Info_UClass_ADungeonPlayerController, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(ADungeonPlayerController), 1478781265U) },
 	};
 }; // UHT_STATICS 
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_Dev_DevilApproaches_unreal_DevilApproaches_Source_DevilApproaches_Public_DungeonPlayerController_h__Script_DevilApproaches_3dc2b9dceb8f57fdc96761b315927376f4801efe{
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_Dev_DevilApproaches_unreal_DevilApproaches_Source_DevilApproaches_Public_DungeonPlayerController_h__Script_DevilApproaches_dcab0d9c6896f921b37a1906127120bf9120404e{
 	TEXT("/Script/DevilApproaches"),
 	UHT_STATICS::ClassInfo, UE_ARRAY_COUNT(UHT_STATICS::ClassInfo),
 	nullptr, 0,

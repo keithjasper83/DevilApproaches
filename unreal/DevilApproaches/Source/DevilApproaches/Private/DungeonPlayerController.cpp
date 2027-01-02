@@ -1,4 +1,7 @@
 #include "DungeonPlayerController.h"
+#include "Components/PointLightComponent.h"
+#include "Components/SceneCaptureComponent2D.h"
+#include "Engine/TextureRenderTarget2D.h"
 #include "CharacterFeedbackComponent.h"
 #include "ChunkVisualBuilder.h"
 #include "DebugRuntimeApiSubsystem.h"
@@ -14,12 +17,20 @@
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/PointLightComponent.h"
+#include "Components/ExponentialHeightFogComponent.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "Components/SpotLightComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Engine/ExponentialHeightFog.h"
 #include "Engine/GameInstance.h"
+#include "Engine/PointLight.h"
 #include "Engine/SkeletalMesh.h"
+#include "Engine/SpotLight.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/StaticMeshActor.h"
+#include "Engine/Texture2D.h"
 #include "Engine/World.h"
+#include "Kismet/GameplayStatics.h"
 #include "InputCoreTypes.h"
 #include "InputKeyEventArgs.h"
 #include "Materials/MaterialInstanceDynamic.h"
@@ -36,42 +47,67 @@ namespace
     {
         switch (Species)
         {
-            case devil::core::SpeciesId::IroncladBrute:
-            case devil::core::SpeciesId::Runesmith:
-            case devil::core::SpeciesId::CryptWarden:
-                return TEXT("CHR_C02_COMMANDER_MASTER");
-
-            case devil::core::SpeciesId::GlyphScribe:
-            case devil::core::SpeciesId::BlightAlchemist:
-            case devil::core::SpeciesId::VeilWeaver:
-            case devil::core::SpeciesId::OmenSeer:
-                return TEXT("CHR_C03_ARCHIVIST_MASTER");
-
-            case devil::core::SpeciesId::CinderArbalest:
-            case devil::core::SpeciesId::AshMarshal:
-            case devil::core::SpeciesId::PyreExecutioner:
-                return TEXT("CHR_C05_ENVOY_MASTER");
-
-            case devil::core::SpeciesId::Delver:
-            case devil::core::SpeciesId::VeinStalker:
-            case devil::core::SpeciesId::DeepSapper:
-            case devil::core::SpeciesId::HoundMaster:
-            case devil::core::SpeciesId::IronPionier:
-            default:
-                return TEXT("CHR_C04_OVERSEER_MASTER");
+            case devil::core::SpeciesId::Delver:          return TEXT("CREW_01_DELVER");
+            case devil::core::SpeciesId::IroncladBrute:   return TEXT("CREW_02_IRONCLAD");
+            case devil::core::SpeciesId::VeinStalker:     return TEXT("CREW_03_VEIN_STALKER");
+            case devil::core::SpeciesId::GlyphScribe:     return TEXT("CREW_04_GLYPH_SCRIBE");
+            case devil::core::SpeciesId::CinderArbalest:  return TEXT("CREW_05_CINDER_ARBALEST");
+            case devil::core::SpeciesId::AshMarshal:      return TEXT("CREW_06_ASH_MARSHAL");
+            case devil::core::SpeciesId::DeepSapper:      return TEXT("CREW_07_DEEP_SAPPER");
+            case devil::core::SpeciesId::Runesmith:       return TEXT("CREW_08_RUNESMITH");
+            case devil::core::SpeciesId::BlightAlchemist: return TEXT("CREW_09_BLIGHT_ALCHEMIST");
+            case devil::core::SpeciesId::CryptWarden:     return TEXT("CREW_10_CRYPT_WARDEN");
+            case devil::core::SpeciesId::HoundMaster:     return TEXT("CREW_11_HOUND_MASTER");
+            case devil::core::SpeciesId::VeilWeaver:      return TEXT("CREW_12_VEIL_WEAVER");
+            case devil::core::SpeciesId::IronPionier:     return TEXT("CREW_13_IRON_PIONIER");
+            case devil::core::SpeciesId::OmenSeer:        return TEXT("CREW_14_OMEN_SEER");
+            case devil::core::SpeciesId::PyreExecutioner: return TEXT("CREW_15_PYRE_EXECUTIONER");
+            default:                                      return TEXT("CREW_01_DELVER");
         }
     }
 
-    USkeletalMesh* LoadUnitSkeletalMesh(devil::core::SpeciesId Species)
+    const TCHAR* EnemyCharacterFolder(devil::core::HostileRole Role)
     {
-        const TCHAR* Id = UnitCharacterFolder(Species);
-        const FString Path = FString::Printf(TEXT("/Game/DevilApproaches/Characters/%s/%s.%s"), Id, Id, Id);
-        return LoadObject<USkeletalMesh>(nullptr, *Path);
+        switch (Role)
+        {
+            case devil::core::HostileRole::Tank:        return TEXT("ENEMY_TANK");
+            case devil::core::HostileRole::Archer:      return TEXT("ENEMY_ARCHER");
+            case devil::core::HostileRole::Spellcaster: return TEXT("ENEMY_SPELLCASTER");
+            case devil::core::HostileRole::Soldier:
+            default:                                    return TEXT("ENEMY_SOLDIER");
+        }
     }
 
-    UAnimSequence* LoadUnitAnim(devil::core::SpeciesId Species, EUnitAnimState State)
+    const TCHAR* BossCharacterFolder(int32 MissionNumber)
     {
-        const TCHAR* Id = UnitCharacterFolder(Species);
+        switch (MissionNumber)
+        {
+            case 10:  return TEXT("BOSS_10_BELLBACK");
+            case 20:  return TEXT("BOSS_20_ROOT_WIDOW");
+            case 30:  return TEXT("BOSS_30_CINDER_GRAZER");
+            case 40:  return TEXT("BOSS_40_CHOIR_OF_TEETH");
+            case 50:  return TEXT("BOSS_50_SALT_REGENT");
+            case 60:  return TEXT("BOSS_60_LANTERN_MAW");
+            case 70:  return TEXT("BOSS_70_OSSUARY_ENGINE");
+            case 80:  return TEXT("BOSS_80_CROWN_OF_MOTHS");
+            case 90:  return TEXT("BOSS_90_UNDERTOW_SAINT");
+            case 100: return TEXT("BOSS_100_HOLLOW_SOVEREIGN");
+            default:  return TEXT("DEVIL_OVERLORD");
+        }
+    }
+
+    USkeletalMesh* LoadCastSkeletalMesh(const TCHAR* Id)
+    {
+        const FString Path = FString::Printf(TEXT("/Game/DevilApproaches/Characters/%s/%s.%s"), Id, Id, Id);
+        if (USkeletalMesh* Mesh = LoadObject<USkeletalMesh>(nullptr, *Path))
+        {
+            return Mesh;
+        }
+        return LoadObject<USkeletalMesh>(nullptr, TEXT("/Game/DevilApproaches/Characters/CHR_C04_OVERSEER_MASTER/CHR_C04_OVERSEER_MASTER.CHR_C04_OVERSEER_MASTER"));
+    }
+
+    UAnimSequence* LoadCastAnim(const TCHAR* Id, EUnitAnimState State)
+    {
         const TCHAR* AnimSuffix = TEXT("Idle");
         switch (State)
         {
@@ -82,9 +118,32 @@ namespace
             case EUnitAnimState::Idle:
             default:                        AnimSuffix = TEXT("Idle"); break;
         }
-        const FString AssetName = FString::Printf(TEXT("%s%s_Armature_%s"), Id, Id, AnimSuffix);
-        const FString Path = FString::Printf(TEXT("/Game/DevilApproaches/Characters/%s/%s.%s"), Id, *AssetName, *AssetName);
-        return LoadObject<UAnimSequence>(nullptr, *Path);
+
+        const FString Candidates[] = {
+            FString::Printf(TEXT("%s_Anim_%s_Armature_%s"), Id, Id, AnimSuffix),
+            FString::Printf(TEXT("%s%s_Armature_%s"), Id, Id, AnimSuffix),
+            FString::Printf(TEXT("%s_Anim_%s"), Id, AnimSuffix),
+            FString::Printf(TEXT("%s_%s"), Id, AnimSuffix),
+        };
+        for (const FString& AssetName : Candidates)
+        {
+            const FString Path = FString::Printf(TEXT("/Game/DevilApproaches/Characters/%s/%s.%s"), Id, *AssetName, *AssetName);
+            if (UAnimSequence* Seq = LoadObject<UAnimSequence>(nullptr, *Path))
+            {
+                return Seq;
+            }
+        }
+        return nullptr;
+    }
+
+    USkeletalMesh* LoadUnitSkeletalMesh(devil::core::SpeciesId Species)
+    {
+        return LoadCastSkeletalMesh(UnitCharacterFolder(Species));
+    }
+
+    UAnimSequence* LoadUnitAnim(devil::core::SpeciesId Species, EUnitAnimState State)
+    {
+        return LoadCastAnim(UnitCharacterFolder(Species), State);
     }
 
     float SpeciesMoveSpeedCmPerSec(devil::core::SpeciesId Species, bool bWorking)
@@ -401,6 +460,9 @@ FString ADungeonPlayerController::GetActiveToolName() const
         case EBuildTool::AnimalPen:       return TEXT("4 · Animal Pen (60G, 25S)");
         case EBuildTool::TrainingChamber: return TEXT("5 · Training (80G, 30S)");
         case EBuildTool::Archive:         return TEXT("6 · Archive (100G, 35S)");
+        case EBuildTool::Workshop:        return TEXT("7 · Workshop (90G, 30S)");
+        case EBuildTool::Door:            return TEXT("8 · Door Lv.1 (100G, 40O)");
+        case EBuildTool::Trap:            return TEXT("9 · Spike Trap (80G, 30O)");
         case EBuildTool::Stockpile:       return TEXT("7 · Stockpile (45G, 15S)");
         default:                          return TEXT("Dig / Claim");
     }
@@ -457,6 +519,28 @@ void ADungeonPlayerController::PlaySfx(const FString& CueId)
         if (UDungeonAudioSubsystem* AudioSub = GI->GetSubsystem<UDungeonAudioSubsystem>())
         {
             AudioSub->PlaySfxCue(CueId);
+        }
+    }
+}
+
+void ADungeonPlayerController::PlaySfxVaried(const FString& BasePrefix, int32 VariantCount, float PitchMin, float PitchMax)
+{
+    if (UGameInstance* GI = GetGameInstance())
+    {
+        if (UDungeonAudioSubsystem* AudioSub = GI->GetSubsystem<UDungeonAudioSubsystem>())
+        {
+            AudioSub->PlaySfxCueVaried(BasePrefix, VariantCount, PitchMin, PitchMax, 1.0f);
+        }
+    }
+}
+
+void ADungeonPlayerController::PlayCharacterSfx(const FString& CharacterFolder)
+{
+    if (UGameInstance* GI = GetGameInstance())
+    {
+        if (UDungeonAudioSubsystem* AudioSub = GI->GetSubsystem<UDungeonAudioSubsystem>())
+        {
+            AudioSub->PlayCharacterClickSfx(CharacterFolder);
         }
     }
 }
@@ -847,6 +931,7 @@ void ADungeonPlayerController::Toast(const FString& Message)
 void ADungeonPlayerController::PlayerTick(float DeltaTime)
 {
     Super::PlayerTick(DeltaTime);
+    TickGalleryStage(DeltaTime);
     BindHUDCallbacks();
 
     UDungeonSimSubsystem* SimSub = GetGameInstance() ? GetGameInstance()->GetSubsystem<UDungeonSimSubsystem>() : nullptr;
@@ -877,12 +962,12 @@ void ADungeonPlayerController::PlayerTick(float DeltaTime)
             if (SimSub->IsOptionsOpen())
             {
                 SimSub->SetOptionsOpen(false);
-                PlaySfx(TEXT("SFX_UI_CLICK_01"));
+                PlaySfx(TEXT("SFX_ROOM_SELECT_01"));
             }
             else if (SimSub->IsMenuBarOpen())
             {
                 SimSub->SetMenuBarOpen(false);
-                PlaySfx(TEXT("SFX_UI_CLICK_01"));
+                PlaySfx(TEXT("SFX_ROOM_SELECT_01"));
             }
             else if (SimSub->IsCrewRosterOpen())
             {
@@ -891,7 +976,7 @@ void ADungeonPlayerController::PlayerTick(float DeltaTime)
             else if (SimSub->IsDebugPanelOpen())
             {
                 SimSub->SetDebugPanelOpen(false);
-                PlaySfx(TEXT("SFX_UI_CLICK_01"));
+                PlaySfx(TEXT("SFX_ROOM_SELECT_01"));
             }
         }
     }
@@ -904,6 +989,9 @@ void ADungeonPlayerController::PlayerTick(float DeltaTime)
         if (WasInputKeyJustPressed(EKeys::Four))   SelectTool(EBuildTool::AnimalPen);
         if (WasInputKeyJustPressed(EKeys::Five))   SelectTool(EBuildTool::TrainingChamber);
         if (WasInputKeyJustPressed(EKeys::Six))    SelectTool(EBuildTool::Archive);
+        if (WasInputKeyJustPressed(EKeys::Seven))  SelectTool(EBuildTool::Workshop);
+        if (WasInputKeyJustPressed(EKeys::Eight))  SelectTool(EBuildTool::Door);
+        if (WasInputKeyJustPressed(EKeys::Nine))   SelectTool(EBuildTool::Trap);
         if (WasInputKeyJustPressed(EKeys::Seven))  SelectTool(EBuildTool::Stockpile);
         if (WasInputKeyJustPressed(EKeys::R))      HireDelver();
         if (WasInputKeyJustPressed(EKeys::T))      HireBrute();
@@ -977,7 +1065,7 @@ void ADungeonPlayerController::PlayerTick(float DeltaTime)
         if (bDepositCompleted)
         {
             const int64 Deposited = (GoldNow - LastGoldMilliSeen) / devil::core::kMilliScale;
-            PlaySfx(TEXT("SFX_COIN_DEPOSIT_01"));
+            PlaySfxVaried(TEXT("SFX_COIN_DEPOSIT"), 2);
             if (Deposited > 0)
             {
                 Toast(FString::Printf(TEXT("Gold deposited! (+%lldG)"), Deposited));
@@ -987,6 +1075,10 @@ void ADungeonPlayerController::PlayerTick(float DeltaTime)
                 Toast(TEXT("Gold deposited!"));
             }
         }
+        else if (FloorGoldTotalNow > LastFloorGoldTotal)
+        {
+            PlaySfxVaried(TEXT("SFX_GOLD_DROP"), 3);
+        }
 
         if (bClaimCompleted)
         {
@@ -994,17 +1086,19 @@ void ADungeonPlayerController::PlayerTick(float DeltaTime)
             BroadcastUnitMood(ECharacterMood::Satisfied, TEXT("Tile claimed."));
         }
 
+        if (FortifyCompletedNow > LastFortifyCompletedSeen)
+        {
+            PlaySfx(TEXT("SFX_WALL_FORTIFY_01"));
+        }
+
         if (bDigCompleted)
         {
+            PlaySfxVaried(TEXT("SFX_WALL_CRUMBLE"), 2);
             const int32 Seepage = Sim.lastGoldSeepage();
             if (Seepage >= 25)
             {
-                PlaySfx(TEXT("SFX_ORE_DROP_01"));
+                PlaySfxVaried(TEXT("SFX_GOLD_DROP"), 3);
                 Toast(FString::Printf(TEXT("Rich gold seam struck! (+%dG seepage)"), Seepage));
-            }
-            else
-            {
-                PlaySfx(TEXT("SFX_CLAIM_CHIME_01"));
             }
             BroadcastUnitMood(ECharacterMood::Satisfied, TEXT("Excavation complete."));
         }
@@ -1049,8 +1143,23 @@ void ADungeonPlayerController::PlayerTick(float DeltaTime)
         const auto Phase = SimSub->GetMenuFlowPhase();
         if (Phase == EMenuFlowPhase::MainMenu || Phase == EMenuFlowPhase::LoadingIntoGame)
         {
+            bShowMouseCursor = true;
+            if (SelectedRoomId != 0) ClearSelectedRoom();
             bGlideInitialized = false;
-            SimSub->SyncedOrbitYawDeg = FMath::Fmod(SimSub->SyncedOrbitYawDeg + DeltaTime * 6.0f, 360.0f);
+            if (IsValid(GalleryPreviewActor))
+            {
+                return;
+            }
+            if (Phase == EMenuFlowPhase::MainMenu && IsInputKeyDown(EKeys::RightMouseButton))
+            {
+                float DX = 0.0f, DY = 0.0f;
+                GetInputMouseDelta(DX, DY);
+                SimSub->SyncedOrbitYawDeg = FMath::Fmod(SimSub->SyncedOrbitYawDeg + DX * 0.35f + 360.0f, 360.0f);
+            }
+            else
+            {
+                SimSub->SyncedOrbitYawDeg = FMath::Fmod(SimSub->SyncedOrbitYawDeg + DeltaTime * 6.0f, 360.0f);
+            }
             const float TileCm = static_cast<float>(SimSub->GetSim().grid().tileSizeCm());
             const auto& HeartCoord = SimSub->GetSim().genReport().heartCoord;
             const FVector HeartTarget((HeartCoord.x + 0.5f) * TileCm, (HeartCoord.y + 0.5f) * TileCm, 110.0f);
@@ -1149,6 +1258,58 @@ void ADungeonPlayerController::PlayerTick(float DeltaTime)
                 devil::core::TileCoord MinT, MaxT;
                 GetDragRect(MinT, MaxT);
                 ChunkBuilder->UpdateDragSelectionPreview(true, MinT, MaxT, TileCm, bRoomMode);
+
+                // Acknowledge valid tiles inside the dragged boundary live in the HUD tile readout
+                if (SimSub)
+                {
+                    const auto& Grid = SimSub->GetSim().grid();
+                    int32 ValidCount = 0;
+                    int32 TotalCount = 0;
+                    for (int32 y = MinT.y; y <= MaxT.y; ++y)
+                    {
+                        for (int32 x = MinT.x; x <= MaxT.x; ++x)
+                        {
+                            ++TotalCount;
+                            if (!Grid.inBounds(x, y)) continue;
+                            const auto Mat = Grid.getMaterial(x, y);
+                            const auto Own = Grid.getOwner(x, y);
+                            const auto Vis = Grid.getVisibility(x, y);
+                            if (bRoomMode)
+                            {
+                                if (Own == devil::core::FactionId::Player && Mat == devil::core::Material::Empty && Grid.getRoomId(x, y) == 0)
+                                {
+                                    ++ValidCount;
+                                }
+                            }
+                            else
+                            {
+                                const bool bUnbreakable = (Mat == devil::core::Material::Bedrock || Mat == devil::core::Material::SolidRock);
+                                const bool bDiggable = (Vis == devil::core::Visibility::Unexplored) ||
+                                                       (!bUnbreakable && Mat != devil::core::Material::Empty && Mat != devil::core::Material::Rubble);
+                                const bool bClaimable = (Mat == devil::core::Material::Empty && Own != devil::core::FactionId::Player);
+                                if (!bUnbreakable && (bDiggable || bClaimable))
+                                {
+                                    ++ValidCount;
+                                }
+                            }
+                        }
+                    }
+                    const int32 BoxW = MaxT.x - MinT.x + 1;
+                    const int32 BoxH = MaxT.y - MinT.y + 1;
+                    const int32 Skipped = TotalCount - ValidCount;
+                    if (bRoomMode)
+                    {
+                        HoveredTileInfo = FString::Printf(TEXT("%s %dx%d | %d valid tile(s) in boundary"), *GetActiveToolName(), BoxW, BoxH, ValidCount);
+                    }
+                    else if (Skipped > 0)
+                    {
+                        HoveredTileInfo = FString::Printf(TEXT("Dig Boundary %dx%d | %d diggable (%d skipped)"), BoxW, BoxH, ValidCount, Skipped);
+                    }
+                    else
+                    {
+                        HoveredTileInfo = FString::Printf(TEXT("Dig Boundary %dx%d | %d tile(s) acknowledged"), BoxW, BoxH, ValidCount);
+                    }
+                }
             }
         }
         else
@@ -1441,23 +1602,11 @@ void ADungeonPlayerController::SyncUnitActors(float SimDelta)
                 SkelComp->SetMobility(EComponentMobility::Movable);
                 SkelComp->SetSkeletalMesh(SkelMesh);
                 SkelComp->SetAnimationMode(EAnimationMode::AnimationSingleNode);
-                SkelComp->SetLightingChannels(false, true, false);
+                // Receive dungeon lights (Channel 0 + 1) and cast crisp dynamic shadows through ground-level volumetric mist
+                SkelComp->SetLightingChannels(true, true, false);
+                SkelComp->SetCastShadow(true);
+                SkelComp->bCastDynamicShadow = true;
                 Actor->SetActorScale3D(FVector(Scale));
-
-                // Reduce specular/emissive glare on unit faces under Heart/brazier lights
-                for (int32 MatIdx = 0; MatIdx < SkelComp->GetNumMaterials(); ++MatIdx)
-                {
-                    if (UMaterialInterface* BaseMat = SkelComp->GetMaterial(MatIdx))
-                    {
-                        if (UMaterialInstanceDynamic* DynMat = UMaterialInstanceDynamic::Create(BaseMat, Actor))
-                        {
-                            DynMat->SetScalarParameterValue(TEXT("Roughness"), 0.85f);
-                            DynMat->SetScalarParameterValue(TEXT("Specular"), 0.10f);
-                            DynMat->SetScalarParameterValue(TEXT("EmissiveBoost"), 0.0f);
-                            SkelComp->SetMaterial(MatIdx, DynMat);
-                        }
-                    }
-                }
 
                 if (UAnimSequence* IdleSeq = LoadUnitAnim(creature.species(), EUnitAnimState::Idle))
                 {
@@ -1485,31 +1634,9 @@ void ADungeonPlayerController::SyncUnitActors(float SimDelta)
 
                 if (creature.species() == devil::core::SpeciesId::Delver)
                 {
-                    if (UStaticMesh* LanternSphere = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere")))
-                    {
-                        if (UStaticMeshComponent* LanternMesh = NewObject<UStaticMeshComponent>(Actor, TEXT("HandLanternMesh")))
-                        {
-                            LanternMesh->SetStaticMesh(LanternSphere);
-                            LanternMesh->SetMobility(EComponentMobility::Movable);
-                            LanternMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-                            LanternMesh->SetCastShadow(false);
-                            LanternMesh->SetupAttachment(SkelComp, TEXT("hand_r"));
-                            LanternMesh->SetUsingAbsoluteScale(true);
-                            LanternMesh->SetWorldScale3D(FVector(0.14f));
-                            LanternMesh->SetRelativeLocation(FVector::ZeroVector);
-                            if (UMaterialInterface* EmissiveBase = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/DevilApproaches/Materials/M_QueueTick_Emissive.M_QueueTick_Emissive")))
-                            {
-                                if (UMaterialInstanceDynamic* LanternMat = UMaterialInstanceDynamic::Create(EmissiveBase, Actor))
-                                {
-                                    LanternMat->SetVectorParameterValue(TEXT("Color"), FLinearColor(1.0f, 0.66f, 0.24f));
-                                    LanternMat->SetScalarParameterValue(TEXT("EmissiveBoost"), 3.2f);
-                                    LanternMesh->SetMaterial(0, LanternMat);
-                                }
-                            }
-                            LanternMesh->RegisterComponent();
-                            DelverLanternMeshes.Add(eid, LanternMesh);
-                        }
-                    }
+                    // Approved CREW_01_DELVER carries a sculpted glowing caged lantern in his left hand (hand_l / lantern_l).
+                    // Attach a warm non-shadow-casting point light directly to that lantern bone (no crude sphere overlay).
+                    const FName LanternSocket = SkelComp->DoesSocketExist(TEXT("lantern_l")) ? TEXT("lantern_l") : TEXT("hand_l");
                     if (UPointLightComponent* LanternLight = NewObject<UPointLightComponent>(Actor, TEXT("HandLanternLight")))
                     {
                         LanternLight->SetMobility(EComponentMobility::Movable);
@@ -1517,10 +1644,10 @@ void ADungeonPlayerController::SyncUnitActors(float SimDelta)
                         LanternLight->SetCastVolumetricShadow(false);
                         LanternLight->SetLightingChannels(true, false, false);
                         LanternLight->SetLightColor(FLinearColor(1.0f, 0.62f, 0.22f));
-                        LanternLight->SetIntensity(1000.0f);
+                        LanternLight->SetIntensity(1100.0f);
                         LanternLight->SetAttenuationRadius(360.0f);
                         LanternLight->SetSourceRadius(8.0f);
-                        LanternLight->SetupAttachment(SkelComp, TEXT("hand_r"));
+                        LanternLight->SetupAttachment(SkelComp, LanternSocket);
                         LanternLight->SetRelativeLocation(FVector::ZeroVector);
                         LanternLight->RegisterComponent();
                         DelverLanternLights.Add(eid, LanternLight);
@@ -1548,6 +1675,12 @@ void ADungeonPlayerController::SyncUnitActors(float SimDelta)
         const auto& CarryGoldMap = SimSub->GetWorkerCarryGold();
         const auto CarryIt = CarryGoldMap.find(eid);
         const bool bCarryingGold = (!bShouldHide && CarryIt != CarryGoldMap.end() && CarryIt->second > 0);
+        bool& bWasCarrying = UnitWasCarryingGold.FindOrAdd(eid);
+        if (bCarryingGold != bWasCarrying)
+        {
+            bWasCarrying = bCarryingGold;
+            PlaySfxVaried(bCarryingGold ? TEXT("SFX_GOLD_PICKUP") : TEXT("SFX_GOLD_DROP"), 3);
+        }
         UStaticMeshComponent* CarryMesh = UnitCarryGoldMeshes.FindRef(eid).Get();
         if (bCarryingGold)
         {
@@ -1676,13 +1809,52 @@ void ADungeonPlayerController::SyncUnitActors(float SimDelta)
         float TargetYaw = CurrentRot.Yaw;
         bool bHasTargetYaw = false;
 
-        if (Dist2D > 16.0f)
+        // Authoritative DevilCore tile position
+        const devil::core::TileCoord SimTile = Sim.workerTilePosition(eid);
+        const FVector SimTarget((SimTile.x + 0.5f) * TileCm, (SimTile.y + 0.5f) * TileCm, BaseZ);
+        const FVector SimDeltaVec = SimTarget - Cur;
+        const float SimDist2D = SimDeltaVec.Size2D();
+
+        if (Sim.doorAt(SimTile) != nullptr)
         {
-            const float MoveSpeed = SpeciesMoveSpeedCmPerSec(creature.species(), Job != nullptr);
-            const FVector Step = Delta.GetSafeNormal2D() * FMath::Min(Dist2D, MoveSpeed * SimDelta);
+            devil::core::TileCoord& LastDoor = UnitLastDoorTile.FindOrAdd(eid);
+            if (LastDoor != SimTile)
+            {
+                LastDoor = SimTile;
+                if (UGameInstance* DoorGI = GetGameInstance())
+                {
+                    if (UDungeonAudioSubsystem* Audio = DoorGI->GetSubsystem<UDungeonAudioSubsystem>())
+                    {
+                        Audio->PlaySfxAtLocation(TEXT("SFX_DOOR_OPEN_01"), Cur);
+                    }
+                }
+            }
+        }
+        if (SimDist2D > 8.0f)
+        {
+            const bool bInWater = (Sim.grid().getMaterial(SimTile.x, SimTile.y) == devil::core::Material::WaterSeep);
+            float MoveSpeed = SpeciesMoveSpeedCmPerSec(creature.species(), Job != nullptr);
+            if (bInWater)
+            {
+                MoveSpeed *= 0.50f;
+                float& SloshCd = UnitWaterSloshCooldown.FindOrAdd(eid);
+                SloshCd -= SimDelta;
+                if (SloshCd <= 0.0f)
+                {
+                    SloshCd = 0.65f;
+                    if (UGameInstance* WaterGI = GetGameInstance())
+                    {
+                        if (UDungeonAudioSubsystem* Audio = WaterGI->GetSubsystem<UDungeonAudioSubsystem>())
+                        {
+                            Audio->PlaySfxAtLocation(FString::Printf(TEXT("SFX_WATER_SLOSH_0%d"), FMath::RandRange(1, 3)), Cur);
+                        }
+                    }
+                }
+            }
+            const FVector Step = SimDeltaVec.GetSafeNormal2D() * FMath::Min(SimDist2D, MoveSpeed * SimDelta);
             NextX += Step.X;
             NextY += Step.Y;
-            TargetYaw = Delta.Rotation().Yaw + kForwardYawOffsetDeg;
+            TargetYaw = SimDeltaVec.Rotation().Yaw + kForwardYawOffsetDeg;
             bHasTargetYaw = true;
         }
         else if (bWallJob)
@@ -1732,6 +1904,9 @@ void ADungeonPlayerController::SyncUnitActors(float SimDelta)
             }
         }
 
+        const float ActualDistMoved2D = FVector2D::Distance(FVector2D(Cur.X, Cur.Y), FVector2D(NextX, NextY));
+        const float ActualSpeedCmPerSec = (SimDelta > 0.0001f) ? (ActualDistMoved2D / SimDelta) : 0.0f;
+
         Actor->SetActorLocationAndRotation(FVector(NextX, NextY, NextZ), FRotator(0.0f, NextYaw, 0.0f));
 
         const bool bCombatDefender = CatalogEntry ? CatalogEntry->bCombatDefender : false;
@@ -1751,6 +1926,39 @@ void ADungeonPlayerController::SyncUnitActors(float SimDelta)
             CombatRT.bContactMarkerFired = false;
         }
         CombatRT.LastObservedHP = CurHP;
+
+        if (DesiredAnim == EUnitAnimState::Dig)
+        {
+            float& DigCd = UnitDigSfxCooldown.FindOrAdd(eid);
+            DigCd -= SimDelta;
+            if (DigCd <= 0.0f)
+            {
+                DigCd = 0.65f;
+                if (UGameInstance* DigGI = GetGameInstance())
+                {
+                    if (UDungeonAudioSubsystem* Audio = DigGI->GetSubsystem<UDungeonAudioSubsystem>())
+                    {
+                        Audio->PlaySfxAtLocation(FString::Printf(TEXT("SFX_DIG_STRIKE_0%d"), FMath::RandRange(1, 4)), Cur);
+                    }
+                }
+            }
+        }
+        else if (DesiredAnim == EUnitAnimState::Attack)
+        {
+            float& AtkCd = UnitCombatSfxCooldown.FindOrAdd(eid);
+            AtkCd -= SimDelta;
+            if (AtkCd <= 0.0f)
+            {
+                AtkCd = 0.75f;
+                if (UGameInstance* AtkGI = GetGameInstance())
+                {
+                    if (UDungeonAudioSubsystem* Audio = AtkGI->GetSubsystem<UDungeonAudioSubsystem>())
+                    {
+                        Audio->PlaySfxAtLocation(FString::Printf(TEXT("SFX_COMBAT_HIT_0%d"), FMath::RandRange(1, 3)), Cur);
+                    }
+                }
+            }
+        }
 
         const bool bIsRangedOrCaster =
             creature.species() == devil::core::SpeciesId::CinderArbalest ||
@@ -1838,7 +2046,7 @@ void ADungeonPlayerController::SyncUnitActors(float SimDelta)
         {
             DesiredAnim = EUnitAnimState::Celebrate;
         }
-        else if (Dist2D > 16.0f)
+        else if (ActualSpeedCmPerSec > 18.0f)
         {
             CombatRT.Phase = bCombatActive ? ECombatAnimPhase::Approach : ECombatAnimPhase::None;
             CombatRT.PhaseTimer = 0.0f;
@@ -1880,8 +2088,16 @@ void ADungeonPlayerController::SyncUnitActors(float SimDelta)
             }
             PrevAnim = DesiredAnim;
         }
+        if (DesiredAnim == EUnitAnimState::Walk)
+        {
+            SkelComp->SetPlayRate(FMath::Clamp(ActualSpeedCmPerSec / 115.0f, 0.70f, 2.60f));
+        }
+        else
+        {
+            SkelComp->SetPlayRate(1.0f);
+        }
     }
-    // Sync 3D placeholder actors for SpatialEnemies
+    // Sync 3D rigged actors for SpatialEnemies using approved ENEMY_* skeletal meshes & animations
     TSet<uint64> LiveEnemyIds;
     for (const auto& Enemy : Sim.spatialEnemies())
     {
@@ -1889,22 +2105,26 @@ void ADungeonPlayerController::SyncUnitActors(float SimDelta)
         LiveEnemyIds.Add(Enemy.id);
         if (!SpatialEnemyActors.Contains(Enemy.id))
         {
-            const devil::core::SpeciesId ProxySpecies =
-                (Enemy.role == devil::core::HostileRole::Tank) ? devil::core::SpeciesId::IroncladBrute :
-                (Enemy.role == devil::core::HostileRole::Archer) ? devil::core::SpeciesId::CinderArbalest :
-                (Enemy.role == devil::core::HostileRole::Spellcaster) ? devil::core::SpeciesId::GlyphScribe :
-                devil::core::SpeciesId::Delver;
-            if (USkeletalMesh* EnemyMesh = LoadUnitSkeletalMesh(ProxySpecies))
+            const TCHAR* EnemyFolder = EnemyCharacterFolder(Enemy.role);
+            if (USkeletalMesh* EnemyMesh = LoadCastSkeletalMesh(EnemyFolder))
             {
-                const float EnemyScale = (Enemy.role == devil::core::HostileRole::Tank) ? 1.35f : 1.0f;
-                const FVector EnemyPos((Enemy.tile.x + 0.5f) * TileCm, (Enemy.tile.y + 0.5f) * TileCm, 0.0f);
-                if (ASkeletalMeshActor* EnemyActor = World->SpawnActor<ASkeletalMeshActor>(EnemyPos, FRotator::ZeroRotator))
+                const FBox EBounds = EnemyMesh->GetBounds().GetBox();
+                const float BaseZ = -EBounds.Min.Z;
+                const FVector EnemyPos((Enemy.tile.x + 0.5f) * TileCm, (Enemy.tile.y + 0.5f) * TileCm, BaseZ);
+                if (ASkeletalMeshActor* EnemyActor = World->SpawnActor<ASkeletalMeshActor>(EnemyPos, FRotator(0.0f, kForwardYawOffsetDeg, 0.0f)))
                 {
                     if (USkeletalMeshComponent* Comp = EnemyActor->GetSkeletalMeshComponent())
                     {
                         Comp->SetMobility(EComponentMobility::Movable);
                         Comp->SetSkeletalMesh(EnemyMesh);
-                        EnemyActor->SetActorScale3D(FVector(EnemyScale));
+                        Comp->SetLightingChannels(true, true, false);
+                        Comp->SetCastShadow(true);
+                        Comp->bCastDynamicShadow = true;
+                        Comp->SetAnimationMode(EAnimationMode::AnimationSingleNode);
+                        if (UAnimSequence* IdleSeq = LoadCastAnim(EnemyFolder, EUnitAnimState::Idle))
+                        {
+                            Comp->PlayAnimation(IdleSeq, true);
+                        }
                     }
                     SpatialEnemyActors.Add(Enemy.id, EnemyActor);
                 }
@@ -1922,23 +2142,44 @@ void ADungeonPlayerController::SyncUnitActors(float SimDelta)
     }
     for (uint64 Eid : DeadEnemies) SpatialEnemyActors.Remove(Eid);
 
-    // Sync 3D placeholder actor for active campaign boss
+    // Sync 3D rigged actor for active campaign milestone boss (BOSS_10_BELLBACK .. BOSS_100_HOLLOW_SOVEREIGN / DEVIL_OVERLORD)
     const auto& Boss = Sim.bossEncounter();
     if (Boss.missionNumber > 0 && Boss.state != devil::core::BossEncounterState::Defeated)
     {
         if (!IsValid(ActiveBossActor))
         {
-            if (USkeletalMesh* BossMesh = LoadUnitSkeletalMesh(devil::core::SpeciesId::IroncladBrute))
+            const TCHAR* BossFolder = BossCharacterFolder(Boss.missionNumber);
+            if (USkeletalMesh* BossMesh = LoadCastSkeletalMesh(BossFolder))
             {
-                const float Cx = ((Boss.arenaMin.x + Boss.arenaMax.x) * 0.5f + 0.5f) * TileCm;
-                const float Cy = ((Boss.arenaMin.y + Boss.arenaMax.y) * 0.5f + 0.5f) * TileCm;
-                ActiveBossActor = World->SpawnActor<ASkeletalMeshActor>(FVector(Cx, Cy, 0.0f), FRotator::ZeroRotator);
+                const FBox BBounds = BossMesh->GetBounds().GetBox();
+                const float BaseZ = -BBounds.Min.Z;
+                const float Cx = (Boss.bossTile.x + 0.5f) * TileCm;
+                const float Cy = (Boss.bossTile.y + 0.5f) * TileCm;
+                ActiveBossActor = World->SpawnActor<ASkeletalMeshActor>(FVector(Cx, Cy, BaseZ), FRotator(0.0f, kForwardYawOffsetDeg, 0.0f));
                 if (ActiveBossActor && ActiveBossActor->GetSkeletalMeshComponent())
                 {
-                    ActiveBossActor->GetSkeletalMeshComponent()->SetMobility(EComponentMobility::Movable);
-                    ActiveBossActor->GetSkeletalMeshComponent()->SetSkeletalMesh(BossMesh);
-                    ActiveBossActor->SetActorScale3D(FVector(2.2f));
+                    USkeletalMeshComponent* BossComp = ActiveBossActor->GetSkeletalMeshComponent();
+                    BossComp->SetMobility(EComponentMobility::Movable);
+                    BossComp->SetSkeletalMesh(BossMesh);
+                    BossComp->SetLightingChannels(true, true, false);
+                    BossComp->SetCastShadow(true);
+                    BossComp->bCastDynamicShadow = true;
+                    BossComp->SetAnimationMode(EAnimationMode::AnimationSingleNode);
+                    if (UAnimSequence* BossIdle = LoadCastAnim(BossFolder, EUnitAnimState::Idle))
+                    {
+                        BossComp->PlayAnimation(BossIdle, true);
+                    }
                 }
+            }
+        }
+        else if (IsValid(ActiveBossActor))
+        {
+            const FVector CurBossPos = ActiveBossActor->GetActorLocation();
+            const FVector TargetBossPos((Boss.bossTile.x + 0.5f) * TileCm, (Boss.bossTile.y + 0.5f) * TileCm, CurBossPos.Z);
+            if (FVector::DistSquared2D(CurBossPos, TargetBossPos) > 16.0f)
+            {
+                const FVector NextBossPos = FMath::VInterpConstantTo(CurBossPos, TargetBossPos, SimDelta, 240.0f);
+                ActiveBossActor->SetActorLocation(NextBossPos);
             }
         }
     }
@@ -1949,17 +2190,652 @@ void ADungeonPlayerController::SyncUnitActors(float SimDelta)
     }
 }
 
+void ADungeonPlayerController::DestroyGalleryChamber()
+{
+    for (AActor* Actor : GallerySceneActors)
+    {
+        if (IsValid(Actor))
+        {
+            Actor->Destroy();
+        }
+    }
+    GallerySceneActors.Reset();
+    GalleryFlickerLights.Reset();
+}
+
+void ADungeonPlayerController::EnsureGalleryChamberSpawned(UWorld* World, const FVector& StageOrigin)
+{
+    if (!World) return;
+    if (GallerySceneActors.Num() > 0 && IsValid(GallerySceneActors[0]))
+    {
+        return;
+    }
+    for (AActor* LightActor : GalleryHeroLights)
+    {
+        if (IsValid(LightActor)) LightActor->Destroy();
+    }
+    GalleryHeroLights.Reset();
+    if (bGalleryFogSaved)
+    {
+        if (AExponentialHeightFog* FogActor = SavedGalleryFogActor.Get())
+        {
+            FogActor->SetActorLocation(SavedFogLocation);
+            if (UExponentialHeightFogComponent* FogComp = FogActor->GetComponent())
+            {
+                FogComp->SetFogDensity(SavedFogDensity);
+                FogComp->SetFogHeightFalloff(SavedFogFalloff);
+                FogComp->SetStartDistance(SavedFogStartDist);
+                FogComp->SetFogMaxOpacity(SavedFogMaxOpacity);
+                FogComp->SetVolumetricFogDistance(SavedVolumetricDist);
+                FogComp->SetVolumetricFogExtinctionScale(SavedVolumetricExtinction);
+                FogComp->SetVolumetricFogScatteringDistribution(SavedVolumetricScattering);
+                FogComp->SetFogInscatteringColor(SavedFogInscatter);
+                FogComp->SetVolumetricFogAlbedo(SavedVolumetricAlbedo);
+            }
+        }
+        bGalleryFogSaved = false;
+    }
+    if (GEngine && GetWorld())
+    {
+        GEngine->Exec(GetWorld(), TEXT("r.ScreenPercentage 100"));
+        GEngine->Exec(GetWorld(), TEXT("r.MipMapLODBias 0"));
+        GEngine->Exec(GetWorld(), TEXT("r.Tonemapper.Sharpen 0"));
+        GEngine->Exec(GetWorld(), TEXT("r.VolumetricFog.GridPixelSize 8"));
+    }
+    DestroyGalleryChamber();
+
+    UStaticMesh* CubeMesh = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
+    UStaticMesh* SphereMesh = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+    UStaticMesh* SanctumMesh = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/DevilApproaches/Meshes/Gothic/ENV_GALLERY_SANCTUM/ENV_GALLERY_SANCTUM/StaticMeshes/ENV_GALLERY_SANCTUM.ENV_GALLERY_SANCTUM"));
+    UStaticMesh* DaisMesh = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/DevilApproaches/Meshes/Gothic/ENV_GALLERY_DAIS/ENV_GALLERY_DAIS/StaticMeshes/ENV_GALLERY_DAIS.ENV_GALLERY_DAIS"));
+    UStaticMesh* PillarMesh = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/DevilApproaches/Meshes/ENV_BASALT_PILLAR_01/ENV_BASALT_PILLAR_01/StaticMeshes/ENV_BASALT_PILLAR_01.ENV_BASALT_PILLAR_01"));
+    UStaticMesh* BrazierMesh = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/DevilApproaches/Meshes/PROP_GATE_COLOSSUS_BRAZIER_01/PROP_GATE_COLOSSUS_BRAZIER_01/StaticMeshes/PROP_GATE_COLOSSUS_BRAZIER_01.PROP_GATE_COLOSSUS_BRAZIER_01"));
+
+    UMaterialInterface* FloorMat = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/DevilApproaches/Materials/M_Floor_Claimed.M_Floor_Claimed"));
+    UMaterialInterface* WallBasaltMat = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/DevilApproaches/Materials/M_Wall_Basalt.M_Wall_Basalt"));
+    UMaterialInterface* WallFortMat = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/DevilApproaches/Materials/M_Wall_Fortified.M_Wall_Fortified"));
+    UMaterialInterface* IronMat = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/DevilApproaches/Meshes/Gothic/ENV_WALL_FORTIFIED/ENV_WALL_FORTIFIED/Materials/M_Fortified_Iron.M_Fortified_Iron"));
+    UMaterialInterface* EmberMat = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/DevilApproaches/Materials/M_Heart_Veined.M_Heart_Veined"));
+    UMaterialInterface* RuneMat = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/DevilApproaches/Materials/M_BloodChannel_Flow.M_BloodChannel_Flow"));
+    UMaterialInterface* SmokeMat = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/DevilApproaches/Materials/M_Gallery_VolumetricSmoke.M_Gallery_VolumetricSmoke"));
+
+    // 1. 1:1 Tiled Gothic Flagstone Floor Grid (10x10 tiles @ 200x200 cm, zero UV stretching)
+    if (CubeMesh)
+    {
+        for (int32 gx = -4; gx <= 5; ++gx)
+        {
+            for (int32 gy = -5; gy <= 4; ++gy)
+            {
+                const FVector TileLoc = StageOrigin + FVector(gx * 200.0f, gy * 200.0f + 100.0f, -20.0f);
+                if (AStaticMeshActor* Tile = World->SpawnActor<AStaticMeshActor>(TileLoc, FRotator::ZeroRotator))
+                {
+                    if (UStaticMeshComponent* Comp = Tile->GetStaticMeshComponent())
+                    {
+                        Comp->SetMobility(EComponentMobility::Movable);
+                        Comp->SetStaticMesh(CubeMesh);
+                        Comp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                        Comp->SetCastShadow(false);
+                        if (FloorMat) Comp->SetMaterial(0, FloorMat);
+                    }
+                    Tile->SetActorScale3D(FVector(2.0f, 2.0f, 0.4f));
+                    GallerySceneActors.Add(Tile);
+                }
+            }
+        }
+    }
+
+    auto ApplySanctumMaterials = [&](UStaticMeshComponent* Comp)
+    {
+        if (!Comp) return;
+        const TArray<FName> Slots = Comp->GetMaterialSlotNames();
+        for (int32 i = 0; i < Slots.Num(); ++i)
+        {
+            const FString S = Slots[i].ToString();
+            if (S.Contains(TEXT("DarkStone"), ESearchCase::IgnoreCase) && WallBasaltMat) Comp->SetMaterial(i, WallBasaltMat);
+            else if (S.Contains(TEXT("TrimStone"), ESearchCase::IgnoreCase) && WallFortMat) Comp->SetMaterial(i, WallFortMat);
+            else if (S.Contains(TEXT("WroughtIron"), ESearchCase::IgnoreCase) && IronMat) Comp->SetMaterial(i, IronMat);
+            else if (S.Contains(TEXT("EmberGlow"), ESearchCase::IgnoreCase) && EmberMat) Comp->SetMaterial(i, EmberMat);
+            else if (S.Contains(TEXT("RuneInlay"), ESearchCase::IgnoreCase) && RuneMat) Comp->SetMaterial(i, RuneMat);
+        }
+    };
+
+    // 2. Sculpted Gothic Cathedral Sanctum & 3-Tier Octagonal Rune Dais
+    for (UStaticMesh* Mesh : { SanctumMesh, DaisMesh })
+    {
+        if (!Mesh) continue;
+        if (AStaticMeshActor* Actor = World->SpawnActor<AStaticMeshActor>(StageOrigin, FRotator::ZeroRotator))
+        {
+            if (UStaticMeshComponent* Comp = Actor->GetStaticMeshComponent())
+            {
+                Comp->SetMobility(EComponentMobility::Movable);
+                Comp->SetStaticMesh(Mesh);
+                Comp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                Comp->SetCastShadow(false);
+                ApplySanctumMaterials(Comp);
+            }
+            GallerySceneActors.Add(Actor);
+        }
+    }
+
+    auto SpawnNormalized = [&](UStaticMesh* Mesh, const FVector& GroundPos, float TargetHeightCm, float YawDeg)
+    {
+        if (!Mesh) return;
+        const FBox Bounds = Mesh->GetBounds().GetBox();
+        const float RawH = FMath::Max(Bounds.GetSize().Z, 1.0f);
+        const float Scale = TargetHeightCm / RawH;
+        const float ZOffset = -Bounds.Min.Z * Scale;
+        if (AStaticMeshActor* Actor = World->SpawnActor<AStaticMeshActor>(GroundPos + FVector(0.0f, 0.0f, ZOffset), FRotator(0.0f, YawDeg, 0.0f)))
+        {
+            if (UStaticMeshComponent* Comp = Actor->GetStaticMeshComponent())
+            {
+                Comp->SetMobility(EComponentMobility::Movable);
+                Comp->SetStaticMesh(Mesh);
+                Comp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                Comp->SetCastShadow(false);
+            }
+            Actor->SetActorScale3D(FVector(Scale));
+            GallerySceneActors.Add(Actor);
+        }
+    };
+
+    // 3. Hero Flanking Pillars & Burning Ember Braziers
+    SpawnNormalized(PillarMesh, StageOrigin + FVector(300.0f, -235.0f, 0.0f), 480.0f, 0.0f);
+    SpawnNormalized(PillarMesh, StageOrigin + FVector(300.0f,  235.0f, 0.0f), 480.0f, 180.0f);
+    SpawnNormalized(PillarMesh, StageOrigin + FVector(210.0f, -530.0f, 0.0f), 480.0f, 0.0f);
+    SpawnNormalized(PillarMesh, StageOrigin + FVector(210.0f,  530.0f, 0.0f), 480.0f, 180.0f);
+
+    const FVector BrazierPos[4] = {
+        StageOrigin + FVector(225.0f, -190.0f, 0.0f),
+        StageOrigin + FVector(225.0f,  190.0f, 0.0f),
+        StageOrigin + FVector(285.0f, -430.0f, 0.0f),
+        StageOrigin + FVector(285.0f,  430.0f, 0.0f),
+    };
+    for (int32 i = 0; i < 4; ++i)
+    {
+        SpawnNormalized(BrazierMesh, BrazierPos[i], 115.0f, (i % 2 == 0) ? 0.0f : 45.0f);
+        if (SphereMesh)
+        {
+            if (AStaticMeshActor* Coals = World->SpawnActor<AStaticMeshActor>(BrazierPos[i] + FVector(0.0f, 0.0f, 96.0f), FRotator::ZeroRotator))
+            {
+                if (UStaticMeshComponent* Comp = Coals->GetStaticMeshComponent())
+                {
+                    Comp->SetMobility(EComponentMobility::Movable);
+                    Comp->SetStaticMesh(SphereMesh);
+                    Comp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                    Comp->SetCastShadow(false);
+                    if (EmberMat) Comp->SetMaterial(0, EmberMat);
+                }
+                Coals->SetActorScale3D(FVector(0.58f, 0.58f, 0.22f));
+                GallerySceneActors.Add(Coals);
+            }
+        }
+    }
+
+    auto SpawnGalleryLight = [&](const FVector& Loc, const FLinearColor& Color, float Intensity, float Radius, float VolScatter = 1.0f, bool bFlicker = false)
+    {
+        if (APointLight* Light = World->SpawnActor<APointLight>(Loc, FRotator::ZeroRotator))
+        {
+            if (UPointLightComponent* Comp = Cast<UPointLightComponent>(Light->GetLightComponent()))
+            {
+                Comp->SetMobility(EComponentMobility::Movable);
+                Comp->SetIntensityUnits(ELightUnits::Unitless);
+                Comp->SetIntensity(Intensity);
+                Comp->SetAttenuationRadius(Radius);
+                Comp->SetLightColor(Color);
+                Comp->SetVolumetricScatteringIntensity(VolScatter);
+                Comp->SetCastShadows(false);
+                Comp->SetCastVolumetricShadow(false);
+                Comp->LightingChannels.bChannel0 = true;
+                Comp->LightingChannels.bChannel1 = true;
+                if (bFlicker) GalleryFlickerLights.Add(Comp);
+            }
+            GallerySceneActors.Add(Light);
+        }
+    };
+
+    // 4. Moody Cathedral Background + Rose-Window Backlight + Flickering Braziers
+    SpawnGalleryLight(StageOrigin + FVector( 535.0f,    0.0f, 340.0f), FLinearColor(1.00f, 0.26f, 0.07f), 24000.0f, 1500.0f, 10.0f);
+    SpawnGalleryLight(StageOrigin + FVector( 100.0f, -240.0f, 520.0f), FLinearColor(0.38f, 0.52f, 0.82f),  5500.0f, 1500.0f,  2.5f);
+    for (int32 i = 0; i < 4; ++i)
+    {
+        SpawnGalleryLight(BrazierPos[i] + FVector(0.0f, 0.0f, 130.0f), FLinearColor(1.00f, 0.40f, 0.10f), (i < 2) ? 7500.0f : 6000.0f, 900.0f, 9.0f, true);
+    }
+
+    // 5. Relocate world ExponentialHeightFog into the Gallery chamber (minimal uniform haze, strong local 3D smoke)
+    if (!bGalleryFogSaved)
+    {
+        if (AExponentialHeightFog* FogActor = Cast<AExponentialHeightFog>(UGameplayStatics::GetActorOfClass(World, AExponentialHeightFog::StaticClass())))
+        {
+            if (UExponentialHeightFogComponent* FogComp = FogActor->GetComponent())
+            {
+                SavedGalleryFogActor = FogActor;
+                SavedFogLocation = FogActor->GetActorLocation();
+                SavedFogDensity = FogComp->FogDensity;
+                SavedFogFalloff = FogComp->FogHeightFalloff;
+                SavedFogStartDist = FogComp->StartDistance;
+                SavedFogMaxOpacity = FogComp->FogMaxOpacity;
+                SavedVolumetricDist = FogComp->VolumetricFogDistance;
+                SavedVolumetricExtinction = FogComp->VolumetricFogExtinctionScale;
+                SavedVolumetricScattering = FogComp->VolumetricFogScatteringDistribution;
+                SavedFogInscatter = FogComp->FogInscatteringLuminance;
+                SavedVolumetricAlbedo = FogComp->VolumetricFogAlbedo;
+                bGalleryFogSaved = true;
+
+                FogActor->SetActorLocation(StageOrigin + FVector(0.0f, 0.0f, 100.0f));
+                FogComp->SetFogDensity(0.008f);
+                FogComp->SetFogHeightFalloff(0.35f);
+                FogComp->SetFogInscatteringColor(FLinearColor(0.06f, 0.05f, 0.07f, 1.0f));
+                FogComp->SetStartDistance(0.0f);
+                FogComp->SetFogMaxOpacity(0.50f);
+                FogComp->bEnableVolumetricFog = true;
+                FogComp->SetVolumetricFogStartDistance(0.0f);
+                FogComp->SetVolumetricFogScatteringDistribution(0.55f);
+                FogComp->SetVolumetricFogExtinctionScale(1.6f);
+                FogComp->SetVolumetricFogDistance(2800.0f);
+                FogComp->SetVolumetricFogAlbedo(FColor(205, 195, 190));
+            }
+        }
+    }
+
+    // 6. Spawn 8 local 3D volumetric smoke plumes (brazier plumes, rose-window backdrop clouds, dais ground mist)
+    if (CubeMesh && SmokeMat)
+    {
+        auto SpawnSmokeVolume = [&](const FVector& Loc, const FVector& Scale, float Density)
+        {
+            if (AStaticMeshActor* Vol = World->SpawnActor<AStaticMeshActor>(Loc, FRotator::ZeroRotator))
+            {
+                if (UStaticMeshComponent* Comp = Vol->GetStaticMeshComponent())
+                {
+                    Comp->SetMobility(EComponentMobility::Movable);
+                    Comp->SetStaticMesh(CubeMesh);
+                    Comp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                    Comp->SetCastShadow(false);
+                    if (UMaterialInstanceDynamic* Dyn = UMaterialInstanceDynamic::Create(SmokeMat, Vol))
+                    {
+                        Dyn->SetScalarParameterValue(TEXT("SmokeDensity"), Density);
+                        Comp->SetMaterial(0, Dyn);
+                    }
+                }
+                Vol->SetActorScale3D(Scale);
+                GallerySceneActors.Add(Vol);
+            }
+        };
+
+        for (int32 i = 0; i < 4; ++i)
+        {
+            SpawnSmokeVolume(BrazierPos[i] + FVector(0.0f, 0.0f, 185.0f), FVector(2.1f, 2.1f, 3.0f), 0.065f);
+        }
+        SpawnSmokeVolume(StageOrigin + FVector(285.0f, -135.0f, 200.0f), FVector(3.8f, 4.0f, 3.8f), 0.055f);
+        SpawnSmokeVolume(StageOrigin + FVector(285.0f,  135.0f, 220.0f), FVector(3.8f, 4.0f, 3.8f), 0.055f);
+        SpawnSmokeVolume(StageOrigin + FVector( 45.0f, -270.0f,  80.0f), FVector(4.4f, 3.8f, 1.8f), 0.060f);
+        SpawnSmokeVolume(StageOrigin + FVector( 45.0f,  270.0f,  80.0f), FVector(4.4f, 3.8f, 1.8f), 0.060f);
+    }
+}
+
+void ADungeonPlayerController::OpenGalleryStage(const FString& CharacterFolder, bool bIsBoss)
+{
+    UWorld* World = GetWorld();
+    if (!World) return;
+
+    GalleryCharFolder = CharacterFolder;
+    bGalleryIsBoss = bIsBoss;
+    GalleryAnimIndex = 0;
+    GalleryAnimTimerSec = 0.0f;
+    GallerySmokeElapsedSec = 0.0f;
+
+    if (IsValid(GalleryPreviewActor))
+    {
+        GalleryPreviewActor->Destroy();
+        GalleryPreviewActor = nullptr;
+    }
+    for (AActor* LightActor : GalleryHeroLights)
+    {
+        if (IsValid(LightActor)) LightActor->Destroy();
+    }
+    GalleryHeroLights.Reset();
+    for (UStaticMeshComponent* Puff : GallerySmokePuffs)
+    {
+        if (IsValid(Puff)) Puff->DestroyComponent();
+    }
+    GallerySmokePuffs.Reset();
+    if (IsValid(GalleryStageActor))
+    {
+        GalleryStageActor->Destroy();
+        GalleryStageActor = nullptr;
+        GalleryCaptureComp = nullptr;
+    }
+
+    // Hide starter crew while inspecting Gallery characters so nobody photobombs the foreground
+    for (auto& Pair : UnitActors)
+    {
+        if (IsValid(Pair.Value))
+        {
+            Pair.Value->SetActorHiddenInGame(true);
+        }
+    }
+
+    const FVector StageOrigin(0.0f, 0.0f, 6000.0f);
+    EnsureGalleryChamberSpawned(World, StageOrigin);
+
+    if (USkeletalMesh* Mesh = LoadCastSkeletalMesh(*CharacterFolder))
+    {
+        const FBox B = Mesh->GetBounds().GetBox();
+        const float HeightCm = FMath::Max(100.0f, B.Max.Z - B.Min.Z);
+        const float RadiusCm = FMath::Max(HeightCm * 0.5f, Mesh->GetBounds().SphereRadius);
+        const float FitScale = 1.0f;
+        const float ScaledH = HeightCm * FitScale;
+        const float ScaledR = RadiusCm * FitScale;
+
+        float HFovDeg = 90.0f;
+        if (IsValid(StrategyCam) && StrategyCam->GetCameraComponent())
+        {
+            HFovDeg = FMath::Clamp(StrategyCam->GetCameraComponent()->FieldOfView, 45.0f, 110.0f);
+        }
+        const float TanHalfHFov = FMath::Tan(FMath::DegreesToRadians(HFovDeg * 0.5f));
+        const float TanHalfVFov = TanHalfHFov * (9.0f / 16.0f);
+        const float FitDist = FMath::Clamp(
+            FMath::Max((ScaledH * 1.12f) / TanHalfVFov, (ScaledR * 1.45f) / TanHalfVFov),
+            220.0f,
+            900.0f);
+
+        constexpr float kDaisTopZ = 24.0f;
+        const FVector SpawnPos = StageOrigin + FVector(0.0f, 0.0f, kDaisTopZ - B.Min.Z * FitScale);
+        const FVector CamPos = StageOrigin + FVector(-FitDist, 0.0f, kDaisTopZ + ScaledH * 0.50f);
+        const FVector LookTarget = StageOrigin + FVector(0.0f, 0.0f, kDaisTopZ + ScaledH * 0.42f);
+
+        if (IsValid(StrategyCam))
+        {
+            StrategyCam->SetActorLocationAndRotation(CamPos, (LookTarget - CamPos).Rotation());
+        }
+
+        GalleryYawDeg = (CamPos - SpawnPos).Rotation().Yaw + kForwardYawOffsetDeg;
+
+        GalleryPreviewActor = World->SpawnActor<ASkeletalMeshActor>(SpawnPos, FRotator(0.0f, GalleryYawDeg, 0.0f));
+        if (GalleryPreviewActor && GalleryPreviewActor->GetSkeletalMeshComponent())
+        {
+            GalleryPreviewActor->SetActorScale3D(FVector(FitScale));
+            USkeletalMeshComponent* Comp = GalleryPreviewActor->GetSkeletalMeshComponent();
+            Comp->SetMobility(EComponentMobility::Movable);
+            Comp->SetSkeletalMesh(Mesh);
+            Comp->SetLightingChannels(true, true, false);
+            Comp->SetVisibility(true, true);
+            Comp->SetHiddenInGame(false);
+            Comp->SetCastShadow(true);
+            Comp->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+            Comp->SetAnimationMode(EAnimationMode::AnimationSingleNode);
+
+            // Force LOD0 + full 2K mip-0 textures + supersampled close-up clarity
+            Comp->SetForcedLOD(1);
+            Comp->StreamingDistanceMultiplier = 10.0f;
+            for (UMaterialInterface* Mat : Comp->GetMaterials())
+            {
+                if (!Mat) continue;
+                TArray<UTexture*> UsedTextures;
+                Mat->GetUsedTextures(UsedTextures, EMaterialQualityLevel::High, true, GMaxRHIFeatureLevel, true);
+                for (UTexture* Tex : UsedTextures)
+                {
+                    if (UTexture2D* Tex2D = Cast<UTexture2D>(Tex))
+                    {
+                        Tex2D->SetForceMipLevelsToBeResident(30.0f);
+                    }
+                }
+            }
+            if (GEngine)
+            {
+                GEngine->Exec(World, TEXT("r.ScreenPercentage 150"));
+                GEngine->Exec(World, TEXT("r.MipMapLODBias -1.5"));
+                GEngine->Exec(World, TEXT("r.Tonemapper.Sharpen 0.8"));
+                GEngine->Exec(World, TEXT("r.VolumetricFog.GridPixelSize 4"));
+            }
+
+            // Bright Unitless softbox front key/fill + overhead volumetric spotlight + cool rear rim
+            auto SpawnHeroSoftbox = [&](const FVector& Loc, const FLinearColor& Color, float Intensity, float Radius, float SrcRadius, float VolScatter)
+            {
+                if (APointLight* Light = World->SpawnActor<APointLight>(Loc, FRotator::ZeroRotator))
+                {
+                    if (UPointLightComponent* PComp = Cast<UPointLightComponent>(Light->GetLightComponent()))
+                    {
+                        PComp->SetMobility(EComponentMobility::Movable);
+                        PComp->SetIntensityUnits(ELightUnits::Unitless);
+                        PComp->SetIntensity(Intensity);
+                        PComp->SetSourceRadius(SrcRadius);
+                        PComp->SetAttenuationRadius(Radius);
+                        PComp->SetLightColor(Color);
+                        PComp->SetVolumetricScatteringIntensity(VolScatter);
+                        PComp->SetCastShadows(false);
+                        PComp->SetCastVolumetricShadow(false);
+                        PComp->LightingChannels.bChannel0 = true;
+                        PComp->LightingChannels.bChannel1 = true;
+                    }
+                    GalleryHeroLights.Add(Light);
+                }
+            };
+
+            auto SpawnHeroSpot = [&](const FVector& Loc, const FVector& Target, const FLinearColor& Color, float Intensity, float Radius, float SrcRadius, float InnerDeg, float OuterDeg, float VolScatter)
+            {
+                if (ASpotLight* Spot = World->SpawnActor<ASpotLight>(Loc, (Target - Loc).Rotation()))
+                {
+                    if (USpotLightComponent* SComp = Cast<USpotLightComponent>(Spot->GetLightComponent()))
+                    {
+                        SComp->SetMobility(EComponentMobility::Movable);
+                        SComp->SetIntensityUnits(ELightUnits::Unitless);
+                        SComp->SetIntensity(Intensity);
+                        SComp->SetSourceRadius(SrcRadius);
+                        SComp->SetAttenuationRadius(Radius);
+                        SComp->SetLightColor(Color);
+                        SComp->SetInnerConeAngle(InnerDeg);
+                        SComp->SetOuterConeAngle(OuterDeg);
+                        SComp->SetVolumetricScatteringIntensity(VolScatter);
+                        SComp->SetCastShadows(false);
+                        SComp->SetCastVolumetricShadow(false);
+                        SComp->LightingChannels.bChannel0 = true;
+                        SComp->LightingChannels.bChannel1 = true;
+                    }
+                    GalleryHeroLights.Add(Spot);
+                }
+            };
+
+            const FVector SpotTargetMid = StageOrigin + FVector(0.0f, 0.0f, kDaisTopZ + ScaledH * 0.50f);
+            SpawnHeroSoftbox(StageOrigin + FVector(-200.0f, -195.0f, kDaisTopZ + ScaledH * 0.72f), FLinearColor(1.00f, 0.93f, 0.85f), 26000.0f, 950.0f, 45.0f, 0.0f);
+            SpawnHeroSoftbox(StageOrigin + FVector(-215.0f,  195.0f, kDaisTopZ + ScaledH * 0.56f), FLinearColor(0.94f, 0.92f, 0.96f), 14000.0f, 900.0f, 50.0f, 0.0f);
+            SpawnHeroSpot(StageOrigin + FVector(-85.0f,   0.0f, kDaisTopZ + ScaledH * 1.65f), SpotTargetMid, FLinearColor(1.00f, 0.95f, 0.88f), 42000.0f, 1200.0f, 25.0f, 20.0f, 38.0f, 4.5f);
+            SpawnHeroSpot(StageOrigin + FVector(190.0f, 220.0f, kDaisTopZ + ScaledH * 1.25f), SpotTargetMid, FLinearColor(0.55f, 0.76f, 1.00f), 36000.0f, 1200.0f, 15.0f, 22.0f, 44.0f, 3.5f);
+        }
+    }
+
+    CycleGalleryAnimation(0);
+    PlayCharacterSfx(CharacterFolder);
+}
+
+void ADungeonPlayerController::CloseGalleryStage()
+{
+    for (auto& Pair : UnitActors)
+    {
+        if (IsValid(Pair.Value))
+        {
+            Pair.Value->SetActorHiddenInGame(false);
+        }
+    }
+    if (IsValid(GalleryPreviewActor))
+    {
+        GalleryPreviewActor->Destroy();
+        GalleryPreviewActor = nullptr;
+    }
+    for (AActor* LightActor : GalleryHeroLights)
+    {
+        if (IsValid(LightActor)) LightActor->Destroy();
+    }
+    GalleryHeroLights.Reset();
+    for (UStaticMeshComponent* Puff : GallerySmokePuffs)
+    {
+        if (IsValid(Puff)) Puff->DestroyComponent();
+    }
+    GallerySmokePuffs.Reset();
+    if (IsValid(GalleryStageActor))
+    {
+        GalleryStageActor->Destroy();
+        GalleryStageActor = nullptr;
+        GalleryCaptureComp = nullptr;
+    }
+    for (AActor* LightActor : GalleryHeroLights)
+    {
+        if (IsValid(LightActor)) LightActor->Destroy();
+    }
+    GalleryHeroLights.Reset();
+    if (bGalleryFogSaved)
+    {
+        if (AExponentialHeightFog* FogActor = SavedGalleryFogActor.Get())
+        {
+            FogActor->SetActorLocation(SavedFogLocation);
+            if (UExponentialHeightFogComponent* FogComp = FogActor->GetComponent())
+            {
+                FogComp->SetFogDensity(SavedFogDensity);
+                FogComp->SetFogHeightFalloff(SavedFogFalloff);
+                FogComp->SetStartDistance(SavedFogStartDist);
+                FogComp->SetFogMaxOpacity(SavedFogMaxOpacity);
+                FogComp->SetVolumetricFogDistance(SavedVolumetricDist);
+                FogComp->SetVolumetricFogExtinctionScale(SavedVolumetricExtinction);
+                FogComp->SetVolumetricFogScatteringDistribution(SavedVolumetricScattering);
+                FogComp->SetFogInscatteringColor(SavedFogInscatter);
+                FogComp->SetVolumetricFogAlbedo(SavedVolumetricAlbedo);
+            }
+        }
+        bGalleryFogSaved = false;
+    }
+    if (GEngine && GetWorld())
+    {
+        GEngine->Exec(GetWorld(), TEXT("r.ScreenPercentage 100"));
+        GEngine->Exec(GetWorld(), TEXT("r.MipMapLODBias 0"));
+        GEngine->Exec(GetWorld(), TEXT("r.Tonemapper.Sharpen 0"));
+        GEngine->Exec(GetWorld(), TEXT("r.VolumetricFog.GridPixelSize 8"));
+    }
+    DestroyGalleryChamber();
+}
+
+void ADungeonPlayerController::RotateGalleryCharacter(float DeltaYaw)
+{
+    GalleryYawDeg += DeltaYaw;
+    if (IsValid(GalleryPreviewActor))
+    {
+        GalleryPreviewActor->SetActorRotation(FRotator(0.0f, GalleryYawDeg, 0.0f));
+    }
+}
+
+void ADungeonPlayerController::CycleGalleryAnimation(int32 Dir)
+{
+    static const EUnitAnimState kStates[] = {
+        EUnitAnimState::Idle,
+        EUnitAnimState::Walk,
+        EUnitAnimState::Dig,
+        EUnitAnimState::Attack,
+        EUnitAnimState::Celebrate
+    };
+    static const TCHAR* kLabels[] = {
+        TEXT("Idle"), TEXT("Walk"), TEXT("Dig"), TEXT("Attack"), TEXT("Celebrate")
+    };
+    constexpr int32 kCount = 5;
+    GalleryAnimIndex = (GalleryAnimIndex + Dir + kCount) % kCount;
+    GalleryAnimTimerSec = 0.0f;
+
+    if (IsValid(GalleryPreviewActor) && GalleryPreviewActor->GetSkeletalMeshComponent() && !GalleryCharFolder.IsEmpty())
+    {
+        USkeletalMeshComponent* Comp = GalleryPreviewActor->GetSkeletalMeshComponent();
+        EUnitAnimState Chosen = kStates[GalleryAnimIndex];
+        UAnimSequence* Seq = LoadCastAnim(*GalleryCharFolder, Chosen);
+        if (!Seq)
+        {
+            Chosen = EUnitAnimState::Idle;
+            Seq = LoadCastAnim(*GalleryCharFolder, Chosen);
+        }
+        if (Seq)
+        {
+            Comp->SetAnimationMode(EAnimationMode::AnimationSingleNode);
+            Comp->PlayAnimation(Seq, true);
+            Comp->SetPlayRate(1.0f);
+        }
+        GalleryAnimCaption = FString::Printf(TEXT("Animation: %s"), kLabels[GalleryAnimIndex]);
+    }
+}
+
+void ADungeonPlayerController::TickGalleryStage(float DeltaTime)
+{
+    if (!IsValid(GalleryPreviewActor)) return;
+
+    GalleryFlickerTimeSec += DeltaTime;
+    for (int32 i = 0; i < GalleryFlickerLights.Num(); ++i)
+    {
+        if (UPointLightComponent* Light = GalleryFlickerLights[i].Get())
+        {
+            const float BaseIntensity = (i < 2) ? 7500.0f : 6000.0f;
+            const float Flicker = 0.90f
+                + 0.06f * FMath::Sin(GalleryFlickerTimeSec * 7.3f + i * 1.9f)
+                + 0.04f * FMath::Cos(GalleryFlickerTimeSec * 13.7f + i * 3.1f);
+            Light->SetIntensity(BaseIntensity * Flicker);
+        }
+    }
+
+    GalleryAnimTimerSec += DeltaTime;
+    if (GalleryAnimTimerSec >= 3.5f)
+    {
+        CycleGalleryAnimation(1);
+    }
+
+    if (bGalleryIsBoss && GallerySmokePuffs.Num() > 0)
+    {
+        GallerySmokeElapsedSec += DeltaTime;
+        const float Alpha = FMath::Clamp(GallerySmokeElapsedSec / 3.5f, 0.0f, 1.0f);
+        for (int32 i = 0; i < GallerySmokePuffs.Num(); ++i)
+        {
+            UStaticMeshComponent* Puff = GallerySmokePuffs[i];
+            if (!IsValid(Puff)) continue;
+            if (Alpha >= 1.0f)
+            {
+                Puff->SetVisibility(false);
+            }
+            else
+            {
+                const float Scale = 0.85f + Alpha * 1.45f;
+                FVector Loc = Puff->GetRelativeLocation();
+                Loc.Z += DeltaTime * 38.0f;
+                Puff->SetRelativeLocation(Loc);
+                Puff->SetRelativeScale3D(FVector(Scale * (1.0f - Alpha * 0.65f)));
+            }
+        }
+    }
+}
+
 void ADungeonPlayerController::SyncHUDAndAudio(float DeltaTime)
 {
     UGameInstance* GI = GetGameInstance();
     UDungeonSimSubsystem* SimSub = GI ? GI->GetSubsystem<UDungeonSimSubsystem>() : nullptr;
     if (!SimSub) return;
 
-    const auto& Sim = SimSub->GetSim();
+    auto& SimMut = SimSub->GetSim();
+    const auto& Sim = SimMut;
     const auto& Obj = Sim.objectives();
     const int32 RaiderCount = static_cast<int32>(Sim.activeRaiders().size());
     const bool bRaidActiveNow = Sim.isWaveActive() || (RaiderCount > 0);
     const devil::core::CampaignOutcome Outcome = Sim.outcome();
+
+    // Consume sinister attack alerts (Walls / Doors / Units / Heart / Dungeon under attack)
+    const auto Alerts = SimMut.consumeAttackAlerts();
+    for (const auto& Alert : Alerts)
+    {
+        const TCHAR* CueId = TEXT("SFX_VO_UNDER_ATTACK_DUNGEON");
+        switch (Alert.kind)
+        {
+            case devil::core::AttackAlertKind::WallsUnderAttack: CueId = TEXT("SFX_VO_UNDER_ATTACK_WALLS"); break;
+            case devil::core::AttackAlertKind::DoorsUnderAttack: CueId = TEXT("SFX_VO_UNDER_ATTACK_DOORS"); PlaySfx(TEXT("SFX_DOOR_HIT_01")); break;
+            case devil::core::AttackAlertKind::UnitsUnderAttack: CueId = TEXT("SFX_VO_UNDER_ATTACK_UNITS"); break;
+            case devil::core::AttackAlertKind::HeartUnderAttack: CueId = TEXT("SFX_VO_UNDER_ATTACK_HEART"); break;
+            default:                                             CueId = TEXT("SFX_VO_UNDER_ATTACK_DUNGEON"); break;
+        }
+        PlaySfx(CueId);
+        if (ADevilApproachesHUD* HAlert = Cast<ADevilApproachesHUD>(GetHUD()))
+        {
+            HAlert->ShowToast(UTF8_TO_TCHAR(Alert.message.c_str()), 5.5f);
+        }
+    }
 
     if (ADevilApproachesHUD* H = Cast<ADevilApproachesHUD>(GetHUD()))
     {
@@ -2221,7 +3097,29 @@ void ADungeonPlayerController::HandleLeftPress()
         Crew->second.isAlive() && !Crew->second.hasLeft())
     {
         SelectedCrewId = HoveredUnitId;
+        PlayCharacterSfx(UnitCharacterFolder(Crew->second.species()));
         if (IsInputKeyDown(EKeys::LeftShift) || IsInputKeyDown(EKeys::RightShift)) return;
+    }
+    else
+    {
+        FHitResult EnemyHit;
+        if (GetHitResultUnderCursor(ECC_Visibility, false, EnemyHit) && EnemyHit.bBlockingHit && EnemyHit.GetActor())
+        {
+            AActor* HitAct = EnemyHit.GetActor();
+            if (HitAct == ActiveBossActor)
+            {
+                PlayCharacterSfx(TEXT("BOSS_10_BELLBACK"));
+                return;
+            }
+            for (const auto& EPair : SpatialEnemyActors)
+            {
+                if (EPair.Value == HitAct)
+                {
+                    PlayCharacterSfx(TEXT("ENEMY_SOLDIER"));
+                    return;
+                }
+            }
+        }
     }
     if (HoveredUnitId != 0 && SimSub->GetSim().pickUpCrew(HoveredUnitId))
     {
@@ -2285,7 +3183,11 @@ void ADungeonPlayerController::HandleRightPress()
     UnitWanderTargets.Add(HeldId, DropPoint);
     UnitWanderWait.Add(HeldId, 2.0f);
     CurrentMouseCursor = DefaultMouseCursor;
-    PlaySfx(TEXT("SFX_UI_CLICK_01"));
+    PlaySfx(TEXT("SFX_CREATURE_DROP_01"));
+    if (const auto* Dropped = Sim.creatures().find(HeldId) != Sim.creatures().end() ? &Sim.creatures().at(HeldId) : nullptr)
+    {
+        PlayCharacterSfx(UnitCharacterFolder(Dropped->species()));
+    }
 }
 
 void ADungeonPlayerController::HandleLeftRelease()
@@ -2320,6 +3222,20 @@ void ADungeonPlayerController::CommitDragSelection(const devil::core::TileCoord&
     const bool bSingleClick = (X0 == X1 && Y0 == Y1);
     if (bSingleClick)
     {
+        // Clicking an existing placed Door toggles Locked/Unlocked (blocks all units when locked)
+        if (const devil::core::DoorInstance* ClickedDoor = Sim.doorAt({X0, Y0}))
+        {
+            const bool bWasLocked = ClickedDoor->locked;
+            if (Sim.toggleDoorLock({X0, Y0}))
+            {
+                if (ChunkBuilder) ChunkBuilder->SyncFromSubsystem();
+                PlaySfx(bWasLocked ? TEXT("SFX_DOOR_UNLOCK_01") : TEXT("SFX_DOOR_LOCK_01"));
+                Toast(bWasLocked
+                    ? FString::Printf(TEXT("Door Lv.%d UNLOCKED (HP %d/%d) — crew pass, enemies blocked"), ClickedDoor->level, ClickedDoor->hp, ClickedDoor->maxHp)
+                    : FString::Printf(TEXT("Door Lv.%d LOCKED (HP %d/%d) — all units blocked"), ClickedDoor->level, ClickedDoor->hp, ClickedDoor->maxHp));
+                return;
+            }
+        }
         const devil::core::RoomId ClickedRoomId = Grid.getRoomId(X0, Y0);
         if (ClickedRoomId != 0)
         {
@@ -2337,7 +3253,7 @@ void ADungeonPlayerController::CommitDragSelection(const devil::core::TileCoord&
                     const float TileCm = static_cast<float>(Grid.tileSizeCm());
                     ChunkBuilder->UpdateSelectedRoomHighlight(RoomCells, TileCm);
                 }
-                PlaySfx(TEXT("SFX_UI_CLICK_01"));
+                PlaySfx(TEXT("SFX_ROOM_SELECT_01"));
                 Toast(FString::Printf(TEXT("%s Lv.%d | %d tiles | Cond %d/1000"),
                     RoomLabel(Room->type),
                     Room->level,
@@ -2349,6 +3265,37 @@ void ADungeonPlayerController::CommitDragSelection(const devil::core::TileCoord&
     }
 
     ClearSelectedRoom();
+
+    if (ActiveTool == EBuildTool::Door)
+    {
+        if (Sim.placeDoor({X0, Y0}))
+        {
+            if (ChunkBuilder) ChunkBuilder->SyncFromSubsystem();
+            PlaySfx(TEXT("SFX_DOOR_PLACE_01"));
+            Toast(FString::Printf(TEXT("Placed Door Lv.1 at (%d, %d) — click to Lock/Unlock"), X0, Y0));
+        }
+        else
+        {
+            PlaySfx(TEXT("SFX_ERROR_BUZZ_01"));
+            Toast(TEXT("Requires a Workshop (Forge), 100G + 40 Ore, and claimed floor tile."));
+        }
+        return;
+    }
+    if (ActiveTool == EBuildTool::Trap)
+    {
+        if (Sim.placeTrap(devil::core::TrapKind::Spike, {X0, Y0}))
+        {
+            if (ChunkBuilder) ChunkBuilder->SyncFromSubsystem();
+            PlaySfx(TEXT("SFX_TRAP_PLACE_01"));
+            Toast(FString::Printf(TEXT("Placed Spike Trap at (%d, %d)"), X0, Y0));
+        }
+        else
+        {
+            PlaySfx(TEXT("SFX_ERROR_BUZZ_01"));
+            Toast(TEXT("Requires a Workshop (Forge), 80G + 30 Ore, and claimed floor tile."));
+        }
+        return;
+    }
 
     if (ActiveTool == EBuildTool::DigClaim)
     {
@@ -2367,7 +3314,7 @@ void ADungeonPlayerController::CommitDragSelection(const devil::core::TileCoord&
         if (QueuedCount > 0)
         {
             if (ChunkBuilder) ChunkBuilder->SyncQueuedJobHighlights();
-            PlaySfx(TEXT("SFX_DIG_STRIKE_01"));
+            PlaySfxVaried(TEXT("SFX_DIG_STRIKE"), 4);
             Toast(QueuedCount == 1
                 ? FString::Printf(TEXT("Queued Dig/Claim at (%d, %d)"), X0, Y0)
                 : FString::Printf(TEXT("Queued %d Dig/Claim tile(s) [%dx%d box]"), QueuedCount, X1 - X0 + 1, Y1 - Y0 + 1));
@@ -2389,6 +3336,7 @@ void ADungeonPlayerController::CommitDragSelection(const devil::core::TileCoord&
         case EBuildTool::AnimalPen:       Type = devil::core::RoomType::AnimalPen;       GoldPerTile = 60;  StonePerTile = 25; break;
         case EBuildTool::TrainingChamber: Type = devil::core::RoomType::TrainingChamber; GoldPerTile = 80;  StonePerTile = 30; break;
         case EBuildTool::Archive:         Type = devil::core::RoomType::Archive;         GoldPerTile = 100; StonePerTile = 35; break;
+        case EBuildTool::Workshop:        Type = devil::core::RoomType::Forge;           GoldPerTile = 90;  StonePerTile = 30; break;
         case EBuildTool::Stockpile:       Type = devil::core::RoomType::Stockpile;       GoldPerTile = 45;  StonePerTile = 15; break;
         default: break;
     }

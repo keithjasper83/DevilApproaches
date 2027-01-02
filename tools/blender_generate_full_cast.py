@@ -145,8 +145,17 @@ def build_rig_and_export(bpy, mesh_obj, cid, height_m, out_fbx):
     for bname, head, tail, parent in (
         ("root", (0, 0, 0), (0, 0.1 * h, 0), None),
         ("pelvis", (0, 0, 0.45 * h), (0, 0, 0.55 * h), "root"),
-        ("spine_01", (0, 0, 0.55 * h), (0, 0, 0.78 * h), "pelvis"),
-        ("head", (0, 0, 0.78 * h), (0, 0, 0.98 * h), "spine_01"),
+        ("spine_01", (0, 0, 0.55 * h), (0, 0, 0.68 * h), "pelvis"),
+        ("chest", (0, 0, 0.68 * h), (0, 0, 0.80 * h), "spine_01"),
+        ("head", (0, 0, 0.80 * h), (0, 0, 0.98 * h), "chest"),
+        ("upperarm_l", (0.18 * h, 0, 0.74 * h), (0.26 * h, 0, 0.58 * h), "chest"),
+        ("forearm_l", (0.26 * h, 0, 0.58 * h), (0.30 * h, -0.06 * h, 0.42 * h), "upperarm_l"),
+        ("upperarm_r", (-0.18 * h, 0, 0.74 * h), (-0.26 * h, 0, 0.58 * h), "chest"),
+        ("forearm_r", (-0.26 * h, 0, 0.58 * h), (-0.30 * h, -0.06 * h, 0.42 * h), "upperarm_r"),
+        ("thigh_l", (0.10 * h, 0, 0.45 * h), (0.10 * h, 0, 0.24 * h), "pelvis"),
+        ("calf_l", (0.10 * h, 0, 0.24 * h), (0.10 * h, 0, 0.02 * h), "thigh_l"),
+        ("thigh_r", (-0.10 * h, 0, 0.45 * h), (-0.10 * h, 0, 0.24 * h), "pelvis"),
+        ("calf_r", (-0.10 * h, 0, 0.24 * h), (-0.10 * h, 0, 0.02 * h), "thigh_r"),
     ):
         b = eb.new(bname)
         b.head, b.tail = head, tail
@@ -161,14 +170,42 @@ def build_rig_and_export(bpy, mesh_obj, cid, height_m, out_fbx):
     bpy.ops.object.parent_set(type="ARMATURE_AUTO")
 
     arm_obj.animation_data_create()
-    for act_name, end_f, rx_deg in (("Idle", 30, 0.0), ("Walk", 24, 6.0), ("Attack", 20, 18.0), ("Death", 30, -82.0)):
+    action_defs = (
+        ("Idle", 32, lambda b, p: (math.radians(3.0 * math.sin(p * 2 * math.pi)), 0.0, 0.0) if b in ("chest", "upperarm_l", "upperarm_r") else (0.0, 0.0, 0.0)),
+        ("Walk", 24, lambda b, p: (
+            (math.radians(32.0 * math.sin(p * 2 * math.pi)), 0.0, 0.0) if b in ("thigh_l", "upperarm_r") else
+            (math.radians(-32.0 * math.sin(p * 2 * math.pi)), 0.0, 0.0) if b in ("thigh_r", "upperarm_l") else
+            (math.radians(6.0 * math.cos(p * 2 * math.pi)), 0.0, 0.0) if b == "chest" else (0.0, 0.0, 0.0)
+        )),
+        ("Dig", 28, lambda b, p: (
+            (math.radians(-45.0 * math.sin(p * 2 * math.pi)), 0.0, 0.0) if b in ("upperarm_r", "forearm_r") else
+            (math.radians(18.0 * math.sin(p * 2 * math.pi)), 0.0, 0.0) if b == "chest" else (0.0, 0.0, 0.0)
+        )),
+        ("Attack", 22, lambda b, p: (
+            (math.radians(-65.0 * math.sin(p * math.pi)), 0.0, 0.0) if b in ("upperarm_r", "forearm_r") else
+            (math.radians(22.0 * math.sin(p * math.pi)), 0.0, 0.0) if b == "chest" else (0.0, 0.0, 0.0)
+        )),
+        ("HitReact", 16, lambda b, p: (
+            (math.radians(-22.0 * math.sin(p * math.pi)), 0.0, 0.0) if b in ("chest", "head") else (0.0, 0.0, 0.0)
+        )),
+        ("Celebrate", 36, lambda b, p: (
+            (math.radians(-110.0), 0.0, math.radians(15.0 * math.sin(p * 4 * math.pi))) if b in ("upperarm_l", "upperarm_r") else
+            (math.radians(8.0 * math.sin(p * 4 * math.pi)), 0.0, 0.0) if b == "chest" else (0.0, 0.0, 0.0)
+        )),
+        ("Death", 30, lambda b, p: (
+            (math.radians(-82.0 * min(1.0, p * 1.2)), 0.0, 0.0) if b == "pelvis" else (0.0, 0.0, 0.0)
+        )),
+    )
+    for act_name, end_f, pose_fn in action_defs:
         act = bpy.data.actions.new(name=act_name)
         act.use_fake_user = True
         arm_obj.animation_data.action = act
-        for f in (1, end_f // 2, end_f):
+        frames = sorted(set([1, max(2, end_f // 4), max(2, end_f // 2), max(2, (3 * end_f) // 4), end_f]))
+        for f in frames:
+            phase = float(f - 1) / float(max(1, end_f - 1))
             for pb in arm_obj.pose.bones:
                 pb.rotation_mode = "XYZ"
-                pb.rotation_euler = (math.radians(rx_deg if (pb.name == "pelvis" and f > 1) else 0.0), 0.0, 0.0)
+                pb.rotation_euler = pose_fn(pb.name, phase)
                 pb.keyframe_insert(data_path="rotation_euler", frame=f)
         trk = arm_obj.animation_data.nla_tracks.new()
         trk.name = act_name

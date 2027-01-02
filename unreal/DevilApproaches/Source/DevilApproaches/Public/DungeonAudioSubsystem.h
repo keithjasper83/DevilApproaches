@@ -181,7 +181,19 @@ public:
     void PlaySfxCue(const FString& CueId);
 
     UFUNCTION(BlueprintCallable, Category = "DevilApproaches|Audio")
+    void PlaySfxCueVaried(const FString& BaseCuePrefix, int32 VariantCount, float PitchMin = 0.94f, float PitchMax = 1.06f, float VolumeScale = 1.0f);
+
+    UFUNCTION(BlueprintCallable, Category = "DevilApproaches|Audio")
+    void PlayCharacterClickSfx(const FString& CharacterFolder);
+
+    UFUNCTION(BlueprintCallable, Category = "DevilApproaches|Audio")
     void PlaySfxAtLocation(const FString& CueId, FVector WorldLocation);
+
+    UFUNCTION(BlueprintPure, Category = "DevilApproaches|Audio")
+    int32 GetTotalSfxPlayedCount() const { return TotalSfxPlayedCount; }
+
+    UFUNCTION(BlueprintPure, Category = "DevilApproaches|Audio")
+    TArray<FString> GetRecentPlayedSfx() const { return RecentPlayedSfx; }
 
     // --- Events ---
     UPROPERTY(BlueprintAssignable, Category = "DevilApproaches|Audio")
@@ -194,6 +206,7 @@ private:
     void InitDefaultSpecs();
     void ApplyAudioComponentVolumes();
     USoundWave* LoadAndCacheSfxWave(const FString& CueId);
+    void RecordPlayedSfx(const FString& CueId, USoundWave* Wave, float Volume, float Pitch);
     EDungeonAudioBus ResolveSfxBus(const FString& CueId) const;
     static float MoveTowards(float Current, float Target, float MaxDelta);
 
@@ -220,6 +233,10 @@ private:
 
     UPROPERTY(Transient)
     TMap<FName, TObjectPtr<USoundWave>> SfxWaveCache;
+
+    TMap<FName, int32> LastVariantIndex;
+    TArray<FString> RecentPlayedSfx;
+    int32 TotalSfxPlayedCount = 0;
 
     UPROPERTY(Transient)
     TObjectPtr<UAudioComponent> ActiveMusicComponent;

@@ -15,7 +15,7 @@ Pathfinder::Pathfinder(const WorldGrid& grid, int32_t clusterSize)
 bool Pathfinder::isWalkable(int32_t x, int32_t y) const noexcept {
     if (!grid_.inBounds(x, y)) return false;
     Material m = grid_.getMaterial(x, y);
-    return m == Material::Empty || m == Material::FungalGround || m == Material::Rubble;
+    return m == Material::Empty || m == Material::FungalGround || m == Material::Rubble || m == Material::WaterSeep;
 }
 
 int32_t Pathfinder::regionIdAt(TileCoord coord) const noexcept {
@@ -24,7 +24,7 @@ int32_t Pathfinder::regionIdAt(TileCoord coord) const noexcept {
 }
 
 void Pathfinder::rebuildAll() {
-    std::fill(tileToRegion_.begin(), tileToRegion_.end(), -1);
+    tileToRegion_.assign(static_cast<size_t>(grid_.width() * grid_.height()), -1);
     regions_.clear();
     chunkRegions_.clear();
     nextRegionId_ = 1;
@@ -271,6 +271,136 @@ std::vector<TileCoord> Pathfinder::findPath(TileCoord start, TileCoord goal) con
             if (allowedRegions.count(regionIdAt(nb)) == 0) continue;
 
             int32_t tentG = cur.g + 1;
+            auto it = gScore.find(nb);
+            if (it == gScore.end() || tentG < it->second) {
+                gScore[nb] = tentG;
+                cameFrom[nb] = cur.coord;
+                open.push({tentG + manhattan(nb), tentG, nb});
+            }
+        }
+    }
+    return {};
+}
+
+bool Pathfinder::isReachableFiltered(TileCoord start, TileCoord goal,
+                                     const std::function<bool(TileCoord)>& canTraverse) const {
+    if (!isReachable(start, goal)) return false;
+    return !findPathFiltered(start, goal, canTraverse, nullptr).empty();
+}
+
+std::vector<TileCoord> Pathfinder::findPathFiltered(TileCoord start, TileCoord goal,
+                                                    const std::function<bool(TileCoord)>& canTraverse,
+                                                    const std::function<int32_t(TileCoord)>& stepCost) const {
+    if (!grid_.inBounds(start.x, start.y) || !grid_.inBounds(goal.x, goal.y)) return {};
+    if (canTraverse && (!canTraverse(start) || !canTraverse(goal))) return {};
+    if (start == goal) return {start};
+
+    struct Node {
+        int32_t f;
+        int32_t g;
+        TileCoord coord;
+        bool operator>(const Node& o) const noexcept {
+            if (f != o.f) return f > o.f;
+            return (coord.y != o.coord.y) ? (coord.y > o.coord.y) : (coord.x > o.coord.x);
+        }
+    };
+
+    auto manhattan = [&](TileCoord a) {
+        return std::abs(a.x - goal.x) + std::abs(a.y - goal.y);
+    };
+
+    std::priority_queue<Node, std::vector<Node>, std::greater<Node>> open;
+    std::unordered_map<TileCoord, int32_t, TileCoordHash> gScore;
+    std::unordered_map<TileCoord, TileCoord, TileCoordHash> cameFrom;
+
+    gScore[start] = 0;
+    open.push({manhattan(start), 0, start});
+
+    static constexpr int32_t kDx[4] = {1, -1, 0, 0};
+    static constexpr int32_t kDy[4] = {0, 0, 1, -1};
+
+    while (!open.empty()) {
+        Node cur = open.top();
+        open.pop();
+        if (cur.coord == goal) {
+            std::vector<TileCoord> path;
+            for (TileCoord c = goal; c != start; c = cameFrom[c]) {
+                path.push_back(c);
+            }
+            path.push_back(start);
+            std::reverse(path.begin(), path.end());
+            return path;
+        }
+        auto curGIt = gScore.find(cur.coord);
+        if (curGIt != gScore.end() && cur.g > curGIt->second) continue;
+
+        for (int i = 0; i < 4; ++i) {
+            TileCoord nb{cur.coord.x + kDx[i], cur.coord.y + kDy[i]};
+            if (!grid_.inBounds(nb.x, nb.y)) continue;
+            if (canTraverse && !canTraverse(nb)) continue;
+            const int32_t cost = stepCost ? std::max(1, stepCost(nb)) : 1;
+            const int32_t tentG = cur.g + cost;
+            auto it = gScore.find(nb);
+            if (it == gScore.end() || tentG < it->second) {
+                gScore[nb] = tentG;
+                cameFrom[nb] = cur.coord;
+                open.push({tentG + manhattan(nb), tentG, nb});
+            }
+        }
+    }
+    return {};
+}
+
+std::vector<TileCoord> Pathfinder::findBreachPath(TileCoord start, TileCoord goal,
+                                                  const std::function<int32_t(TileCoord)>& tileCost) const {
+    if (!grid_.inBounds(start.x, start.y) || !grid_.inBounds(goal.x, goal.y) || !tileCost) return {};
+    if (start == goal) return {start};
+
+    struct Node {
+        int32_t f;
+        int32_t g;
+        TileCoord coord;
+        bool operator>(const Node& o) const noexcept {
+            if (f != o.f) return f > o.f;
+            return (coord.y != o.coord.y) ? (coord.y > o.coord.y) : (coord.x > o.coord.x);
+        }
+    };
+
+    auto manhattan = [&](TileCoord a) {
+        return std::abs(a.x - goal.x) + std::abs(a.y - goal.y);
+    };
+
+    std::priority_queue<Node, std::vector<Node>, std::greater<Node>> open;
+    std::unordered_map<TileCoord, int32_t, TileCoordHash> gScore;
+    std::unordered_map<TileCoord, TileCoord, TileCoordHash> cameFrom;
+
+    gScore[start] = 0;
+    open.push({manhattan(start), 0, start});
+
+    static constexpr int32_t kDx[4] = {1, -1, 0, 0};
+    static constexpr int32_t kDy[4] = {0, 0, 1, -1};
+
+    while (!open.empty()) {
+        Node cur = open.top();
+        open.pop();
+        if (cur.coord == goal) {
+            std::vector<TileCoord> path;
+            for (TileCoord c = goal; c != start; c = cameFrom[c]) {
+                path.push_back(c);
+            }
+            path.push_back(start);
+            std::reverse(path.begin(), path.end());
+            return path;
+        }
+        auto curGIt = gScore.find(cur.coord);
+        if (curGIt != gScore.end() && cur.g > curGIt->second) continue;
+
+        for (int i = 0; i < 4; ++i) {
+            TileCoord nb{cur.coord.x + kDx[i], cur.coord.y + kDy[i]};
+            if (!grid_.inBounds(nb.x, nb.y)) continue;
+            const int32_t cost = tileCost(nb);
+            if (cost <= 0) continue;
+            const int32_t tentG = cur.g + cost;
             auto it = gScore.find(nb);
             if (it == gScore.end() || tentG < it->second) {
                 gScore[nb] = tentG;

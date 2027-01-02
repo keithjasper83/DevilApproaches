@@ -16,6 +16,8 @@ struct CellState {
     int32_t reserve = 0;       // finite extractable units
     Hazard hazard = Hazard::None;
     uint8_t wallLevel = 0;     // 0 = unfortified, 1..10 = fortified wall stage
+    int32_t wallHp = 250;      // current wall HP (scales with wallLevel)
+    int32_t wallMaxHp = 250;   // max wall HP (wallMaxHpForLevel(wallLevel))
 };
 
 struct WorldGenReport {
@@ -54,10 +56,12 @@ public:
 
     // Domain rules (legacy-equivalent dig & claim semantics)
     bool digTile(int32_t x, int32_t y, int32_t* outExtractedReserve = nullptr);
+    bool mineGoldSeamChunk(int32_t x, int32_t y, int32_t maxExtract, int32_t* outExtracted = nullptr, bool* outExhausted = nullptr);
     bool digWorldCm(float worldXCm, float worldYCm, int32_t* outExtractedReserve = nullptr);
     bool claimTile(int32_t x, int32_t y, FactionId faction, bool requireAdjacency = true);
     bool fortifyTile(int32_t x, int32_t y, FactionId faction);
     bool upgradeWallTile(int32_t x, int32_t y, FactionId faction);
+    bool damageWallTile(int32_t x, int32_t y, int32_t damage, bool* outDestroyed = nullptr);
 
     // Dirty chunk tracking
     std::set<ChunkCoord> consumeDirtyChunks();
@@ -65,6 +69,10 @@ public:
 
     // Seeded generator with guaranteed reachable starter resources
     WorldGenReport generateSeeded(uint64_t seed);
+    WorldGenReport generateSeededForBiome(uint64_t seed, BiomeId biome, int32_t missionNumber = 1);
+    std::vector<TileCoord> placeEnemyPortals(TileCoord heart, DeterministicRng& rng,
+                                             int32_t desiredCount = 2,
+                                             int32_t minStraightLineDist = 30);
     WorldGenReport validateStarterConnectivity(TileCoord heart) const;
 
 private:

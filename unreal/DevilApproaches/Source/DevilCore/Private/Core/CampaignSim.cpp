@@ -35,8 +35,19 @@ void CampaignSim::newCampaign(uint64_t seed) {
     heldCrew_ = 0;
     controlledCrew_ = 0;
     workerWorkAccum_.clear();
+    workerMoveAccum_.clear();
+    workerWanderTargets_.clear();
+    workerWanderPauseSec_.clear();
     creatureFoodAccumMilli_.clear();
     workerCarryGold_.clear();
+    workerTilePositions_.clear();
+    craftedDoors_ = 0;
+    craftedTraps_.clear();
+    doors_.clear();
+    traps_.clear();
+    nextDefenseId_ = 1;
+    pendingAttackAlerts_.clear();
+    lastAttackAlertSec_.clear();
     spawnQueue_.clear();
     nextSpawnQueueId_ = 1;
     recentlyEmergedIds_.clear();
@@ -47,6 +58,8 @@ void CampaignSim::newCampaign(uint64_t seed) {
     activeRaiders_.clear();
     spatialEnemies_.clear();
     nextSpatialEnemyId_ = 1;
+    enemyPortals_.clear();
+    nextPortalId_ = 1;
     dungeonGateCoord_ = TileCoord{-1, -1};
     dungeonGateClaimed_ = false;
     delverSpeedUpgrade_ = RoomAuraUpgrade{};
@@ -65,6 +78,16 @@ void CampaignSim::newCampaign(uint64_t seed) {
     speedMultiplier_ = 1;
 
     genReport_ = grid_.generateSeeded(seed);
+    {
+        const auto portalCoords = grid_.placeEnemyPortals(genReport_.heartCoord, lootRng_, 2, 30);
+        for (const TileCoord& pt : portalCoords) {
+            EnemyPortal ep;
+            ep.id = nextPortalId_++;
+            ep.tile = pt;
+            ep.faction = FactionId::Nether;
+            enemyPortals_.push_back(ep);
+        }
+    }
     pathfinder_.rebuildAll();
 
     // Starter resources (clamped to Heart base storage caps)
@@ -137,21 +160,7 @@ void CampaignSim::stepFixed() {
     pens_.tick(dt, economy_, penRng_);
     tickEncounters();
     tickCombat(dt);
-    if (bossEncounter_.state == BossEncounterState::Vulnerable) {
-        bossEncounter_.vulnerabilityTimerSec -= dt;
-        if (bossEncounter_.vulnerabilityTimerSec <= 0.0f) {
-            bossEncounter_.vulnerabilityTimerSec = 0.0f;
-            bossEncounter_.state = BossEncounterState::Engaged;
-        }
-    } else if (bossEncounter_.state == BossEncounterState::Disengaging) {
-        bossEncounter_.disengageTimerSec -= dt;
-        if (bossEncounter_.disengageTimerSec <= 0.0f) {
-            bossEncounter_.disengageTimerSec = 0.0f;
-            bossEncounter_.hp = bossEncounter_.maxHp;
-            bossEncounter_.phase = 1;
-            bossEncounter_.state = BossEncounterState::Idle;
-        }
-    }
+    tickBossEncounter(dt);
 
     evaluateOutcome();
     syncDirtyChunks();
@@ -159,9 +168,13 @@ void CampaignSim::stepFixed() {
 
 void CampaignSim::spawnRaidWave(EncounterKind kind, int32_t threatBudget, double triggerTimeSec) {
     raidsSeen_.push_back({kind, threatBudget, triggerTimeSec});
-    const int32_t count = std::clamp(std::max(1, threatBudget / 10), 1, 8);
-    const int32_t hpPerRaider = std::clamp(25 + (threatBudget / count) * 2, 25, 250);
-    const int32_t atkPerRaider = std::clamp(5 + (threatBudget / 10), 5, 45);
+    const int32_t lv = std::clamp(currentMission_, 1, 100);
+    const int32_t maxCount = std::clamp(1 + lv / 16, 1, 6);
+    const int32_t count = std::clamp(std::max(1, threatBudget / 12), 1, maxCount);
+    const int32_t maxHpCap = 30 + lv * 2;
+    const int32_t maxAtkCap = 4 + lv / 5;
+    const int32_t hpPerRaider = std::clamp(25 + (threatBudget / count) * 2, 25, maxHpCap);
+    const int32_t atkPerRaider = std::clamp(4 + (threatBudget / 14), 4, maxAtkCap);
     for (int32_t i = 0; i < count; ++i) {
         ActiveRaider r;
         r.raiderId = nextRaiderId_++;
@@ -170,6 +183,13 @@ void CampaignSim::spawnRaidWave(EncounterKind kind, int32_t threatBudget, double
         r.hp = hpPerRaider;
         r.attack = atkPerRaider;
         r.attackCooldownSec = 1.0;
+        if (!enemyPortals_.empty()) {
+            const EnemyPortal& ep = enemyPortals_[static_cast<size_t>(i) % enemyPortals_.size()];
+            r.portalId = ep.id;
+            r.tile = ep.tile;
+        } else {
+            r.tile = genReport_.heartCoord;
+        }
         activeRaiders_.push_back(r);
     }
     waveActive_ = true;
@@ -369,6 +389,7 @@ EntityId CampaignSim::recruitCreature(SpeciesId species, FactionId owner, bool e
     Creature c(id, species, owner);
     c.setName(RosterUtils::generateGothicName(nameRng_, species, usedNames));
     creatures_.emplace(id, std::move(c));
+    workerTilePositions_[id] = genReport_.heartCoord;
     if (!inNewCampaignSetup_ && owner == FactionId::Player) {
         ++objectives_.creaturesHired;
         evaluateOutcome();
@@ -802,6 +823,59 @@ void CampaignSim::tickWorkers(float dt) {
             if (workerCarryGold_.contains(eid)) {
                 dropCarriedGold(eid, genReport_.heartCoord);
             }
+            // Idle Wander AI: wander around claimed Player floor outside the 3x3 Heart center when not in combat
+            if (activeRaiders_.empty() && outcome_ == CampaignOutcome::InProgress) {
+                float& pauseSec = workerWanderPauseSec_[eid];
+                if (pauseSec > 0.0f) {
+                    pauseSec = std::max(0.0f, pauseSec - dt);
+                    continue;
+                }
+                auto playerCanTraverse = [this](TileCoord t) -> bool {
+                    return pathfinder_.isWalkable(t.x, t.y) && !isDoorBlockingFor(t, FactionId::Player);
+                };
+                auto waterAwareCost = [this](TileCoord t) -> int32_t {
+                    return (grid_.getMaterial(t.x, t.y) == Material::WaterSeep) ? 2 : 1;
+                };
+                TileCoord curPos = workerTilePosition(eid);
+                auto wtIt = workerWanderTargets_.find(eid);
+                if (wtIt == workerWanderTargets_.end() || curPos == wtIt->second || !playerCanTraverse(wtIt->second)) {
+                    if (wtIt != workerWanderTargets_.end() && curPos == wtIt->second) {
+                        pauseSec = 1.5f + static_cast<float>(nameRng_.rangeInt(0, 25)) * 0.1f;
+                    }
+                    std::vector<TileCoord> candidates;
+                    const TileCoord h = genReport_.heartCoord;
+                    const int32_t minX = std::max(1, h.x - 10);
+                    const int32_t maxX = std::min(grid_.width() - 2, h.x + 10);
+                    const int32_t minY = std::max(1, h.y - 10);
+                    const int32_t maxY = std::min(grid_.height() - 2, h.y + 10);
+                    for (int32_t y = minY; y <= maxY; ++y) {
+                        for (int32_t x = minX; x <= maxX; ++x) {
+                            if (std::abs(x - h.x) <= 1 && std::abs(y - h.y) <= 1) continue;
+                            if (grid_.getOwner(x, y) == FactionId::Player && playerCanTraverse({x, y})) {
+                                candidates.push_back({x, y});
+                            }
+                        }
+                    }
+                    if (!candidates.empty()) {
+                        const size_t pick = static_cast<size_t>(nameRng_.rangeInt(0, static_cast<int32_t>(candidates.size()) - 1));
+                        workerWanderTargets_[eid] = candidates[pick];
+                    }
+                } else {
+                    const auto path = pathfinder_.findPathFiltered(curPos, wtIt->second, playerCanTraverse, waterAwareCost);
+                    if (path.size() >= 2) {
+                        const bool inWater = (grid_.getMaterial(curPos.x, curPos.y) == Material::WaterSeep);
+                        const float wanderRate = 1.8f * delverSpeedMultiplierAt(curPos) * (inWater ? 0.5f : 1.0f);
+                        float& mAccum = workerMoveAccum_[eid];
+                        mAccum += dt * wanderRate;
+                        if (mAccum >= 1.0f) {
+                            workerTilePositions_[eid] = path[1];
+                            mAccum -= 1.0f;
+                        }
+                    } else {
+                        workerWanderTargets_.erase(eid);
+                    }
+                }
+            }
             continue;
         }
 
@@ -809,6 +883,73 @@ void CampaignSim::tickWorkers(float dt) {
         if (!job) {
             workerWorkAccum_.erase(eid);
             continue;
+        }
+
+        // Sim-authoritative unit movement: step toward standTile along door-aware path,
+        // applying WaterSeep 0.5x slowdown and Delver speed aura.
+        TileCoord standTile = job->target;
+        auto playerCanTraverse = [this](TileCoord t) -> bool {
+            return pathfinder_.isWalkable(t.x, t.y) && !isDoorBlockingFor(t, FactionId::Player);
+        };
+        auto waterAwareCost = [this](TileCoord t) -> int32_t {
+            return (grid_.getMaterial(t.x, t.y) == Material::WaterSeep) ? 2 : 1;
+        };
+
+        if (!playerCanTraverse(standTile)) {
+            static constexpr int32_t kDx[4] = {1, -1, 0, 0};
+            static constexpr int32_t kDy[4] = {0, 0, 1, -1};
+            const TileCoord curPos = workerTilePosition(eid);
+            int32_t bestDist = std::numeric_limits<int32_t>::max();
+            bool foundStand = false;
+            for (int i = 0; i < 4; ++i) {
+                const TileCoord nb{job->target.x + kDx[i], job->target.y + kDy[i]};
+                if (playerCanTraverse(nb) && pathfinder_.isReachableFiltered(curPos, nb, playerCanTraverse)) {
+                    const int32_t d = std::abs(nb.x - curPos.x) + std::abs(nb.y - curPos.y);
+                    if (!foundStand || d < bestDist) {
+                        foundStand = true;
+                        bestDist = d;
+                        standTile = nb;
+                    }
+                }
+            }
+        }
+
+        TileCoord curPos = workerTilePosition(eid);
+        if (!playerCanTraverse(curPos)) {
+            bool relocated = false;
+            for (const auto& [rid, room] : rooms_.allRooms()) {
+                (void)rid;
+                if (room.owner == FactionId::Player && room.type == RoomType::DungeonHeart) {
+                    for (const TileCoord& c : room.cells) {
+                        if (playerCanTraverse(c)) {
+                            curPos = c;
+                            workerTilePositions_[eid] = curPos;
+                            relocated = true;
+                            break;
+                        }
+                    }
+                }
+                if (relocated) break;
+            }
+        }
+        if (curPos != standTile) {
+            const auto path = pathfinder_.findPathFiltered(curPos, standTile, playerCanTraverse, waterAwareCost);
+            if (path.size() >= 2) {
+                const bool inWater = (grid_.getMaterial(curPos.x, curPos.y) == Material::WaterSeep);
+                const float moveRate = 8.0f * delverSpeedMultiplierAt(curPos) * (inWater ? 0.5f : 1.0f);
+                float& mAccum = workerMoveAccum_[eid];
+                mAccum += dt * moveRate;
+                while (mAccum >= 1.0f && curPos != standTile) {
+                    const auto stepPath = pathfinder_.findPathFiltered(curPos, standTile, playerCanTraverse, waterAwareCost);
+                    if (stepPath.size() < 2) break;
+                    curPos = stepPath[1];
+                    workerTilePositions_[eid] = curPos;
+                    mAccum -= 1.0f;
+                }
+            }
+            if (job->kind == JobKind::Claim && curPos != standTile) {
+                continue;
+            }
         }
 
         const float rate = 120.0f + static_cast<float>(creature.stats().digging) * 20.0f;
@@ -824,40 +965,67 @@ void CampaignSim::tickWorkers(float dt) {
             workerWorkAccum_.erase(eid);
             if (after->kind == JobKind::Dig) {
                 const Material dugMat = grid_.getMaterial(after->target.x, after->target.y);
-                int32_t extracted = 0;
-                if (grid_.digTile(after->target.x, after->target.y, &extracted)) {
-                    // Leave dug dirt unclaimed (Neutral) so Delver must Haul then Claim.
-                    grid_.revealRadius(after->target.x, after->target.y, 3);
-                    economy_.add(ResourceType::Stone, 15 * kMilliScale);
-                    if (extracted > 0) {
-                        if (dugMat == Material::GoldSeam) {
-                            floorGold_[after->target] += extracted;
+                if (dugMat == Material::GoldSeam) {
+                    // Leave the GoldSeam standing in place until exhausted; each Delver mines 100 gold per trip,
+                    // hauls it to the nearest Treasury/Heart, and re-queues mining while gold remains.
+                    int32_t extracted = 0;
+                    bool exhausted = false;
+                    if (grid_.mineGoldSeamChunk(after->target.x, after->target.y, 100, &extracted, &exhausted)) {
+                        if (extracted > 0) {
+                            workerCarryGold_[eid] += extracted;
+                            const TileCoord depositTarget = findNearestTreasuryOrHeart(after->target);
+                            const int32_t dist = std::abs(depositTarget.x - after->target.x) + std::abs(depositTarget.y - after->target.y);
+                            const int64_t depositWork = std::max<int64_t>(100, static_cast<int64_t>(dist) * 120);
+                            const JobId depId = scheduler_.enqueue(JobKind::Deposit, FactionId::Player, kHaulPriority, depositTarget, 0, depositWork);
+                            scheduler_.assignNextJob(
+                                eid, FactionId::Player,
+                                {JobKind::Deposit},
+                                [depId](const JobRecord& j) { return j.id == depId; },
+                                false);
+                        }
+                        if (!exhausted) {
+                            // Keep the vein queued so Delvers rinse and repeat 100-gold trips until exhausted.
+                            scheduler_.enqueue(JobKind::Dig, FactionId::Player, kDigPriority, after->target, 0, 500);
+                            creature.grantXp(10, true);
                         } else {
-                            economy_.add(ResourceType::Ore, static_cast<FixedMilli>(extracted) * kMilliScale);
+                            grid_.revealRadius(after->target.x, after->target.y, 3);
+                            scheduler_.enqueue(JobKind::Claim, FactionId::Player, kClaimPriority, after->target, 0, kClaimRequiredWork);
+                            creature.grantXp(25, true);
+                            ++objectives_.tilesExcavatedOrClaimed;
                         }
                     }
-                    // Deterministic Gold seepage dropped onto the floor (boosted near OreVein).
-                    bool nearOreVein = (extracted > 0);
-                    if (!nearOreVein) {
-                        for (int32_t dy = -3; dy <= 3 && !nearOreVein; ++dy) {
-                            for (int32_t dx = -3; dx <= 3; ++dx) {
-                                const int32_t nx = after->target.x + dx;
-                                const int32_t ny = after->target.y + dy;
-                                if (grid_.inBounds(nx, ny) && grid_.getMaterial(nx, ny) == Material::OreVein) {
-                                    nearOreVein = true;
-                                    break;
+                } else {
+                    int32_t extracted = 0;
+                    if (grid_.digTile(after->target.x, after->target.y, &extracted)) {
+                        // Leave dug dirt unclaimed (Neutral) so Delver must Haul then Claim.
+                        grid_.revealRadius(after->target.x, after->target.y, 3);
+                        economy_.add(ResourceType::Stone, 15 * kMilliScale);
+                        if (extracted > 0) {
+                            economy_.add(ResourceType::Ore, static_cast<FixedMilli>(extracted) * kMilliScale);
+                        }
+                        // Deterministic Gold seepage dropped onto the floor (boosted near OreVein).
+                        bool nearOreVein = (extracted > 0);
+                        if (!nearOreVein) {
+                            for (int32_t dy = -3; dy <= 3 && !nearOreVein; ++dy) {
+                                for (int32_t dx = -3; dx <= 3; ++dx) {
+                                    const int32_t nx = after->target.x + dx;
+                                    const int32_t ny = after->target.y + dy;
+                                    if (grid_.inBounds(nx, ny) && grid_.getMaterial(nx, ny) == Material::OreVein) {
+                                        nearOreVein = true;
+                                        break;
+                                    }
                                 }
                             }
                         }
+                        const int32_t seepageGold = nearOreVein
+                            ? lootRng_.rangeInt(25, 65)
+                            : lootRng_.rangeInt(5, 20);
+                        floorGold_[after->target] += seepageGold;
+                        scheduler_.enqueue(JobKind::Haul, FactionId::Player, kHaulPriority, after->target, 0, 250);
+                        scheduler_.enqueue(JobKind::Claim, FactionId::Player, kClaimPriority, after->target, 0, kClaimRequiredWork);
+                        creature.grantXp(25, true);
+                        ++objectives_.tilesExcavatedOrClaimed;
                     }
-                    const int32_t seepageGold = nearOreVein
-                        ? lootRng_.rangeInt(25, 65)
-                        : lootRng_.rangeInt(5, 20);
-                    floorGold_[after->target] += seepageGold;
-                    scheduler_.enqueue(JobKind::Haul, FactionId::Player, kHaulPriority, after->target, 0, 250);
-                    scheduler_.enqueue(JobKind::Claim, FactionId::Player, kClaimPriority, after->target, 0, kClaimRequiredWork);
-                    creature.grantXp(25, true);
-                    ++objectives_.tilesExcavatedOrClaimed;
                 }
             } else if (after->kind == JobKind::Haul) {
                 auto it = floorGold_.find(after->target);
@@ -1018,7 +1186,50 @@ void CampaignSim::tickEncounters() {
 }
 
 void CampaignSim::tickCombat(float dt) {
-    if (activeRaiders_.empty()) {
+    // 0. Trigger placed traps against BOTH spatialEnemies_ and activeRaiders_
+    for (auto& [tcoord, trap] : traps_) {
+        if (trap.cooldownSec > 0.0f) {
+            trap.cooldownSec = std::max(0.0f, trap.cooldownSec - dt);
+            continue;
+        }
+        if (trap.charges <= 0) continue;
+        bool triggered = false;
+        for (auto& enemy : spatialEnemies_) {
+            if (enemy.hp <= 0) continue;
+            if (std::abs(enemy.tile.x - tcoord.x) <= 1 && std::abs(enemy.tile.y - tcoord.y) <= 1) {
+                enemy.hp = std::max(0, enemy.hp - trap.damage);
+                --trap.charges;
+                trap.cooldownSec = 2.5f;
+                emitAttackAlert(AttackAlertKind::DungeonUnderAttack, tcoord, "YOUR DUNGEON IS UNDER ATTACK!");
+                triggered = true;
+                break;
+            }
+        }
+        if (!triggered) {
+            for (auto& r : activeRaiders_) {
+                if (r.hp <= 0) continue;
+                if (std::abs(r.tile.x - tcoord.x) <= 1 && std::abs(r.tile.y - tcoord.y) <= 1) {
+                    r.hp = std::max(0, r.hp - trap.damage);
+                    --trap.charges;
+                    trap.cooldownSec = 2.5f;
+                    emitAttackAlert(AttackAlertKind::DungeonUnderAttack, tcoord, "YOUR DUNGEON IS UNDER ATTACK!");
+                    break;
+                }
+            }
+        }
+    }
+
+    // Remove dead raiders/enemies killed by traps
+    activeRaiders_.erase(
+        std::remove_if(activeRaiders_.begin(), activeRaiders_.end(),
+                       [](const ActiveRaider& r) { return r.hp <= 0; }),
+        activeRaiders_.end());
+    spatialEnemies_.erase(
+        std::remove_if(spatialEnemies_.begin(), spatialEnemies_.end(),
+                       [](const SpatialEnemy& e) { return e.hp <= 0; }),
+        spatialEnemies_.end());
+
+    if (activeRaiders_.empty() && spatialEnemies_.empty()) {
         if (waveActive_) {
             waveActive_ = false;
             ++objectives_.raidWavesRepelled;
@@ -1026,55 +1237,209 @@ void CampaignSim::tickCombat(float dt) {
         return;
     }
 
-    // 1. Alive player defenders strike frontmost raider once per simulated second (20 ticks).
-    if (tickCount_ % 20 == 0) {
-        for (auto& [eid, creature] : creatures_) {
-            if (eid == heldCrew_ || !creature.isAlive() || creature.hasLeft() || creature.owner() != FactionId::Player) continue;
-            if (activeRaiders_.empty()) break;
-            const int32_t dmg = std::max(1, creature.stats().combat);
-            ActiveRaider& target = activeRaiders_.front();
-            target.hp -= dmg;
-            if (target.hp <= 0) {
-                creature.grantXp(30, true);
-                activeRaiders_.erase(activeRaiders_.begin());
+    auto playerCanTraverse = [this](TileCoord t) -> bool {
+        return pathfinder_.isWalkable(t.x, t.y) && !isDoorBlockingFor(t, FactionId::Player);
+    };
+    auto waterAwareCost = [this](TileCoord t) -> int32_t {
+        return (grid_.getMaterial(t.x, t.y) == Material::WaterSeep) ? 2 : 1;
+    };
+    auto hostileBreachCost = [this](TileCoord t) -> int32_t {
+        if (!grid_.inBounds(t.x, t.y)) return 0;
+        const CellState* cell = grid_.getCell(t.x, t.y);
+        if (!cell) return 0;
+        if (cell->material == Material::Bedrock || cell->material == Material::SolidRock || cell->material == Material::Lava) {
+            return 0;
+        }
+        if (isDoorBlockingFor(t, FactionId::Nether)) {
+            const DoorInstance* d = doorAt(t);
+            return 15 + (d ? d->hp / 40 : 12);
+        }
+        if (pathfinder_.isWalkable(t.x, t.y)) {
+            return (cell->material == Material::WaterSeep) ? 2 : 1;
+        }
+        return 35 + std::max(1, cell->wallHp / 30);
+    };
+
+    // 1. Alive player defenders rally toward frontmost raider or threatening spatial enemy and strike within reach
+    TileCoord combatTargetTile{0, 0};
+    bool hasCombatTarget = false;
+    bool targetIsRaider = false;
+    if (!activeRaiders_.empty()) {
+        combatTargetTile = activeRaiders_.front().tile;
+        hasCombatTarget = true;
+        targetIsRaider = true;
+    } else if (!spatialEnemies_.empty()) {
+        int32_t bestD = std::numeric_limits<int32_t>::max();
+        for (const auto& se : spatialEnemies_) {
+            if (se.hp <= 0) continue;
+            const int32_t d = std::abs(se.tile.x - genReport_.heartCoord.x) + std::abs(se.tile.y - genReport_.heartCoord.y);
+            if (d <= 24 && d < bestD) {
+                bestD = d;
+                combatTargetTile = se.tile;
+                hasCombatTarget = true;
             }
         }
     }
 
-    // 2. Remaining raiders attack frontmost alive defender, or the Dungeon Heart if undefended.
-    for (auto& r : activeRaiders_) {
-        r.attackCooldownSec -= static_cast<double>(dt);
-        if (r.attackCooldownSec > 0.0) continue;
-        r.attackCooldownSec = 1.0;
-
-        Creature* defender = nullptr;
+    if (hasCombatTarget) {
         for (auto& [eid, creature] : creatures_) {
-            if (eid != heldCrew_ && creature.isAlive() && !creature.hasLeft() && creature.owner() == FactionId::Player) {
-                defender = &creature;
+            if (eid == heldCrew_ || eid == controlledCrew_ || !creature.isAlive() || creature.hasLeft() || creature.owner() != FactionId::Player) continue;
+            TileCoord pos = workerTilePosition(eid);
+            const int32_t dist = std::abs(pos.x - combatTargetTile.x) + std::abs(pos.y - combatTargetTile.y);
+            const int32_t reach = (creature.species() == SpeciesId::CinderArbalest ||
+                                   creature.species() == SpeciesId::GlyphScribe ||
+                                   creature.species() == SpeciesId::OmenSeer ||
+                                   creature.species() == SpeciesId::VeilWeaver) ? 4 : 2;
+            if (dist > reach) {
+                const bool inWater = (grid_.getMaterial(pos.x, pos.y) == Material::WaterSeep);
+                float& mAccum = workerMoveAccum_[eid];
+                mAccum += dt * (3.5f * (inWater ? 0.5f : 1.0f));
+                if (mAccum >= 1.0f) {
+                    const auto path = pathfinder_.findPathFiltered(pos, combatTargetTile, playerCanTraverse, waterAwareCost);
+                    if (path.size() >= 2) {
+                        workerTilePositions_[eid] = path[1];
+                    }
+                    mAccum -= 1.0f;
+                }
+            }
+        }
+    }
+
+    if (tickCount_ % 20 == 0 && hasCombatTarget) {
+        for (auto& [eid, creature] : creatures_) {
+            if (eid == heldCrew_ || !creature.isAlive() || creature.hasLeft() || creature.owner() != FactionId::Player) continue;
+            const TileCoord pos = workerTilePosition(eid);
+            const int32_t reach = (creature.species() == SpeciesId::CinderArbalest ||
+                                   creature.species() == SpeciesId::GlyphScribe ||
+                                   creature.species() == SpeciesId::OmenSeer ||
+                                   creature.species() == SpeciesId::VeilWeaver) ? 4 : 2;
+            const int32_t dmg = std::max(1, creature.stats().combat);
+            if (targetIsRaider) {
+                if (activeRaiders_.empty()) break;
+                ActiveRaider& target = activeRaiders_.front();
+                if (std::abs(pos.x - target.tile.x) + std::abs(pos.y - target.tile.y) <= reach) {
+                    target.hp -= dmg;
+                    if (target.hp <= 0) {
+                        creature.grantXp(30, true);
+                        activeRaiders_.erase(activeRaiders_.begin());
+                    }
+                }
+            } else {
+                for (auto it = spatialEnemies_.begin(); it != spatialEnemies_.end(); ++it) {
+                    if (it->hp > 0 && std::abs(pos.x - it->tile.x) + std::abs(pos.y - it->tile.y) <= reach) {
+                        it->hp -= dmg;
+                        if (it->hp <= 0) {
+                            creature.grantXp(30, true);
+                            spatialEnemies_.erase(it);
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    // 2. Hostile movement, door/wall breaching, and combat (ActiveRaiders + SpatialEnemies)
+    auto stepHostile = [&](TileCoord& tile, float& moveAccum, double& atkCd, int32_t attack) {
+        atkCd = std::max(0.0, atkCd - static_cast<double>(dt));
+
+        // Find nearest alive Player defender
+        Creature* nearestDef = nullptr;
+        TileCoord defTile = genReport_.heartCoord;
+        int32_t bestDefDist = std::numeric_limits<int32_t>::max();
+        for (auto& [eid, creature] : creatures_) {
+            if (eid == heldCrew_ || !creature.isAlive() || creature.hasLeft() || creature.owner() != FactionId::Player) continue;
+            const TileCoord cPos = workerTilePosition(eid);
+            const int32_t d = std::abs(cPos.x - tile.x) + std::abs(cPos.y - tile.y);
+            if (d < bestDefDist) {
+                bestDefDist = d;
+                nearestDef = &creature;
+                defTile = cPos;
+            }
+        }
+
+        const TileCoord goal = (nearestDef && bestDefDist <= 10) ? defTile : genReport_.heartCoord;
+        const int32_t goalDist = std::abs(tile.x - goal.x) + std::abs(tile.y - goal.y);
+
+        if (nearestDef && bestDefDist <= 2) {
+            if (atkCd <= 0.0) {
+                atkCd = 1.0;
+                nearestDef->takeDamage(attack);
+                emitAttackAlert(AttackAlertKind::UnitsUnderAttack, tile, "YOUR CREATURES ARE UNDER ATTACK!");
+                if (!nearestDef->isAlive()) {
+                    const EntityId deadId = nearestDef->id();
+                    const JobId activeJid = scheduler_.activeJobForWorker(deadId);
+                    const JobRecord* activeJob = scheduler_.getJob(activeJid);
+                    const TileCoord dropHint = (activeJob && pathfinder_.isWalkable(activeJob->target.x, activeJob->target.y))
+                        ? activeJob->target
+                        : genReport_.heartCoord;
+                    if (activeJob && activeJob->kind == JobKind::Deposit) {
+                        scheduler_.cancelJob(activeJid);
+                    } else {
+                        scheduler_.releaseWorker(deadId);
+                    }
+                    dropCarriedGold(deadId, dropHint);
+                    workerWorkAccum_.erase(deadId);
+                    workerMoveAccum_.erase(deadId);
+                    creatureFoodAccumMilli_.erase(deadId);
+                }
+            }
+            return;
+        }
+
+        if (goal == genReport_.heartCoord && goalDist <= 2) {
+            if (atkCd <= 0.0) {
+                atkCd = 1.0;
+                dungeonHeartHP_ = std::max(0, dungeonHeartHP_ - attack);
+                emitAttackAlert(AttackAlertKind::HeartUnderAttack, genReport_.heartCoord, "YOUR DUNGEON HEART IS UNDER ATTACK!");
+            }
+            return;
+        }
+
+        const auto path = pathfinder_.findBreachPath(tile, goal, hostileBreachCost);
+        if (path.size() >= 2) {
+            const TileCoord nextTile = path[1];
+            if (isDoorBlockingFor(nextTile, FactionId::Nether)) {
+                if (atkCd <= 0.0) {
+                    atkCd = 1.0;
+                    damageDoor(nextTile, attack);
+                }
+                return;
+            }
+            if (!pathfinder_.isWalkable(nextTile.x, nextTile.y)) {
+                if (atkCd <= 0.0) {
+                    atkCd = 1.0;
+                    damageWallAt(nextTile, attack);
+                }
+                return;
+            }
+            const bool inWater = (grid_.getMaterial(tile.x, tile.y) == Material::WaterSeep);
+            moveAccum += dt * (2.8f * (inWater ? 0.5f : 1.0f));
+            if (moveAccum >= 1.0f) {
+                tile = nextTile;
+                moveAccum -= 1.0f;
+            }
+        }
+    };
+
+    for (auto& r : activeRaiders_) {
+        stepHostile(r.tile, r.moveAccum, r.attackCooldownSec, r.attack);
+        if (dungeonHeartHP_ <= 0) break;
+    }
+    const int32_t aggroRadius = 8 + std::min(6, currentMission_ / 15);
+    for (auto& se : spatialEnemies_) {
+        if (dungeonHeartHP_ <= 0) break;
+        bool aggroed = false;
+        for (const auto& [eid, creature] : creatures_) {
+            if (eid == heldCrew_ || !creature.isAlive() || creature.hasLeft() || creature.owner() != FactionId::Player) continue;
+            const TileCoord cPos = workerTilePosition(eid);
+            if (std::abs(se.tile.x - cPos.x) + std::abs(se.tile.y - cPos.y) <= aggroRadius) {
+                aggroed = true;
                 break;
             }
         }
-        if (defender) {
-            defender->takeDamage(r.attack);
-            if (!defender->isAlive()) {
-                const EntityId deadId = defender->id();
-                const JobId activeJid = scheduler_.activeJobForWorker(deadId);
-                const JobRecord* activeJob = scheduler_.getJob(activeJid);
-                const TileCoord dropHint = (activeJob && pathfinder_.isWalkable(activeJob->target.x, activeJob->target.y))
-                    ? activeJob->target
-                    : genReport_.heartCoord;
-                if (activeJob && activeJob->kind == JobKind::Deposit) {
-                    scheduler_.cancelJob(activeJid);
-                } else {
-                    scheduler_.releaseWorker(deadId);
-                }
-                dropCarriedGold(deadId, dropHint);
-                workerWorkAccum_.erase(deadId);
-                creatureFoodAccumMilli_.erase(deadId);
-            }
-        } else {
-            dungeonHeartHP_ = std::max(0, dungeonHeartHP_ - r.attack);
-            if (dungeonHeartHP_ <= 0) break;
+        if (aggroed) {
+            stepHostile(se.tile, se.moveAccum, se.attackCooldownSec, se.attack);
         }
     }
 
@@ -1163,6 +1528,65 @@ void CampaignSim::configureBossEncounter(int32_t missionNumber, const std::strin
     bossEncounter_.hp = bossEncounter_.maxHp;
     bossEncounter_.maxPhases = std::max(1, maxPhases);
     bossEncounter_.disengageDurationSec = std::max(1.0f, disengageSec);
+    bossEncounter_.bossTile = {
+        (arenaMin.x + arenaMax.x) / 2,
+        (arenaMin.y + arenaMax.y) / 2
+    };
+    bossEncounter_.arenaNodes.clear();
+    bossEncounter_.expectedOrderIndex = 0;
+
+    auto addNode = [&](BossArenaNodeKind kind, TileCoord tile, int32_t hp, int32_t orderIdx) {
+        BossArenaNode n;
+        n.id = nextDefenseId_++;
+        n.kind = kind;
+        n.tile.x = std::clamp(tile.x, arenaMin.x, arenaMax.x);
+        n.tile.y = std::clamp(tile.y, arenaMin.y, arenaMax.y);
+        n.hp = hp;
+        n.maxHp = hp;
+        n.active = true;
+        n.orderIndex = orderIdx;
+        bossEncounter_.arenaNodes.push_back(n);
+    };
+
+    const int32_t cx = bossEncounter_.bossTile.x;
+    const int32_t cy = bossEncounter_.bossTile.y;
+    if (missionNumber == 10 || bossId == "boss_bellback") {
+        addNode(BossArenaNodeKind::Counterweight, {cx, cy - 2}, 100, 0);
+    } else if (missionNumber == 20 || bossId == "boss_root_widow") {
+        addNode(BossArenaNodeKind::FeedingRoot, {arenaMin.x + 1, cy}, 120, 0);
+        addNode(BossArenaNodeKind::FeedingRoot, {arenaMax.x - 1, cy}, 120, 1);
+        addNode(BossArenaNodeKind::FeedingRoot, {cx, arenaMin.y + 1}, 120, 2);
+    } else if (missionNumber == 30 || bossId == "boss_cinder_grazer") {
+        addNode(BossArenaNodeKind::CoolingSluice, {arenaMin.x + 1, cy - 1}, 100, 0);
+        addNode(BossArenaNodeKind::CoolingSluice, {arenaMax.x - 1, cy + 1}, 100, 1);
+    } else if (missionNumber == 40 || bossId == "boss_choir_of_teeth") {
+        addNode(BossArenaNodeKind::VocalPerch, {arenaMin.x + 1, arenaMin.y + 1}, 100, 0);
+        addNode(BossArenaNodeKind::VocalPerch, {arenaMax.x - 1, arenaMin.y + 1}, 100, 1);
+        addNode(BossArenaNodeKind::VocalPerch, {cx, arenaMax.y - 1}, 100, 2);
+    } else if (missionNumber == 50 || bossId == "boss_salt_regent") {
+        addNode(BossArenaNodeKind::FloodBasin, {cx - 2, cy}, 100, 0);
+        addNode(BossArenaNodeKind::FloodBasin, {cx + 2, cy}, 100, 1);
+    } else if (missionNumber == 60 || bossId == "boss_lantern_maw") {
+        addNode(BossArenaNodeKind::MotionLure, {cx - 2, cy - 1}, 100, 0);
+        addNode(BossArenaNodeKind::MotionLure, {cx + 2, cy}, 100, 1); // Reactive lure
+        addNode(BossArenaNodeKind::MotionLure, {cx, cy + 2}, 100, 2);
+    } else if (missionNumber == 70 || bossId == "boss_ossuary_engine") {
+        addNode(BossArenaNodeKind::DebrisPile, {cx - 2, cy + 1}, 100, 0);
+        addNode(BossArenaNodeKind::DebrisPile, {cx + 2, cy - 1}, 100, 1);
+        addNode(BossArenaNodeKind::DebrisPile, {cx, cy - 2}, 100, 2);
+    } else if (missionNumber == 80 || bossId == "boss_crown_of_moths") {
+        addNode(BossArenaNodeKind::ArenaBrazier, {cx - 2, cy}, 100, 0);
+        addNode(BossArenaNodeKind::ArenaBrazier, {cx, cy - 2}, 100, 1);
+        addNode(BossArenaNodeKind::ArenaBrazier, {cx + 2, cy}, 100, 2);
+    } else if (missionNumber == 90 || bossId == "boss_undertow_saint") {
+        addNode(BossArenaNodeKind::SluiceValve, {arenaMin.x + 1, cy}, 100, 0);
+        addNode(BossArenaNodeKind::SluiceValve, {arenaMax.x - 1, cy}, 100, 1);
+    } else if (missionNumber == 100 || bossId == "boss_hollow_sovereign") {
+        addNode(BossArenaNodeKind::SovereignPylon, {arenaMin.x + 1, arenaMin.y + 1}, 120, 0);
+        addNode(BossArenaNodeKind::SovereignPylon, {arenaMax.x - 1, arenaMin.y + 1}, 120, 1);
+        addNode(BossArenaNodeKind::SovereignPylon, {arenaMin.x + 1, arenaMax.y - 1}, 120, 2);
+        addNode(BossArenaNodeKind::SovereignPylon, {arenaMax.x - 1, arenaMax.y - 1}, 120, 3);
+    }
 }
 
 bool CampaignSim::engageBoss(TileCoord attackerTile) {
@@ -1220,6 +1644,144 @@ bool CampaignSim::revealNextBossHint() {
     if (bossEncounter_.missionNumber <= 0 || bossEncounter_.revealedHintLevel >= 3) return false;
     ++bossEncounter_.revealedHintLevel;
     return true;
+}
+
+bool CampaignSim::interactBossArenaNode(uint64_t nodeId, TileCoord actorTile) {
+    if (bossEncounter_.missionNumber <= 0 || bossEncounter_.state == BossEncounterState::Defeated) return false;
+    if (actorTile.x < bossEncounter_.arenaMin.x || actorTile.x > bossEncounter_.arenaMax.x ||
+        actorTile.y < bossEncounter_.arenaMin.y || actorTile.y > bossEncounter_.arenaMax.y) {
+        return false;
+    }
+
+    BossArenaNode* target = nullptr;
+    for (auto& n : bossEncounter_.arenaNodes) {
+        if (n.id == nodeId && n.active) {
+            target = &n;
+            break;
+        }
+    }
+    if (!target) return false;
+
+    if (bossEncounter_.state == BossEncounterState::Idle) {
+        engageBoss(actorTile);
+    }
+
+    switch (target->kind) {
+        case BossArenaNodeKind::Counterweight:
+            target->active = false;
+            return triggerBossOpening(0.50f, 10.0f);
+
+        case BossArenaNodeKind::FeedingRoot:
+        case BossArenaNodeKind::DebrisPile:
+        case BossArenaNodeKind::SluiceValve:
+        case BossArenaNodeKind::FloodBasin: {
+            target->active = false;
+            if (target->kind == BossArenaNodeKind::FloodBasin && grid_.inBounds(target->tile.x, target->tile.y)) {
+                grid_.setMaterial(target->tile.x, target->tile.y, Material::Empty);
+            }
+            bool anyActive = false;
+            for (const auto& n : bossEncounter_.arenaNodes) {
+                if (n.active) { anyActive = true; break; }
+            }
+            if (!anyActive) {
+                return triggerBossOpening(0.25f, 12.0f);
+            }
+            return true;
+        }
+
+        case BossArenaNodeKind::CoolingSluice:
+            target->active = false;
+            bossEncounter_.telegraphing = false;
+            return triggerBossOpening(0.30f, 10.0f);
+
+        case BossArenaNodeKind::VocalPerch:
+        case BossArenaNodeKind::ArenaBrazier:
+            if (target->orderIndex == bossEncounter_.expectedOrderIndex) {
+                target->active = false;
+                ++bossEncounter_.expectedOrderIndex;
+                bool anyActive = false;
+                for (const auto& n : bossEncounter_.arenaNodes) {
+                    if (n.active) { anyActive = true; break; }
+                }
+                if (!anyActive) {
+                    return triggerBossOpening(0.25f, 11.0f);
+                }
+                return true;
+            }
+            return false;
+
+        case BossArenaNodeKind::MotionLure:
+            if (target->orderIndex == 1) {
+                target->active = false;
+                bossEncounter_.bossTile = target->tile;
+                return triggerBossOpening(0.25f, 10.0f);
+            }
+            return false;
+
+        case BossArenaNodeKind::SovereignPylon:
+            if (target->orderIndex == bossEncounter_.expectedOrderIndex) {
+                target->active = false;
+                ++bossEncounter_.expectedOrderIndex;
+                return triggerBossOpening(0.20f, 10.0f);
+            }
+            return false;
+    }
+    return false;
+}
+
+void CampaignSim::tickBossEncounter(float dt) {
+    if (bossEncounter_.missionNumber <= 0 || bossEncounter_.state == BossEncounterState::Defeated) {
+        return;
+    }
+
+    if (bossEncounter_.state == BossEncounterState::Vulnerable) {
+        bossEncounter_.vulnerabilityTimerSec -= dt;
+        if (bossEncounter_.vulnerabilityTimerSec <= 0.0f) {
+            bossEncounter_.vulnerabilityTimerSec = 0.0f;
+            bossEncounter_.state = BossEncounterState::Engaged;
+        }
+    } else if (bossEncounter_.state == BossEncounterState::Disengaging) {
+        bossEncounter_.disengageTimerSec -= dt;
+        if (bossEncounter_.disengageTimerSec <= 0.0f) {
+            bossEncounter_.disengageTimerSec = 0.0f;
+            bossEncounter_.hp = bossEncounter_.maxHp;
+            bossEncounter_.phase = 1;
+            bossEncounter_.state = BossEncounterState::Idle;
+            bossEncounter_.expectedOrderIndex = 0;
+            for (auto& n : bossEncounter_.arenaNodes) {
+                n.active = true;
+                n.hp = n.maxHp;
+            }
+        }
+        return;
+    }
+
+    if (bossEncounter_.state != BossEncounterState::Engaged) {
+        return;
+    }
+
+    // Root Widow / Ossuary Engine passive regen while FeedingRoot / DebrisPile nodes remain active
+    if (tickCount_ % 20 == 0) {
+        for (const auto& n : bossEncounter_.arenaNodes) {
+            if (n.active && (n.kind == BossArenaNodeKind::FeedingRoot || n.kind == BossArenaNodeKind::DebrisPile)) {
+                bossEncounter_.hp = std::min(bossEncounter_.maxHp, bossEncounter_.hp + 15);
+                break;
+            }
+        }
+    }
+
+    // Boss movement & telegraph/attack inside arena
+    bossEncounter_.attackCooldownSec = std::max(0.0f, bossEncounter_.attackCooldownSec - dt);
+    if (bossEncounter_.telegraphing) {
+        bossEncounter_.telegraphTimerSec -= dt;
+        if (bossEncounter_.telegraphTimerSec <= 0.0f) {
+            bossEncounter_.telegraphing = false;
+            bossEncounter_.attackCooldownSec = 2.5f;
+        }
+    } else if (bossEncounter_.attackCooldownSec <= 0.0f) {
+        bossEncounter_.telegraphing = true;
+        bossEncounter_.telegraphTimerSec = 1.5f;
+    }
 }
 
 bool CampaignSim::trainCreatureInRoom(EntityId creatureId, RoomId roomId) {
@@ -1287,15 +1849,19 @@ bool CampaignSim::isJobReachable(const JobRecord& job) const {
         return false;
     }
 
+    auto playerCanTraverse = [this](TileCoord t) -> bool {
+        return pathfinder_.isWalkable(t.x, t.y) && !isDoorBlockingFor(t, FactionId::Player);
+    };
+
     if (pathfinder_.isWalkable(job.target.x, job.target.y)) {
-        return pathfinder_.isReachable(origin, job.target);
+        return playerCanTraverse(job.target) && pathfinder_.isReachableFiltered(origin, job.target, playerCanTraverse);
     }
 
     static constexpr int32_t kDx[4] = {1, -1, 0, 0};
     static constexpr int32_t kDy[4] = {0, 0, 1, -1};
     for (int i = 0; i < 4; ++i) {
         const TileCoord nb{job.target.x + kDx[i], job.target.y + kDy[i]};
-        if (pathfinder_.isWalkable(nb.x, nb.y) && pathfinder_.isReachable(origin, nb)) {
+        if (playerCanTraverse(nb) && pathfinder_.isReachableFiltered(origin, nb, playerCanTraverse)) {
             return true;
         }
     }
@@ -1345,6 +1911,23 @@ SaveBlob CampaignSim::saveSnapshot() const {
     meta.nextSpawnQueueId = nextSpawnQueueId_;
     meta.spawnQueue = spawnQueue_;
     meta.workerCarryGold = workerCarryGold_;
+
+    meta.craftedDoors = craftedDoors_;
+    meta.craftedTraps = craftedTraps_;
+    meta.nextDefenseId = nextDefenseId_;
+    meta.doors = doors_;
+    meta.traps = traps_;
+    meta.enemyPortals = enemyPortals_;
+    meta.nextPortalId = nextPortalId_;
+    meta.spatialEnemies = spatialEnemies_;
+    meta.nextSpatialEnemyId = nextSpatialEnemyId_;
+    meta.workerTilePositions = workerTilePositions_;
+    meta.currentMission = currentMission_;
+    meta.currentBiome = currentBiome_;
+    meta.dungeonGateCoord = dungeonGateCoord_;
+    meta.dungeonGateClaimed = dungeonGateClaimed_;
+    meta.delverSpeedUpgrade = delverSpeedUpgrade_;
+    meta.bossEncounter = bossEncounter_;
 
     return SaveSerializer::serializeSnapshot(
         config_.seed, simTimeSeconds_, grid_, economy_, rooms_,
@@ -1409,6 +1992,41 @@ bool CampaignSim::loadSnapshot(const SaveBlob& blob) {
     spawnQueue_ = std::move(metaOut.spawnQueue);
     nextSpawnQueueId_ = (metaOut.nextSpawnQueueId == 0) ? 1 : metaOut.nextSpawnQueueId;
     workerCarryGold_ = std::move(metaOut.workerCarryGold);
+    if (blob.version >= 5) {
+        craftedDoors_ = metaOut.craftedDoors;
+        craftedTraps_ = std::move(metaOut.craftedTraps);
+        nextDefenseId_ = (metaOut.nextDefenseId == 0) ? 1 : metaOut.nextDefenseId;
+        doors_ = std::move(metaOut.doors);
+        traps_ = std::move(metaOut.traps);
+        enemyPortals_ = std::move(metaOut.enemyPortals);
+        nextPortalId_ = (metaOut.nextPortalId == 0) ? 1 : metaOut.nextPortalId;
+        spatialEnemies_ = std::move(metaOut.spatialEnemies);
+        nextSpatialEnemyId_ = (metaOut.nextSpatialEnemyId == 0) ? 1 : metaOut.nextSpatialEnemyId;
+        workerTilePositions_ = std::move(metaOut.workerTilePositions);
+        currentMission_ = std::clamp(metaOut.currentMission, 1, 100);
+        currentBiome_ = metaOut.currentBiome;
+        dungeonGateCoord_ = metaOut.dungeonGateCoord;
+        dungeonGateClaimed_ = metaOut.dungeonGateClaimed;
+        delverSpeedUpgrade_ = std::move(metaOut.delverSpeedUpgrade);
+        bossEncounter_ = std::move(metaOut.bossEncounter);
+    } else {
+        craftedDoors_ = 0;
+        craftedTraps_.clear();
+        nextDefenseId_ = 1;
+        doors_.clear();
+        traps_.clear();
+        enemyPortals_.clear();
+        nextPortalId_ = 1;
+        spatialEnemies_.clear();
+        nextSpatialEnemyId_ = 1;
+        workerTilePositions_.clear();
+        for (const auto& [eid, c] : creatures_) {
+            (void)c;
+            workerTilePositions_[eid] = genReport_.heartCoord;
+        }
+    }
+    pendingAttackAlerts_.clear();
+    lastAttackAlertSec_.clear();
     recentlyEmergedIds_.clear();
     creatureFoodAccumMilli_.clear();
     if (blob.version >= 4) {
@@ -1420,6 +2038,9 @@ bool CampaignSim::loadSnapshot(const SaveBlob& blob) {
     visualDirtyChunks_.clear();
     visualFullRebuild_ = true;
     workerWorkAccum_.clear();
+    workerMoveAccum_.clear();
+    workerWanderTargets_.clear();
+    workerWanderPauseSec_.clear();
     return verifyInvariants();
 }
 
@@ -1444,6 +2065,177 @@ bool CampaignSim::verifyInvariants() const {
 
 namespace devil::core {
 
+bool CampaignSim::hasWorkshop(FactionId owner) const noexcept {
+    for (const auto& [rid, room] : rooms_.allRooms()) {
+        (void)rid;
+        if (room.owner == owner && room.type == RoomType::Forge && !room.cells.empty()) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool CampaignSim::craftDoor(FactionId owner) {
+    if (!hasWorkshop(owner)) return false;
+    if (economy_.getBalance(ResourceType::Gold) < 100 * kMilliScale) return false;
+    if (economy_.getBalance(ResourceType::Ore) < 40 * kMilliScale) return false;
+    economy_.spend(ResourceType::Gold, 100 * kMilliScale);
+    economy_.spend(ResourceType::Ore, 40 * kMilliScale);
+    ++craftedDoors_;
+    return true;
+}
+
+bool CampaignSim::craftTrap(TrapKind kind, FactionId owner) {
+    if (kind == TrapKind::None || !hasWorkshop(owner)) return false;
+    if (economy_.getBalance(ResourceType::Gold) < 80 * kMilliScale) return false;
+    if (economy_.getBalance(ResourceType::Ore) < 30 * kMilliScale) return false;
+    economy_.spend(ResourceType::Gold, 80 * kMilliScale);
+    economy_.spend(ResourceType::Ore, 30 * kMilliScale);
+    craftedTraps_[kind] += 1;
+    return true;
+}
+
+int32_t CampaignSim::craftedTrapCount(TrapKind kind) const noexcept {
+    auto it = craftedTraps_.find(kind);
+    return (it != craftedTraps_.end()) ? it->second : 0;
+}
+
+bool CampaignSim::placeDoor(TileCoord coord, FactionId owner) {
+    if (!grid_.inBounds(coord.x, coord.y)) return false;
+    if (grid_.getOwner(coord.x, coord.y) != owner) return false;
+    if (grid_.getMaterial(coord.x, coord.y) != Material::Empty) return false;
+    if (doors_.contains(coord) || traps_.contains(coord)) return false;
+
+    if (craftedDoors_ > 0) {
+        --craftedDoors_;
+    } else if (!craftDoor(owner)) {
+        return false;
+    } else {
+        --craftedDoors_;
+    }
+
+    DoorInstance door;
+    door.id = nextDefenseId_++;
+    door.owner = owner;
+    door.tile = coord;
+    door.level = 1;
+    door.maxHp = doorMaxHpForLevel(1);
+    door.hp = door.maxHp;
+    door.locked = false;
+    doors_[coord] = door;
+    visualDirtyChunks_.insert({coord.x / kChunkSize, coord.y / kChunkSize});
+    return true;
+}
+
+bool CampaignSim::toggleDoorLock(TileCoord coord) {
+    auto it = doors_.find(coord);
+    if (it == doors_.end()) return false;
+    it->second.locked = !it->second.locked;
+    visualDirtyChunks_.insert({coord.x / kChunkSize, coord.y / kChunkSize});
+    return true;
+}
+
+bool CampaignSim::upgradeDoor(TileCoord coord) {
+    auto it = doors_.find(coord);
+    if (it == doors_.end() || it->second.level >= 10) return false;
+    const int64_t goldCost = static_cast<int64_t>(it->second.level) * 75 * kMilliScale;
+    if (!economy_.spend(ResourceType::Gold, goldCost)) return false;
+    ++it->second.level;
+    it->second.maxHp = doorMaxHpForLevel(it->second.level);
+    it->second.hp = it->second.maxHp;
+    visualDirtyChunks_.insert({coord.x / kChunkSize, coord.y / kChunkSize});
+    return true;
+}
+
+bool CampaignSim::damageDoor(TileCoord coord, int32_t damage) {
+    if (damage <= 0) return false;
+    auto it = doors_.find(coord);
+    if (it == doors_.end()) return false;
+    it->second.hp = std::max(0, it->second.hp - damage);
+    emitAttackAlert(AttackAlertKind::DoorsUnderAttack, coord, "YOUR DOORS ARE UNDER ATTACK!");
+    if (it->second.hp <= 0) {
+        doors_.erase(it);
+    }
+    visualDirtyChunks_.insert({coord.x / kChunkSize, coord.y / kChunkSize});
+    return true;
+}
+
+bool CampaignSim::isDoorBlockingFor(TileCoord coord, FactionId faction) const noexcept {
+    auto it = doors_.find(coord);
+    if (it == doors_.end()) return false;
+    if (it->second.hp <= 0) return false;
+    // Enemies can NEVER pass an intact door until they knock it down; owner units pass unless locked.
+    if (faction != it->second.owner) return true;
+    return it->second.locked;
+}
+
+const DoorInstance* CampaignSim::doorAt(TileCoord coord) const noexcept {
+    auto it = doors_.find(coord);
+    return (it != doors_.end()) ? &it->second : nullptr;
+}
+
+bool CampaignSim::placeTrap(TrapKind kind, TileCoord coord, FactionId owner) {
+    if (kind == TrapKind::None || !grid_.inBounds(coord.x, coord.y)) return false;
+    if (grid_.getOwner(coord.x, coord.y) != owner) return false;
+    if (grid_.getMaterial(coord.x, coord.y) != Material::Empty) return false;
+    if (traps_.contains(coord) || doors_.contains(coord)) return false;
+
+    if (craftedTrapCount(kind) > 0) {
+        craftedTraps_[kind] -= 1;
+    } else if (!craftTrap(kind, owner)) {
+        return false;
+    } else {
+        craftedTraps_[kind] -= 1;
+    }
+
+    TrapInstance trap;
+    trap.id = nextDefenseId_++;
+    trap.kind = kind;
+    trap.owner = owner;
+    trap.tile = coord;
+    switch (kind) {
+        case TrapKind::Spike:   trap.damage = 55;  trap.charges = 4; break;
+        case TrapKind::Flame:   trap.damage = 75;  trap.charges = 3; break;
+        case TrapKind::Snare:   trap.damage = 25;  trap.charges = 5; break;
+        case TrapKind::Boulder: trap.damage = 140; trap.charges = 1; break;
+        default:                trap.damage = 40;  trap.charges = 3; break;
+    }
+    traps_[coord] = trap;
+    visualDirtyChunks_.insert({coord.x / kChunkSize, coord.y / kChunkSize});
+    return true;
+}
+
+const TrapInstance* CampaignSim::trapAt(TileCoord coord) const noexcept {
+    auto it = traps_.find(coord);
+    return (it != traps_.end()) ? &it->second : nullptr;
+}
+
+bool CampaignSim::damageWallAt(TileCoord coord, int32_t damage) {
+    bool destroyed = false;
+    if (!grid_.damageWallTile(coord.x, coord.y, damage, &destroyed)) return false;
+    emitAttackAlert(AttackAlertKind::WallsUnderAttack, coord, "YOUR WALLS ARE UNDER ATTACK!");
+    syncDirtyChunks();
+    return true;
+}
+
+void CampaignSim::emitAttackAlert(AttackAlertKind kind, TileCoord tile, const std::string& message) {
+    if (kind == AttackAlertKind::None) return;
+    constexpr double kAlertCooldownSec = 6.0;
+    if (auto it = lastAttackAlertSec_.find(kind); it != lastAttackAlertSec_.end()) {
+        if ((simTimeSeconds_ - it->second) < kAlertCooldownSec) {
+            return;
+        }
+    }
+    lastAttackAlertSec_[kind] = simTimeSeconds_;
+    pendingAttackAlerts_.push_back(AttackAlertEvent{kind, tile, message, simTimeSeconds_});
+}
+
+std::vector<AttackAlertEvent> CampaignSim::consumeAttackAlerts() {
+    std::vector<AttackAlertEvent> out;
+    out.swap(pendingAttackAlerts_);
+    return out;
+}
+
 void CampaignSim::startMission(int32_t missionNumber) {
     currentMission_ = std::clamp(missionNumber, 1, 100);
     if (currentMission_ <= 20) currentBiome_ = BiomeId::Deephold;
@@ -1452,21 +2244,43 @@ void CampaignSim::startMission(int32_t missionNumber) {
     else if (currentMission_ <= 80) currentBiome_ = BiomeId::SaltCatacombs;
     else currentBiome_ = BiomeId::HollowSanctum;
 
-    if (currentMission_ == 1) {
-        config_.width = 24;
-        config_.height = 24;
-    } else if (currentMission_ == 2) {
-        config_.width = 32;
-        config_.height = 84;
-    } else {
-        config_.width = std::min(128, 24 + (currentMission_ / 4) * 2);
-        config_.height = std::min(128, 24 + (currentMission_ / 3) * 2);
-    }
+    // Ensure >= 76x76 so 1-2 enemy portals at >= 30 tiles straight-line always fit cleanly
+    config_.width = std::min(128, 76 + (currentMission_ / 4) * 2);
+    config_.height = std::min(128, 76 + (currentMission_ / 3) * 2);
     config_.useGateWinCondition = true;
-    newCampaign(20261226ULL + static_cast<uint64_t>(currentMission_) * 997ULL);
+
+    const uint64_t missionSeed = 20261226ULL + static_cast<uint64_t>(currentMission_) * 997ULL;
+    newCampaign(missionSeed);
+    genReport_ = grid_.generateSeededForBiome(missionSeed, currentBiome_, currentMission_);
+    {
+        const TileCoord hc = genReport_.heartCoord;
+        std::vector<TileCoord> heartCells;
+        for (int32_t dy = -1; dy <= 1; ++dy) {
+            for (int32_t dx = -1; dx <= 1; ++dx) {
+                TileCoord c{hc.x + dx, hc.y + dy};
+                if (grid_.inBounds(c.x, c.y)) {
+                    grid_.setMaterial(c.x, c.y, Material::Empty);
+                    grid_.setOwner(c.x, c.y, FactionId::Player);
+                    heartCells.push_back(c);
+                }
+            }
+        }
+        rooms_.clear();
+        rooms_.paintTiles(RoomType::DungeonHeart, FactionId::Player, heartCells);
+    }
+    enemyPortals_.clear();
+    nextPortalId_ = 1;
+    for (const TileCoord& pt : grid_.placeEnemyPortals(genReport_.heartCoord, lootRng_, 2, 30)) {
+        EnemyPortal ep;
+        ep.id = nextPortalId_++;
+        ep.tile = pt;
+        ep.faction = FactionId::Nether;
+        enemyPortals_.push_back(ep);
+    }
+    pathfinder_.rebuildAll();
 
     const TileCoord h = genReport_.heartCoord;
-    const TileCoord gate{h.x, std::max(2, h.y - std::min(h.y - 2, 8 + currentMission_ / 2))};
+    const TileCoord gate{h.x, std::max(4, h.y - std::min(h.y - 4, 10 + currentMission_ / 3))};
     grid_.setMaterial(gate.x, gate.y, Material::Empty);
     setDungeonGate(gate);
 
@@ -1484,15 +2298,27 @@ void CampaignSim::startMission(int32_t missionNumber) {
 
     // Configure milestone boss on every 10th mission (10, 20, ..., 100)
     if (currentMission_ % 10 == 0) {
-        const int32_t tier = currentMission_ / 10;
-        const int32_t bossHp = 1200 + (tier - 1) * 750;
-        const int32_t phases = std::min(4, 1 + (tier / 3));
+        struct BossSpec { int32_t m; const char* id; int32_t hp; int32_t phases; float dis; };
+        static constexpr BossSpec kBosses[] = {
+            {10,  "boss_bellback",         1200, 1, 6.0f},
+            {20,  "boss_root_widow",       1800, 2, 6.0f},
+            {30,  "boss_cinder_grazer",    2400, 2, 6.0f},
+            {40,  "boss_choir_of_teeth",   2800, 2, 6.0f},
+            {50,  "boss_salt_regent",      3400, 2, 6.0f},
+            {60,  "boss_lantern_maw",      3900, 2, 6.0f},
+            {70,  "boss_ossuary_engine",   4500, 3, 6.0f},
+            {80,  "boss_crown_of_moths",   5000, 3, 6.0f},
+            {90,  "boss_undertow_saint",   5800, 3, 6.0f},
+            {100, "boss_hollow_sovereign", 8000, 4, 8.0f},
+        };
         const TileCoord aMin{std::max(1, gate.x - 6), std::max(1, gate.y - 4)};
         const TileCoord aMax{std::min(config_.width - 2, gate.x + 6), std::min(config_.height - 2, gate.y + 8)};
-        configureBossEncounter(
-            currentMission_,
-            "boss_mission_" + std::to_string(currentMission_),
-            aMin, aMax, bossHp, phases, 6.0f);
+        for (const auto& b : kBosses) {
+            if (b.m == currentMission_) {
+                configureBossEncounter(currentMission_, b.id, aMin, aMax, b.hp, b.phases, b.dis);
+                break;
+            }
+        }
     }
 }
 } // namespace devil::core

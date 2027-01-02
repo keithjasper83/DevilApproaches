@@ -164,6 +164,36 @@ AChunkVisualBuilder::AChunkVisualBuilder()
     SelectedRoomInstances->SetupAttachment(RootComponent);
     SelectedRoomInstances->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     SelectedRoomInstances->SetCastShadow(false);
+
+    WaterSurfaceInstances = CreateDefaultSubobject<UHierarchicalInstancedStaticMeshComponent>(TEXT("WaterSurfaceInstances"));
+    WaterSurfaceInstances->SetupAttachment(RootComponent);
+    WaterSurfaceInstances->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    WaterSurfaceInstances->SetCastShadow(false);
+
+    DoorInstances = CreateDefaultSubobject<UHierarchicalInstancedStaticMeshComponent>(TEXT("DoorInstances"));
+    DoorInstances->SetupAttachment(RootComponent);
+    DoorInstances->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    DoorInstances->SetCastShadow(true);
+
+    DoorLockedInstances = CreateDefaultSubobject<UHierarchicalInstancedStaticMeshComponent>(TEXT("DoorLockedInstances"));
+    DoorLockedInstances->SetupAttachment(RootComponent);
+    DoorLockedInstances->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    DoorLockedInstances->SetCastShadow(false);
+
+    TrapInstances = CreateDefaultSubobject<UHierarchicalInstancedStaticMeshComponent>(TEXT("TrapInstances"));
+    TrapInstances->SetupAttachment(RootComponent);
+    TrapInstances->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    TrapInstances->SetCastShadow(false);
+
+    EnemyPortalInstances = CreateDefaultSubobject<UHierarchicalInstancedStaticMeshComponent>(TEXT("EnemyPortalInstances"));
+    EnemyPortalInstances->SetupAttachment(RootComponent);
+    EnemyPortalInstances->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    EnemyPortalInstances->SetCastShadow(false);
+
+    BossNodeInstances = CreateDefaultSubobject<UHierarchicalInstancedStaticMeshComponent>(TEXT("BossNodeInstances"));
+    BossNodeInstances->SetupAttachment(RootComponent);
+    BossNodeInstances->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    BossNodeInstances->SetCastShadow(false);
 }
 
 void AChunkVisualBuilder::BeginPlay()
@@ -235,6 +265,12 @@ void AChunkVisualBuilder::EnsureCachedMaterials()
         QueuedJobInstances->SetStaticMesh(CachedCubeMesh);
         DragSelectInstances->SetStaticMesh(CachedCubeMesh);
         SelectedRoomInstances->SetStaticMesh(CachedCubeMesh);
+        WaterSurfaceInstances->SetStaticMesh(CachedCubeMesh);
+        DoorInstances->SetStaticMesh(CachedCubeMesh);
+        DoorLockedInstances->SetStaticMesh(CachedCubeMesh);
+        TrapInstances->SetStaticMesh(CachedCubeMesh);
+        EnemyPortalInstances->SetStaticMesh(CachedCubeMesh);
+        BossNodeInstances->SetStaticMesh(CachedCubeMesh);
     }
 
     if (CachedSphereMesh || CachedCubeMesh)
@@ -285,8 +321,15 @@ void AChunkVisualBuilder::EnsureCachedMaterials()
 
     if (HoverBaseMat)
     {
-        HoverMat     = CreateEmissiveDyn(this, HoverBaseMat, FLinearColor(1.00f, 0.74f, 0.20f), 0.65f, 0.20f, true);
-        HoverFaceMat = CreateEmissiveDyn(this, HoverBaseMat, FLinearColor(1.00f, 0.70f, 0.18f), 0.85f, 0.14f, true);
+        HoverMat        = CreateEmissiveDyn(this, HoverBaseMat, FLinearColor(1.00f, 0.74f, 0.20f), 0.65f, 0.20f, true);
+        HoverFaceMat    = CreateEmissiveDyn(this, HoverBaseMat, FLinearColor(1.00f, 0.70f, 0.18f), 0.85f, 0.14f, true);
+        WaterSurfaceMat = CreateEmissiveDyn(this, HoverBaseMat, FLinearColor(0.08f, 0.34f, 0.44f), 0.42f, 0.58f, true);
+    }
+
+    if (QueueTickBaseMat)
+    {
+        DoorLockedMat = CreateEmissiveDyn(this, QueueTickBaseMat, FLinearColor(0.95f, 0.14f, 0.10f), 2.20f);
+        TrapMat       = CreateEmissiveDyn(this, QueueTickBaseMat, FLinearColor(0.82f, 0.38f, 0.12f), 0.95f);
     }
 
     if (FloorGoldMat)    FloorGoldInstances->SetMaterial(0, FloorGoldMat);
@@ -295,6 +338,15 @@ void AChunkVisualBuilder::EnsureCachedMaterials()
     if (QueuedJobMat)    QueuedJobInstances->SetMaterial(0, QueuedJobMat);
     if (DragSelectMat)   DragSelectInstances->SetMaterial(0, DragSelectMat);
     if (SelectedRoomMat) SelectedRoomInstances->SetMaterial(0, SelectedRoomMat);
+    if (WaterSurfaceMat) WaterSurfaceInstances->SetMaterial(0, WaterSurfaceMat);
+    if (FortifiedTier3Mat ? FortifiedTier3Mat : WallFortifiedPBR)
+    {
+        DoorInstances->SetMaterial(0, FortifiedTier3Mat ? FortifiedTier3Mat : WallFortifiedPBR);
+    }
+    if (DoorLockedMat)   DoorLockedInstances->SetMaterial(0, DoorLockedMat);
+    if (TrapMat)         TrapInstances->SetMaterial(0, TrapMat);
+    if (DoorLockedMat)   EnemyPortalInstances->SetMaterial(0, DoorLockedMat);
+    if (HoverMat)        BossNodeInstances->SetMaterial(0, HoverMat);
 
     bMaterialsCached = true;
 }
@@ -617,6 +669,107 @@ void AChunkVisualBuilder::SyncFromSubsystem()
             }
         }
         UpdatePooledWallLanternLights(Focus);
+
+        // Sync shallow 6-inch (15 cm) translucent water surface over revealed WaterSeep tiles
+        if (WaterSurfaceInstances)
+        {
+            WaterSurfaceInstances->ClearInstances();
+            const float WaterXY = (TileCm / 100.0f) * 1.00f;
+            for (int32 wy = 0; wy < Grid.height(); ++wy)
+            {
+                for (int32 wx = 0; wx < Grid.width(); ++wx)
+                {
+                    if (Grid.getMaterial(wx, wy) == devil::core::Material::WaterSeep &&
+                        Grid.getVisibility(wx, wy) != devil::core::Visibility::Unexplored)
+                    {
+                        const FVector WPos((wx + 0.5f) * TileCm, (wy + 0.5f) * TileCm, 7.5f);
+                        WaterSurfaceInstances->AddInstance(FTransform(FRotator::ZeroRotator, WPos, FVector(WaterXY, WaterXY, 0.15f)));
+                    }
+                }
+            }
+        }
+    }
+
+    // Sync placed Doors (Lv 1..10, crimson lock bar when locked) & Workshop Traps
+    if (DoorInstances && DoorLockedInstances)
+    {
+        DoorInstances->ClearInstances();
+        DoorLockedInstances->ClearInstances();
+        for (const auto& [DCoord, Door] : Sim.doors())
+        {
+            const float CX = (DCoord.x + 0.5f) * TileCm;
+            const float CY = (DCoord.y + 0.5f) * TileCm;
+            const float LvRatio = FMath::Clamp(static_cast<float>(Door.level) / 10.0f, 0.1f, 1.0f);
+            const float DoorH = 1.65f + 0.45f * LvRatio;
+            const float DoorThick = 0.24f + 0.18f * LvRatio;
+            // Orient door across corridor walls if flanked N/S vs E/W; add side posts + lintel + level-scaled crossbar
+            const bool bFlankedEW = (Grid.getMaterial(DCoord.x - 1, DCoord.y) != devil::core::Material::Empty &&
+                                     Grid.getMaterial(DCoord.x + 1, DCoord.y) != devil::core::Material::Empty);
+            const FVector DoorScale = bFlankedEW
+                ? FVector(TileCm / 100.0f * 0.92f, DoorThick, DoorH)
+                : FVector(DoorThick, TileCm / 100.0f * 0.92f, DoorH);
+            DoorInstances->AddInstance(FTransform(FRotator::ZeroRotator, FVector(CX, CY, DoorH * 50.0f), DoorScale));
+            const float PostOffset = TileCm * 0.44f;
+            const FVector PostA = bFlankedEW ? FVector(CX - PostOffset, CY, 110.0f) : FVector(CX, CY - PostOffset, 110.0f);
+            const FVector PostB = bFlankedEW ? FVector(CX + PostOffset, CY, 110.0f) : FVector(CX, CY + PostOffset, 110.0f);
+            DoorInstances->AddInstance(FTransform(FRotator::ZeroRotator, PostA, FVector(0.28f, 0.28f, 2.20f)));
+            DoorInstances->AddInstance(FTransform(FRotator::ZeroRotator, PostB, FVector(0.28f, 0.28f, 2.20f)));
+            const FVector LintelScale = bFlankedEW ? FVector(TileCm / 100.0f * 1.02f, 0.34f, 0.26f) : FVector(0.34f, TileCm / 100.0f * 1.02f, 0.26f);
+            DoorInstances->AddInstance(FTransform(FRotator::ZeroRotator, FVector(CX, CY, 212.0f), LintelScale));
+            if (Door.locked)
+            {
+                const FVector BarScale = bFlankedEW
+                    ? FVector(TileCm / 100.0f * 0.98f, DoorThick + 0.10f, 0.14f)
+                    : FVector(DoorThick + 0.10f, TileCm / 100.0f * 0.98f, 0.14f);
+                DoorLockedInstances->AddInstance(FTransform(FRotator::ZeroRotator, FVector(CX, CY, 92.0f), BarScale));
+            }
+        }
+    }
+    if (TrapInstances)
+    {
+        TrapInstances->ClearInstances();
+        for (const auto& [TCoord, Trap] : Sim.traps())
+        {
+            if (Trap.charges <= 0) continue;
+            const float CX = (TCoord.x + 0.5f) * TileCm;
+            const float CY = (TCoord.y + 0.5f) * TileCm;
+            // Iron base grate + 4 corner spikes
+            TrapInstances->AddInstance(FTransform(FRotator::ZeroRotator, FVector(CX, CY, 4.0f), FVector(1.35f, 1.35f, 0.08f)));
+            for (float sx : {-38.0f, 38.0f})
+            {
+                for (float sy : {-38.0f, 38.0f})
+                {
+                    TrapInstances->AddInstance(FTransform(FRotator::ZeroRotator, FVector(CX + sx, CY + sy, 22.0f), FVector(0.14f, 0.14f, 0.36f)));
+                }
+            }
+        }
+    }
+    if (EnemyPortalInstances)
+    {
+        EnemyPortalInstances->ClearInstances();
+        for (const auto& Portal : Sim.enemyPortals())
+        {
+            const float CX = (Portal.tile.x + 0.5f) * TileCm;
+            const float CY = (Portal.tile.y + 0.5f) * TileCm;
+            EnemyPortalInstances->AddInstance(FTransform(FRotator::ZeroRotator, FVector(CX - 65.0f, CY, 115.0f), FVector(0.32f, 0.32f, 2.30f)));
+            EnemyPortalInstances->AddInstance(FTransform(FRotator::ZeroRotator, FVector(CX + 65.0f, CY, 115.0f), FVector(0.32f, 0.32f, 2.30f)));
+            EnemyPortalInstances->AddInstance(FTransform(FRotator::ZeroRotator, FVector(CX, CY, 110.0f), FVector(1.05f, 0.14f, 2.00f)));
+        }
+    }
+    if (BossNodeInstances)
+    {
+        BossNodeInstances->ClearInstances();
+        const auto& Boss = Sim.bossEncounter();
+        if (Boss.missionNumber > 0 && Boss.state != devil::core::BossEncounterState::Defeated)
+        {
+            for (const auto& Node : Boss.arenaNodes)
+            {
+                if (!Node.active) continue;
+                const float CX = (Node.tile.x + 0.5f) * TileCm;
+                const float CY = (Node.tile.y + 0.5f) * TileCm;
+                BossNodeInstances->AddInstance(FTransform(FRotator::ZeroRotator, FVector(CX, CY, 75.0f), FVector(0.65f, 0.65f, 1.50f)));
+            }
+        }
     }
 
     const auto& FloorGold = Sim.floorGold();
@@ -948,12 +1101,12 @@ void AChunkVisualBuilder::UpdateHoverReticle(bool bVisible, const devil::core::T
     if (HoverMat)
     {
         HoverMat->SetVectorParameterValue(TEXT("Color"), Col);
-        HoverMat->SetScalarParameterValue(TEXT("Opacity"), bWall ? 0.34f : 0.28f);
+        HoverMat->SetScalarParameterValue(TEXT("Opacity"), bWall ? 0.28f : 0.22f);
     }
     if (HoverFaceMat)
     {
         HoverFaceMat->SetVectorParameterValue(TEXT("Color"), Col);
-        HoverFaceMat->SetScalarParameterValue(TEXT("Opacity"), bWall ? 0.09f : 0.07f);
+        HoverFaceMat->SetScalarParameterValue(TEXT("Opacity"), bWall ? 0.045f : 0.035f);
     }
 
     const FVector4f Placement(CX, CY, Z, TileCm);
@@ -1018,21 +1171,67 @@ void AChunkVisualBuilder::UpdateDragSelectionPreview(bool bActive, const devil::
     {
         const FLinearColor Col = bRoomMode
             ? FLinearColor(0.32f, 0.95f, 0.62f)
-            : FLinearColor(1.00f, 0.56f, 0.14f);
+            : FLinearColor(1.00f, 0.64f, 0.16f);
         DragSelectMat->SetVectorParameterValue(TEXT("Color"), Col);
     }
 
     UGameInstance* GI = GetGameInstance();
     UDungeonSimSubsystem* SimSub = GI ? GI->GetSubsystem<UDungeonSimSubsystem>() : nullptr;
+    const devil::core::WorldGrid* Grid = SimSub ? &SimSub->GetSim().grid() : nullptr;
+
+    const float FillScaleXY = (TileCm / 100.0f) * 0.84f;
 
     for (int32 y = MinTile.y; y <= MaxTile.y; ++y)
     {
         for (int32 x = MinTile.x; x <= MaxTile.x; ++x)
         {
-            const float Z = SimSub ? HighlightZForTile(SimSub->GetSim().grid(), x, y, 16.0f) : 16.0f;
+            bool bValidTarget = true;
+            if (Grid)
+            {
+                if (!Grid->inBounds(x, y))
+                {
+                    bValidTarget = false;
+                }
+                else
+                {
+                    const auto Mat = Grid->getMaterial(x, y);
+                    const auto Own = Grid->getOwner(x, y);
+                    const auto Vis = Grid->getVisibility(x, y);
+                    if (bRoomMode)
+                    {
+                        bValidTarget = (Own == devil::core::FactionId::Player &&
+                                        Mat == devil::core::Material::Empty &&
+                                        Grid->getRoomId(x, y) == 0);
+                    }
+                    else
+                    {
+                        const bool bUnbreakable = (Mat == devil::core::Material::Bedrock || Mat == devil::core::Material::SolidRock);
+                        const bool bDiggable = (Vis == devil::core::Visibility::Unexplored) ||
+                                               (!bUnbreakable && Mat != devil::core::Material::Empty && Mat != devil::core::Material::Rubble);
+                        const bool bClaimable = (Mat == devil::core::Material::Empty && Own != devil::core::FactionId::Player);
+                        bValidTarget = !bUnbreakable && (bDiggable || bClaimable);
+                    }
+                }
+            }
+
+            const float Z = Grid ? HighlightZForTile(*Grid, x, y, 16.0f) : 16.0f;
             const float CX = (x + 0.5f) * TileCm;
             const float CY = (y + 0.5f) * TileCm;
-            AddFrameBorderInstances(DragSelectInstances, CX, CY, Z, TileCm, 14.0f, 10.0f);
+
+            if (bValidTarget)
+            {
+                // Crisp tile frame + acknowledged interior highlight slab for every valid tile inside the dragged boundary
+                AddFrameBorderInstances(DragSelectInstances, CX, CY, Z, TileCm, 14.0f, 10.0f);
+                DragSelectInstances->AddInstance(FTransform(
+                    FRotator::ZeroRotator,
+                    FVector(CX, CY, Z - 2.0f),
+                    FVector(FillScaleXY, FillScaleXY, 0.04f)));
+            }
+            else if (x == MinTile.x || x == MaxTile.x || y == MinTile.y || y == MaxTile.y)
+            {
+                // Keep outer boundary edge faintly outlined even where a corner crosses owned/unbreakable terrain
+                AddFrameBorderInstances(DragSelectInstances, CX, CY, Z, TileCm, 4.0f, 4.0f);
+            }
         }
     }
 }
@@ -1252,7 +1451,8 @@ void AChunkVisualBuilder::RebuildChunk(const devil::core::WorldGrid& Grid, const
 
                 if (Mat == devil::core::Material::WaterSeep)
                 {
-                    TargetFloor = Set.RoomArchiveInstances;
+                    // Submerged dark stone floor underneath the 6-inch (15 cm) translucent water surface
+                    TargetFloor = Set.UnclaimedFloorInstances;
                 }
                 else if (Mat == devil::core::Material::Lava || Mat == devil::core::Material::Breach)
                 {

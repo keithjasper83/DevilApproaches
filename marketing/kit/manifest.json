@@ -1,0 +1,1751 @@
+{
+  "generated_utc": "2027-01-01T05:38:57.009479+00:00",
+  "total_files": 152,
+  "total_mb": 83.4,
+  "by_category": {
+    "screenshots_1440p": 6,
+    "loops_webp": 4,
+    "video_clips": 1,
+    "concepts": 8,
+    "keyframes": 4,
+    "portraits_25d": 45,
+    "icons": 39,
+    "ui_chrome": 14,
+    "fonts": 2,
+    "models_3d_glb": 15,
+    "audio_sfx": 8,
+    "lore_data": 6
+  },
+  "provenance_hold_verification": {
+    "blocklist": [
+      "chr_c06_devil_gate",
+      "c06_devil_gate",
+      "cin_intro_s39",
+      "s39_kf",
+      "visual_direction_gate_colossus"
+    ],
+    "blocked_or_skipped_count": 3,
+    "blocked_items": [
+      {
+        "source": "M:\\DevilApproaches_Masters\\concepts\\CHR_C06_DEVIL_GATE_MASTER.png",
+        "category": "concepts",
+        "reason": "provenance_hold"
+      },
+      {
+        "source": "M:\\DevilApproaches_Masters\\keyframes\\CIN_INTRO_S39_KF.png",
+        "category": "keyframes",
+        "reason": "provenance_hold"
+      },
+      {
+        "source": "M:\\DevilApproaches_Masters\\meshes\\CHR_C06_DEVIL_GATE_MASTER.glb",
+        "category": "models_3d_glb",
+        "reason": "provenance_hold"
+      }
+    ],
+    "missing_items": []
+  },
+  "missing_for_launch_website": [
+    "HUD-less 4K/1440p 60fps hero gameplay MP4/WebM captures",
+    "360-degree Blender 5.3 turntable renders (WebM/MP4) of 10 bosses and 15 crew",
+    "Orchestral music tracks (MUS_MAIN_MENU_01, MUS_COMBAT_01)",
+    "60-90s reveal teaser trailer (requires ffmpeg in PATH)"
+  ],
+  "files": [
+    {
+      "category": "screenshots_1440p",
+      "filename": "crew-anims-1440p.png",
+      "relative_path": "screenshots_1440p/crew-anims-1440p.png",
+      "source": "C:\\Users\\Keith\\AppData\\Local\\DevilApproaches\\DevRuns\\20261231T063929Z-3235d1\\evidence\\crew-anims-1440p.png",
+      "bytes": 2903404,
+      "sha256": "8ee33bfa7f236c10fe6c2d84870e3490f4229f4d5f62cafb35f57eabd1bfe405",
+      "dimensions": [
+        2560,
+        1440
+      ]
+    },
+    {
+      "category": "screenshots_1440p",
+      "filename": "rts-readability-1440p.png",
+      "relative_path": "screenshots_1440p/rts-readability-1440p.png",
+      "source": "C:\\Users\\Keith\\AppData\\Local\\DevilApproaches\\DevRuns\\20261231T063453Z-bf3abd\\evidence\\rts-readability-1440p.png",
+      "bytes": 2898689,
+      "sha256": "eda77164a61a1fd084b94a258f2ce82660c320b8cc1d21adf096d8e610ddef00",
+      "dimensions": [
+        2560,
+        1440
+      ]
+    },
+    {
+      "category": "screenshots_1440p",
+      "filename": "polished_after_1440p.png",
+      "relative_path": "screenshots_1440p/polished_after_1440p.png",
+      "source": "C:\\Users\\Keith\\AppData\\Local\\DevilApproaches\\DevRuns\\20261229T072159Z-451402\\evidence\\polished_after_1440p.png",
+      "bytes": 2495305,
+      "sha256": "868ad9d0c4a9cb6ff8a9a0f8dbc2af04682826b9a765cc49d707103169a07613",
+      "dimensions": [
+        2560,
+        1440
+      ]
+    },
+    {
+      "category": "screenshots_1440p",
+      "filename": "live_approved_cast_1440p.png",
+      "relative_path": "screenshots_1440p/live_approved_cast_1440p.png",
+      "source": "C:\\Users\\Keith\\AppData\\Local\\DevilApproaches\\DevRuns\\20261228T105551Z-737bf3\\evidence\\live_approved_cast_1440p.png",
+      "bytes": 2290215,
+      "sha256": "83946f3eff528f89662dbe342401afe26f0f9ef226bc3938a9c239b5f9062934",
+      "dimensions": [
+        2560,
+        1440
+      ]
+    },
+    {
+      "category": "screenshots_1440p",
+      "filename": "deephold-victory.png",
+      "relative_path": "screenshots_1440p/deephold-victory.png",
+      "source": "C:\\Users\\Keith\\AppData\\Local\\DevilApproaches\\DevRuns\\20261228T013405Z-deb7b1\\evidence\\deephold-victory.png",
+      "bytes": 255663,
+      "sha256": "9d1845dd710f8ac6b89d830f1448fcfe10f2286106788e9aca834755ed514fec",
+      "dimensions": [
+        1600,
+        900
+      ]
+    },
+    {
+      "category": "screenshots_1440p",
+      "filename": "chamber-m4-final.png",
+      "relative_path": "screenshots_1440p/chamber-m4-final.png",
+      "source": "C:\\Users\\Keith\\AppData\\Local\\DevilApproaches\\DevRuns\\20261228T013257Z-c77f67\\evidence\\chamber-m4-final.png",
+      "bytes": 2269436,
+      "sha256": "e0dee52834678070774c1fc9fb8087f51b8c8ff322dde1fb34be846b36bdf4d4",
+      "dimensions": [
+        2560,
+        1440
+      ]
+    },
+    {
+      "category": "loops_webp",
+      "filename": "crew-anims-live.webp",
+      "relative_path": "loops_webp/crew-anims-live.webp",
+      "source": "C:\\Users\\Keith\\AppData\\Local\\DevilApproaches\\DevRuns\\20261231T063929Z-3235d1\\evidence\\crew-anims-live.webp",
+      "bytes": 2650506,
+      "sha256": "53e4138c49cf66be88d70ec20e12f9baca3ddf2925eb86c6471258703f1961fb",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "category": "loops_webp",
+      "filename": "rts-readability-and-mist.webp",
+      "relative_path": "loops_webp/rts-readability-and-mist.webp",
+      "source": "C:\\Users\\Keith\\AppData\\Local\\DevilApproaches\\DevRuns\\20261231T063453Z-bf3abd\\evidence\\rts-readability-and-mist.webp",
+      "bytes": 2616242,
+      "sha256": "28d78d02a884051269ef333c417c91d90ce04faf16aee14a2c8df0520ba16d93",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "category": "loops_webp",
+      "filename": "heart-and-units-final.webp",
+      "relative_path": "loops_webp/heart-and-units-final.webp",
+      "source": "C:\\Users\\Keith\\AppData\\Local\\DevilApproaches\\DevRuns\\20261228T013257Z-c77f67\\evidence\\heart-and-units-final.webp",
+      "bytes": 2979242,
+      "sha256": "7c9d9a2f892c0c6068c0527d69cc4d061c546319d5c992a7efb4e4f58c1094ab",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "category": "loops_webp",
+      "filename": "improved_features_720p.webp",
+      "relative_path": "loops_webp/improved_features_720p.webp",
+      "source": "C:\\Users\\Keith\\AppData\\Local\\DevilApproaches\\DevRuns\\20261229T074957Z-ebe11d\\evidence\\improved_features_720p.webp",
+      "bytes": 2868596,
+      "sha256": "4d04e1d97727b74dbdb8de0016655674288745eede69e3894f5661a015459ae3",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "category": "video_clips",
+      "filename": "archer_firing.mp4",
+      "relative_path": "video_clips/archer_firing.mp4",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\variant_c\\archer_firing.mp4",
+      "bytes": 135992,
+      "sha256": "95da2e43a0aa2d6920a551329fcb84ef6c7d497379b2bb34fa2f59c984d3ccae"
+    },
+    {
+      "category": "concepts",
+      "filename": "CHR_C02_COMMANDER_MASTER.png",
+      "relative_path": "concepts/CHR_C02_COMMANDER_MASTER.png",
+      "source": "M:\\DevilApproaches_Masters\\concepts\\CHR_C02_COMMANDER_MASTER.png",
+      "bytes": 1360002,
+      "sha256": "6f659b296b12cf99bc11e8b2139490d0b8c2272185b3a8aa61d22dc5db53174d",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "category": "concepts",
+      "filename": "CHR_C03_ARCHIVIST_MASTER.png",
+      "relative_path": "concepts/CHR_C03_ARCHIVIST_MASTER.png",
+      "source": "M:\\DevilApproaches_Masters\\concepts\\CHR_C03_ARCHIVIST_MASTER.png",
+      "bytes": 1208513,
+      "sha256": "37b6e2e4265a9c87d70866f26f6d14f8157d971f1dd0924724139c515e3e08d7",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "category": "concepts",
+      "filename": "CHR_C04_OVERSEER_MASTER.png",
+      "relative_path": "concepts/CHR_C04_OVERSEER_MASTER.png",
+      "source": "M:\\DevilApproaches_Masters\\concepts\\CHR_C04_OVERSEER_MASTER.png",
+      "bytes": 1327129,
+      "sha256": "428d9cdef03e0e130260ae87b38a05b86cdae680bf6d322298beef5595a88bff",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "category": "concepts",
+      "filename": "CHR_C05_ENVOY_MASTER.png",
+      "relative_path": "concepts/CHR_C05_ENVOY_MASTER.png",
+      "source": "M:\\DevilApproaches_Masters\\concepts\\CHR_C05_ENVOY_MASTER.png",
+      "bytes": 1133976,
+      "sha256": "7a2181e0e902f7962cd062b3d5978d3ce859c731861063165fe1105fda6812cc",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "category": "concepts",
+      "filename": "ENV_BASALT_PILLAR_01.png",
+      "relative_path": "concepts/ENV_BASALT_PILLAR_01.png",
+      "source": "M:\\DevilApproaches_Masters\\concepts\\ENV_BASALT_PILLAR_01.png",
+      "bytes": 1045891,
+      "sha256": "b27419a29f3af6c0b350ad5fae346f14760650ad3d556d31d635654928a2fc21",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "category": "concepts",
+      "filename": "ENV_LIMESTONE_WALL_MOD_01.png",
+      "relative_path": "concepts/ENV_LIMESTONE_WALL_MOD_01.png",
+      "source": "M:\\DevilApproaches_Masters\\concepts\\ENV_LIMESTONE_WALL_MOD_01.png",
+      "bytes": 1671563,
+      "sha256": "b7fc21e647d5b77f02f418d727ae6bab568a86be3df692f1a7eb3fcf4c965fce",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "category": "concepts",
+      "filename": "ENV_ORE_VEIN_01.png",
+      "relative_path": "concepts/ENV_ORE_VEIN_01.png",
+      "source": "M:\\DevilApproaches_Masters\\concepts\\ENV_ORE_VEIN_01.png",
+      "bytes": 1642152,
+      "sha256": "8f993fcaf7296f2e1f6b170f28c6e36eb40c8f389d8bb3df4c1a1a3d7e31f52a",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "category": "concepts",
+      "filename": "PROP_GATE_COLOSSUS_BRAZIER_01.png",
+      "relative_path": "concepts/PROP_GATE_COLOSSUS_BRAZIER_01.png",
+      "source": "M:\\DevilApproaches_Masters\\concepts\\PROP_GATE_COLOSSUS_BRAZIER_01.png",
+      "bytes": 1330153,
+      "sha256": "0d96ec6bc0a71557231422de3fa824a3c4c504a9a9812b5093391240f3b4aacb",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "category": "keyframes",
+      "filename": "CIN_INTRO_S01_KF.png",
+      "relative_path": "keyframes/CIN_INTRO_S01_KF.png",
+      "source": "M:\\DevilApproaches_Masters\\keyframes\\CIN_INTRO_S01_KF.png",
+      "bytes": 999762,
+      "sha256": "933e89afd567018bb4846bca021ca3326a0ffbe5e4957c3bff5a72092b2bdde6",
+      "dimensions": [
+        1024,
+        576
+      ]
+    },
+    {
+      "category": "keyframes",
+      "filename": "CIN_INTRO_S10_KF.png",
+      "relative_path": "keyframes/CIN_INTRO_S10_KF.png",
+      "source": "M:\\DevilApproaches_Masters\\keyframes\\CIN_INTRO_S10_KF.png",
+      "bytes": 1104953,
+      "sha256": "f455ca6dddf37019dc3c359c62cdf0456f3f7ef48319d6f6597cfb5c7a085f30",
+      "dimensions": [
+        1024,
+        576
+      ]
+    },
+    {
+      "category": "keyframes",
+      "filename": "CIN_INTRO_S20_KF.png",
+      "relative_path": "keyframes/CIN_INTRO_S20_KF.png",
+      "source": "M:\\DevilApproaches_Masters\\keyframes\\CIN_INTRO_S20_KF.png",
+      "bytes": 950724,
+      "sha256": "cdf2eea902a10151910f5060b1f19005dbc7a4cf56fa4a5ea530ed7b2bf285e5",
+      "dimensions": [
+        1024,
+        576
+      ]
+    },
+    {
+      "category": "keyframes",
+      "filename": "CIN_INTRO_S30_KF.png",
+      "relative_path": "keyframes/CIN_INTRO_S30_KF.png",
+      "source": "M:\\DevilApproaches_Masters\\keyframes\\CIN_INTRO_S30_KF.png",
+      "bytes": 907796,
+      "sha256": "7d6a3cbc8d304568617b3719fa26211f02958f0d13df6c6fa415dbd18179ab40",
+      "dimensions": [
+        1024,
+        576
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_BREAKOUT_AshMarshal.png",
+      "relative_path": "portraits_25d/PORTRAIT_BREAKOUT_AshMarshal.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_BREAKOUT_AshMarshal.png",
+      "bytes": 34354,
+      "sha256": "1f7867a07a42f8235775fe528e5c0662f98255e518aff59e7f24b456ab1d95a2",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_BREAKOUT_BlightAlchemist.png",
+      "relative_path": "portraits_25d/PORTRAIT_BREAKOUT_BlightAlchemist.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_BREAKOUT_BlightAlchemist.png",
+      "bytes": 57069,
+      "sha256": "dfef65a3a7e3c95f3202812f8da34136351c8057ce198d9d4700bd279817c790",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_BREAKOUT_Brute.png",
+      "relative_path": "portraits_25d/PORTRAIT_BREAKOUT_Brute.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_BREAKOUT_Brute.png",
+      "bytes": 73927,
+      "sha256": "1d8f91e10c8fb11613ad77a26054bc6b47467d2cf6c5324bc81a15dc1a01cfc5",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_BREAKOUT_CinderArbalest.png",
+      "relative_path": "portraits_25d/PORTRAIT_BREAKOUT_CinderArbalest.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_BREAKOUT_CinderArbalest.png",
+      "bytes": 14684,
+      "sha256": "310dc331389ebb25b71c063743d4f2e8732b5287fc763297cc837145ddd570ed",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_BREAKOUT_CryptWarden.png",
+      "relative_path": "portraits_25d/PORTRAIT_BREAKOUT_CryptWarden.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_BREAKOUT_CryptWarden.png",
+      "bytes": 54868,
+      "sha256": "f5db5bf0db6fd4d8d1958445ff0fae831e1efb276c6fe2fd44ea882b680dec51",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_BREAKOUT_DeepSapper.png",
+      "relative_path": "portraits_25d/PORTRAIT_BREAKOUT_DeepSapper.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_BREAKOUT_DeepSapper.png",
+      "bytes": 38953,
+      "sha256": "51f167a0cf07f89c0fcedbcc30e69ab4e6e0018bbc7848d7340afb8cd1edb43e",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_BREAKOUT_Delver.png",
+      "relative_path": "portraits_25d/PORTRAIT_BREAKOUT_Delver.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_BREAKOUT_Delver.png",
+      "bytes": 19797,
+      "sha256": "ed4ba3d790a9744f034f5f8bc9a78e9917dcf961842bac71c39cb9a812df8eca",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_BREAKOUT_GlyphScribe.png",
+      "relative_path": "portraits_25d/PORTRAIT_BREAKOUT_GlyphScribe.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_BREAKOUT_GlyphScribe.png",
+      "bytes": 56056,
+      "sha256": "9aa0eb09dc1e3889a74c5c0182784af8fcdb2cdebcca47829c6c2c10b0adaee6",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_BREAKOUT_HoundMaster.png",
+      "relative_path": "portraits_25d/PORTRAIT_BREAKOUT_HoundMaster.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_BREAKOUT_HoundMaster.png",
+      "bytes": 36320,
+      "sha256": "2f42da03fdb881ad1244f6e4379344d8727de4de9578492c3ab1b765af0b76d9",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_BREAKOUT_IronPionier.png",
+      "relative_path": "portraits_25d/PORTRAIT_BREAKOUT_IronPionier.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_BREAKOUT_IronPionier.png",
+      "bytes": 43976,
+      "sha256": "85cc12b01f50127282e574181b47e2a61543cd85328c099a92bfd33a52944a22",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_BREAKOUT_OmenSeer.png",
+      "relative_path": "portraits_25d/PORTRAIT_BREAKOUT_OmenSeer.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_BREAKOUT_OmenSeer.png",
+      "bytes": 16429,
+      "sha256": "306b57e9008539f4a44a7b8d6717fa5d7bfe4776c474391187ebf085d4b23d3b",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_BREAKOUT_PyreExecutioner.png",
+      "relative_path": "portraits_25d/PORTRAIT_BREAKOUT_PyreExecutioner.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_BREAKOUT_PyreExecutioner.png",
+      "bytes": 53797,
+      "sha256": "3bb32e398bf9fa1a22fedb5fce927a69f24683c9ea8116c2ef235ebe36f9fd03",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_BREAKOUT_Runesmith.png",
+      "relative_path": "portraits_25d/PORTRAIT_BREAKOUT_Runesmith.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_BREAKOUT_Runesmith.png",
+      "bytes": 40360,
+      "sha256": "ed6cd37f879610c98bf71d862972f40080ec42599e46e5980e99ac57aa5636eb",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_BREAKOUT_VeilWeaver.png",
+      "relative_path": "portraits_25d/PORTRAIT_BREAKOUT_VeilWeaver.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_BREAKOUT_VeilWeaver.png",
+      "bytes": 33280,
+      "sha256": "16106da0ed2317fbf7830946577b87caf22cf4f19bd4e8b07e46a7e765421949",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_BREAKOUT_VeinStalker.png",
+      "relative_path": "portraits_25d/PORTRAIT_BREAKOUT_VeinStalker.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_BREAKOUT_VeinStalker.png",
+      "bytes": 44702,
+      "sha256": "b1990a5b0322ae287e13ac2d2cf8deaef008a9bebe07f74e799ddf75a755d126",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_INNER_AshMarshal.png",
+      "relative_path": "portraits_25d/PORTRAIT_INNER_AshMarshal.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_INNER_AshMarshal.png",
+      "bytes": 45967,
+      "sha256": "55f21f12297c04ffa441c48a22fe09a6a769ce8636c561cc2d57e25152e78cab",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_INNER_BlightAlchemist.png",
+      "relative_path": "portraits_25d/PORTRAIT_INNER_BlightAlchemist.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_INNER_BlightAlchemist.png",
+      "bytes": 36640,
+      "sha256": "2eadc456c812ab393872f259214b55df6275d4fcba5cb93e08857388c3623077",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_INNER_Brute.png",
+      "relative_path": "portraits_25d/PORTRAIT_INNER_Brute.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_INNER_Brute.png",
+      "bytes": 40917,
+      "sha256": "cced692b4b075882a5415f63673b2da8a10d30a9235a544c4eba6653a493581b",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_INNER_CinderArbalest.png",
+      "relative_path": "portraits_25d/PORTRAIT_INNER_CinderArbalest.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_INNER_CinderArbalest.png",
+      "bytes": 44246,
+      "sha256": "6bd5b1a166baaa6a46e80ec57e266785433f91f8b7deac819df0aa08d9841c23",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_INNER_CryptWarden.png",
+      "relative_path": "portraits_25d/PORTRAIT_INNER_CryptWarden.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_INNER_CryptWarden.png",
+      "bytes": 39367,
+      "sha256": "0ff1ca602509b95513e7424ec855ee99c08bce8c6504a9cd7d9cda08b3a70de8",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_INNER_DeepSapper.png",
+      "relative_path": "portraits_25d/PORTRAIT_INNER_DeepSapper.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_INNER_DeepSapper.png",
+      "bytes": 36859,
+      "sha256": "2ba2a5ccf5f594861a2f63d8b858c98544009d12d657547890394a0eac6a4e38",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_INNER_Delver.png",
+      "relative_path": "portraits_25d/PORTRAIT_INNER_Delver.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_INNER_Delver.png",
+      "bytes": 46059,
+      "sha256": "db994cecdf54a2271cf3eaadfbf055ca3f7a61f40424e4f60f35872e97523105",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_INNER_GlyphScribe.png",
+      "relative_path": "portraits_25d/PORTRAIT_INNER_GlyphScribe.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_INNER_GlyphScribe.png",
+      "bytes": 45681,
+      "sha256": "58e831b758cec2d72f42cfd2b8b1c21e69a3fbfba51f42e5bf6cc696381db8ea",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_INNER_HoundMaster.png",
+      "relative_path": "portraits_25d/PORTRAIT_INNER_HoundMaster.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_INNER_HoundMaster.png",
+      "bytes": 35916,
+      "sha256": "cdb033c13243f18a6c49d11fa6e2d6edfc97da28dcb0196d74463f6d3cb2052a",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_INNER_IronPionier.png",
+      "relative_path": "portraits_25d/PORTRAIT_INNER_IronPionier.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_INNER_IronPionier.png",
+      "bytes": 33108,
+      "sha256": "d3116824a5a2b4d732ab1d3081014190437ef5fc0c8188bc8a4e7e4d7257fcf0",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_INNER_OmenSeer.png",
+      "relative_path": "portraits_25d/PORTRAIT_INNER_OmenSeer.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_INNER_OmenSeer.png",
+      "bytes": 33695,
+      "sha256": "f718f2368f4bd174bd4b54d5cfb9c425b518beefeb5f99234057d124ba08a408",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_INNER_PyreExecutioner.png",
+      "relative_path": "portraits_25d/PORTRAIT_INNER_PyreExecutioner.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_INNER_PyreExecutioner.png",
+      "bytes": 35232,
+      "sha256": "502a88ec4d24a428120885669faab3d9428ee534d176caede7a18856b70bfe8c",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_INNER_Runesmith.png",
+      "relative_path": "portraits_25d/PORTRAIT_INNER_Runesmith.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_INNER_Runesmith.png",
+      "bytes": 40588,
+      "sha256": "74d6a42cc039e18054f625691c5ab432bd58e20c5a33bed83f90ea5297fd09bc",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_INNER_VeilWeaver.png",
+      "relative_path": "portraits_25d/PORTRAIT_INNER_VeilWeaver.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_INNER_VeilWeaver.png",
+      "bytes": 36102,
+      "sha256": "ebfd5a46360db112448d6fbd335fbc99544bc0b4c3d92a52a54f7a7a84eaf566",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_INNER_VeinStalker.png",
+      "relative_path": "portraits_25d/PORTRAIT_INNER_VeinStalker.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_INNER_VeinStalker.png",
+      "bytes": 44608,
+      "sha256": "dfa51c2e591781b327bd063f7a4f04c13bf43034b6eeeac6127c3f1b724aa27e",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_RING_AshMarshal.png",
+      "relative_path": "portraits_25d/PORTRAIT_RING_AshMarshal.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_RING_AshMarshal.png",
+      "bytes": 24878,
+      "sha256": "1ddd295d4f1f84c44dbd1bffc35ad1887f06abb397199fe2b1bab58f10560d5e",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_RING_BlightAlchemist.png",
+      "relative_path": "portraits_25d/PORTRAIT_RING_BlightAlchemist.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_RING_BlightAlchemist.png",
+      "bytes": 35471,
+      "sha256": "dbe751e44c616510b81dab0f13e59c9a3d8b327cfa90cb92664bd609cc703c95",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_RING_Brute.png",
+      "relative_path": "portraits_25d/PORTRAIT_RING_Brute.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_RING_Brute.png",
+      "bytes": 47970,
+      "sha256": "9428ddbddada0a2652ea4c023b0b10771ffe28317afcd08ad4d1dfd53b7b60be",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_RING_CinderArbalest.png",
+      "relative_path": "portraits_25d/PORTRAIT_RING_CinderArbalest.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_RING_CinderArbalest.png",
+      "bytes": 39988,
+      "sha256": "1d987394fb7c4232498f19f0c672063deef6836e253e060f381e00190f52a009",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_RING_CryptWarden.png",
+      "relative_path": "portraits_25d/PORTRAIT_RING_CryptWarden.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_RING_CryptWarden.png",
+      "bytes": 47970,
+      "sha256": "9428ddbddada0a2652ea4c023b0b10771ffe28317afcd08ad4d1dfd53b7b60be",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_RING_DeepSapper.png",
+      "relative_path": "portraits_25d/PORTRAIT_RING_DeepSapper.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_RING_DeepSapper.png",
+      "bytes": 39988,
+      "sha256": "1d987394fb7c4232498f19f0c672063deef6836e253e060f381e00190f52a009",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_RING_Delver.png",
+      "relative_path": "portraits_25d/PORTRAIT_RING_Delver.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_RING_Delver.png",
+      "bytes": 39988,
+      "sha256": "1d987394fb7c4232498f19f0c672063deef6836e253e060f381e00190f52a009",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_RING_GlyphScribe.png",
+      "relative_path": "portraits_25d/PORTRAIT_RING_GlyphScribe.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_RING_GlyphScribe.png",
+      "bytes": 35471,
+      "sha256": "dbe751e44c616510b81dab0f13e59c9a3d8b327cfa90cb92664bd609cc703c95",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_RING_HoundMaster.png",
+      "relative_path": "portraits_25d/PORTRAIT_RING_HoundMaster.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_RING_HoundMaster.png",
+      "bytes": 9954,
+      "sha256": "ab5f64b40d3f74c2fba0380545ce26ea34321b369bc02a6a9598d8d6dce24ec1",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_RING_IronPionier.png",
+      "relative_path": "portraits_25d/PORTRAIT_RING_IronPionier.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_RING_IronPionier.png",
+      "bytes": 39988,
+      "sha256": "1d987394fb7c4232498f19f0c672063deef6836e253e060f381e00190f52a009",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_RING_OmenSeer.png",
+      "relative_path": "portraits_25d/PORTRAIT_RING_OmenSeer.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_RING_OmenSeer.png",
+      "bytes": 9954,
+      "sha256": "ab5f64b40d3f74c2fba0380545ce26ea34321b369bc02a6a9598d8d6dce24ec1",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_RING_PyreExecutioner.png",
+      "relative_path": "portraits_25d/PORTRAIT_RING_PyreExecutioner.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_RING_PyreExecutioner.png",
+      "bytes": 24878,
+      "sha256": "1ddd295d4f1f84c44dbd1bffc35ad1887f06abb397199fe2b1bab58f10560d5e",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_RING_Runesmith.png",
+      "relative_path": "portraits_25d/PORTRAIT_RING_Runesmith.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_RING_Runesmith.png",
+      "bytes": 47970,
+      "sha256": "9428ddbddada0a2652ea4c023b0b10771ffe28317afcd08ad4d1dfd53b7b60be",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_RING_VeilWeaver.png",
+      "relative_path": "portraits_25d/PORTRAIT_RING_VeilWeaver.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_RING_VeilWeaver.png",
+      "bytes": 35471,
+      "sha256": "dbe751e44c616510b81dab0f13e59c9a3d8b327cfa90cb92664bd609cc703c95",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "portraits_25d",
+      "filename": "PORTRAIT_RING_VeinStalker.png",
+      "relative_path": "portraits_25d/PORTRAIT_RING_VeinStalker.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\PORTRAIT_RING_VeinStalker.png",
+      "bytes": 9954,
+      "sha256": "ab5f64b40d3f74c2fba0380545ce26ea34321b369bc02a6a9598d8d6dce24ec1",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Room_AnimalPen.png",
+      "relative_path": "icons/ICO_ANIM_Room_AnimalPen.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Room_AnimalPen.png",
+      "bytes": 5698,
+      "sha256": "2099d776e4e518930b87b41a1cb590813037be0c8289b1d4fa521e649e6dc8e1",
+      "dimensions": [
+        256,
+        64
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Room_Archive.png",
+      "relative_path": "icons/ICO_ANIM_Room_Archive.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Room_Archive.png",
+      "bytes": 7646,
+      "sha256": "e1a88a7346dc1a88ec41fb2d24bd6b868ff5e56d3596d86a804a3fe906f2f42d",
+      "dimensions": [
+        256,
+        64
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Room_DungeonHeart.png",
+      "relative_path": "icons/ICO_ANIM_Room_DungeonHeart.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Room_DungeonHeart.png",
+      "bytes": 11544,
+      "sha256": "4a19d5fa1de09c30c796824002894d78db2b076267c95871db38f74649d44998",
+      "dimensions": [
+        256,
+        64
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Room_FeedHall.png",
+      "relative_path": "icons/ICO_ANIM_Room_FeedHall.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Room_FeedHall.png",
+      "bytes": 6455,
+      "sha256": "bedc8b8a411c77e7e4b42762a998feaac22cb68aea4df888c4195eb1a60878cc",
+      "dimensions": [
+        256,
+        64
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Room_Forge.png",
+      "relative_path": "icons/ICO_ANIM_Room_Forge.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Room_Forge.png",
+      "bytes": 6757,
+      "sha256": "2ab39c02d02d7c12380920dff9d25046693134fef27122e9c979ef049080f957",
+      "dimensions": [
+        256,
+        64
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Room_Gatehouse.png",
+      "relative_path": "icons/ICO_ANIM_Room_Gatehouse.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Room_Gatehouse.png",
+      "bytes": 6132,
+      "sha256": "5ef554eb3a34f8842d9b064f6041dde25b93ad3e0d484b249e8820b6146b6b1d",
+      "dimensions": [
+        256,
+        64
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Room_GuardPost.png",
+      "relative_path": "icons/ICO_ANIM_Room_GuardPost.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Room_GuardPost.png",
+      "bytes": 5551,
+      "sha256": "6ad28953825eb86dcce427955c90b5ad9c66d34406241d6e9c02fece5d1d349f",
+      "dimensions": [
+        256,
+        64
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Room_Infirmary.png",
+      "relative_path": "icons/ICO_ANIM_Room_Infirmary.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Room_Infirmary.png",
+      "bytes": 8537,
+      "sha256": "612313083efe547c8b461490252e8bfcd5194f301e857cac48a019e2be8bcef9",
+      "dimensions": [
+        256,
+        64
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Room_Lair.png",
+      "relative_path": "icons/ICO_ANIM_Room_Lair.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Room_Lair.png",
+      "bytes": 6536,
+      "sha256": "c13a3418a878d02c013e74ec0bd6a68ecb8f647b57b99934c5b2890ed5a00e3e",
+      "dimensions": [
+        256,
+        64
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Room_Prison.png",
+      "relative_path": "icons/ICO_ANIM_Room_Prison.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Room_Prison.png",
+      "bytes": 5729,
+      "sha256": "4322890a99822e13be06245423f4c1dd3923cf210a0b4bb3ae9ef30cf8e8fa08",
+      "dimensions": [
+        256,
+        64
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Room_RecruitmentPortal.png",
+      "relative_path": "icons/ICO_ANIM_Room_RecruitmentPortal.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Room_RecruitmentPortal.png",
+      "bytes": 8296,
+      "sha256": "cae6b08271d0ce4843ac6141b1e7c38ddcf6bbd6b1c7da383b6cdbe222fc7d7e",
+      "dimensions": [
+        256,
+        64
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Room_RitualChamber.png",
+      "relative_path": "icons/ICO_ANIM_Room_RitualChamber.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Room_RitualChamber.png",
+      "bytes": 12875,
+      "sha256": "702466ae6fc7a1de4c16e2c2a96d5df7a4b721753c5b0b1955cbff13b8dc0fa5",
+      "dimensions": [
+        256,
+        64
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Room_Stockpile.png",
+      "relative_path": "icons/ICO_ANIM_Room_Stockpile.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Room_Stockpile.png",
+      "bytes": 5622,
+      "sha256": "002542fc453bfe319f095156cffd4e05a49e9833ed8c2837523cfce53125192a",
+      "dimensions": [
+        256,
+        64
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Room_TrainingChamber.png",
+      "relative_path": "icons/ICO_ANIM_Room_TrainingChamber.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Room_TrainingChamber.png",
+      "bytes": 7268,
+      "sha256": "767168839be132779ec65b70f112a54e8f7a2610650c8e2cae48fb7a59327649",
+      "dimensions": [
+        256,
+        64
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Room_Treasury.png",
+      "relative_path": "icons/ICO_ANIM_Room_Treasury.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Room_Treasury.png",
+      "bytes": 6841,
+      "sha256": "db9b683c9ec975e60864087d1b4498a0ac7bf3ef0021faa15e36b2a53fd0b812",
+      "dimensions": [
+        256,
+        64
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Unit_AshMarshal.png",
+      "relative_path": "icons/ICO_ANIM_Unit_AshMarshal.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Unit_AshMarshal.png",
+      "bytes": 110365,
+      "sha256": "d69969115beae3f03db3feaaef32cd0ea2806c0a8f1b2d0b67bcd1988201e8af",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Unit_BlightAlchemist.png",
+      "relative_path": "icons/ICO_ANIM_Unit_BlightAlchemist.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Unit_BlightAlchemist.png",
+      "bytes": 163355,
+      "sha256": "e1816f3b31e677c91ec03258ce03fd0533032a579ed17dfc6cd67606af8afaef",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Unit_Brute.png",
+      "relative_path": "icons/ICO_ANIM_Unit_Brute.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Unit_Brute.png",
+      "bytes": 141040,
+      "sha256": "439d8b73f68e5fec26330f81e880b39ea10573ffee1bea906a8ad9a38c29090a",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Unit_CinderArbalest.png",
+      "relative_path": "icons/ICO_ANIM_Unit_CinderArbalest.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Unit_CinderArbalest.png",
+      "bytes": 146407,
+      "sha256": "c4930e79319508cc2679e021d53a16a658ddae2879907b2d9e46c2c1856fa242",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Unit_CryptWarden.png",
+      "relative_path": "icons/ICO_ANIM_Unit_CryptWarden.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Unit_CryptWarden.png",
+      "bytes": 182076,
+      "sha256": "8676c66049ae92714d68796b9c2bcafa99bd09887067f3c4243c30d6ac646028",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Unit_DeepSapper.png",
+      "relative_path": "icons/ICO_ANIM_Unit_DeepSapper.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Unit_DeepSapper.png",
+      "bytes": 150959,
+      "sha256": "2b0b0282a6bfa314944d3ef157122b8289de1a72204761ddb3761d8869f62461",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Unit_Delver.png",
+      "relative_path": "icons/ICO_ANIM_Unit_Delver.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Unit_Delver.png",
+      "bytes": 135927,
+      "sha256": "940f79bd355ca6741507239ddd0637e7ea74e3bb50a13e94d747ca6b7c891262",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Unit_GlyphScribe.png",
+      "relative_path": "icons/ICO_ANIM_Unit_GlyphScribe.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Unit_GlyphScribe.png",
+      "bytes": 136195,
+      "sha256": "a45ae715dd690736f346ebf5b60d84dbffd8cb577ab4399484865e12b9826976",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Unit_HoundMaster.png",
+      "relative_path": "icons/ICO_ANIM_Unit_HoundMaster.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Unit_HoundMaster.png",
+      "bytes": 109518,
+      "sha256": "011d8f39bb63d3640e9568465c13dc6d8d34bd6edd51426fa9852a8152c042c4",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Unit_IronPionier.png",
+      "relative_path": "icons/ICO_ANIM_Unit_IronPionier.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Unit_IronPionier.png",
+      "bytes": 147958,
+      "sha256": "d76863fa9ad5030de28ecc6857b4349811672707c32a86abf148e4251178fd16",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Unit_OmenSeer.png",
+      "relative_path": "icons/ICO_ANIM_Unit_OmenSeer.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Unit_OmenSeer.png",
+      "bytes": 90010,
+      "sha256": "bf6a395e7a3f04a43458f5794bfc4181b6a12681a01f004c3bad041a65605033",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Unit_PyreExecutioner.png",
+      "relative_path": "icons/ICO_ANIM_Unit_PyreExecutioner.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Unit_PyreExecutioner.png",
+      "bytes": 140220,
+      "sha256": "ac7aa63fb7000d8312483f5079251fedaed6361072df2735e6c81234b77faf94",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Unit_Runesmith.png",
+      "relative_path": "icons/ICO_ANIM_Unit_Runesmith.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Unit_Runesmith.png",
+      "bytes": 165437,
+      "sha256": "ea9565608de54ba718bcf6f66fbd93b7b9b8d8c0d273e70589545eb4ba25aec1",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Unit_VeilWeaver.png",
+      "relative_path": "icons/ICO_ANIM_Unit_VeilWeaver.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Unit_VeilWeaver.png",
+      "bytes": 151157,
+      "sha256": "c4a8391870c6910d1f80945991fc179195f2f1f9869ecf8399e3fabe51d3106d",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_ANIM_Unit_VeinStalker.png",
+      "relative_path": "icons/ICO_ANIM_Unit_VeinStalker.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_ANIM_Unit_VeinStalker.png",
+      "bytes": 109957,
+      "sha256": "3fe747d3bbba0e208bb476255a622560352b3ee14008153c4914c33251a020e8",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_Crew.png",
+      "relative_path": "icons/ICO_Crew.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_Crew.png",
+      "bytes": 32080,
+      "sha256": "ee5bc48a91a373d5e9d9486d64b4b79fe044ffb2ddd27fd38c7e7e5b6daf18dd",
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_Essence.png",
+      "relative_path": "icons/ICO_Essence.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_Essence.png",
+      "bytes": 34106,
+      "sha256": "04288ebf334de14b5f16a376457c85a8d971f830aa9426d36c9b6b109bc9310f",
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_Food.png",
+      "relative_path": "icons/ICO_Food.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_Food.png",
+      "bytes": 34061,
+      "sha256": "e8307d24148bb18a252d10f7d904fd816356e449eceeb5ee4c06fa5ac223acd0",
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_Gold.png",
+      "relative_path": "icons/ICO_Gold.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_Gold.png",
+      "bytes": 35181,
+      "sha256": "62fb2ec4b246b496fa8ba10236fbed7b0c709ac9a7af2761a93510748f8c68c1",
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_Gold_Painted.png",
+      "relative_path": "icons/ICO_Gold_Painted.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_Gold_Painted.png",
+      "bytes": 641705,
+      "sha256": "7527eac6444d6dafd46e040d09a557049feafe842922704297329b09a20411fc",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_Ore.png",
+      "relative_path": "icons/ICO_Ore.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_Ore.png",
+      "bytes": 34115,
+      "sha256": "6efe816ec9ee349c4bc07e8248a50e06e6d64bd11c94be094ab1e06d6fd63a4a",
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_Stone.png",
+      "relative_path": "icons/ICO_Stone.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_Stone.png",
+      "bytes": 30425,
+      "sha256": "85abe692c35e95252426332b981763b7c808aae20b3e4a25e8714f740f44be4f",
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_Water.png",
+      "relative_path": "icons/ICO_Water.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_Water.png",
+      "bytes": 31966,
+      "sha256": "c5375032a2a5d093050292c94864aa5b9a6c9f13112c2efac243202dba65596a",
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "category": "icons",
+      "filename": "ICO_Wood.png",
+      "relative_path": "icons/ICO_Wood.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\ICO_Wood.png",
+      "bytes": 33104,
+      "sha256": "125c9fefc91d82a18326c3f5885990fcbb53962d2171ab21944a94aa4c6737e1",
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "category": "ui_chrome",
+      "filename": "HUD_Full_Reference.png",
+      "relative_path": "ui_chrome/HUD_Full_Reference.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\hud_reference\\HUD_Full_Reference.png",
+      "bytes": 2488526,
+      "sha256": "26a5528ba06939470b36c1eaa735cbc08c85f139f40b6589a6b6862bc93e0c07",
+      "dimensions": [
+        1600,
+        900
+      ]
+    },
+    {
+      "category": "ui_chrome",
+      "filename": "HUD_Reference_Nameplate.png",
+      "relative_path": "ui_chrome/HUD_Reference_Nameplate.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\hud_reference\\HUD_Reference_Nameplate.png",
+      "bytes": 4128,
+      "sha256": "8c702d30aa8996d1ba704d004babb77ece6df38a7a184bc3079e85ac6610bbba",
+      "dimensions": [
+        102,
+        29
+      ]
+    },
+    {
+      "category": "ui_chrome",
+      "filename": "HUD_Reference_Plaque.png",
+      "relative_path": "ui_chrome/HUD_Reference_Plaque.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\hud_reference\\HUD_Reference_Plaque.png",
+      "bytes": 8495,
+      "sha256": "08b418ed2c061796c06f2ef71cd9d1bc7a7606c5d510dffcb691f4cea337c017",
+      "dimensions": [
+        161,
+        50
+      ]
+    },
+    {
+      "category": "ui_chrome",
+      "filename": "HUD_Reference_PlaqueActive.png",
+      "relative_path": "ui_chrome/HUD_Reference_PlaqueActive.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\hud_reference\\HUD_Reference_PlaqueActive.png",
+      "bytes": 8998,
+      "sha256": "856243752c075f3c38bf26af78ec949bff0bf588fdab6e4f5b3239807e4dc520",
+      "dimensions": [
+        161,
+        50
+      ]
+    },
+    {
+      "category": "ui_chrome",
+      "filename": "HUD_Reference_Drawer.png",
+      "relative_path": "ui_chrome/HUD_Reference_Drawer.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\hud_reference\\HUD_Reference_Drawer.png",
+      "bytes": 248312,
+      "sha256": "c375c97b2decc88060eb8728d3e8a316331e3f2f819940b293b899abc1a24fff",
+      "dimensions": [
+        373,
+        716
+      ]
+    },
+    {
+      "category": "ui_chrome",
+      "filename": "HUD_Reference_Objectives.png",
+      "relative_path": "ui_chrome/HUD_Reference_Objectives.png",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\hud_reference\\HUD_Reference_Objectives.png",
+      "bytes": 43451,
+      "sha256": "455f1f75beb56ff4696680074e50a909024651348ca175afe84090944f38d5df",
+      "dimensions": [
+        251,
+        160
+      ]
+    },
+    {
+      "category": "ui_chrome",
+      "filename": "UI_BloodDrip_Sheet.png",
+      "relative_path": "ui_chrome/UI_BloodDrip_Sheet.png",
+      "source": "M:\\DevilApproaches_Masters\\generated_local\\ui\\chrome\\UI_BloodDrip_Sheet.png",
+      "bytes": 3903,
+      "sha256": "b53a859d3e3be659130c276872f130ca9da92f25db46605719bcf89e9eeaca12",
+      "dimensions": [
+        512,
+        256
+      ]
+    },
+    {
+      "category": "ui_chrome",
+      "filename": "UI_BloodPool_Divider.png",
+      "relative_path": "ui_chrome/UI_BloodPool_Divider.png",
+      "source": "M:\\DevilApproaches_Masters\\generated_local\\ui\\chrome\\UI_BloodPool_Divider.png",
+      "bytes": 1092,
+      "sha256": "3db2b8d4b0426db25c775c780594c1a95e7ab26076a74c863ad83228aacd1820",
+      "dimensions": [
+        512,
+        32
+      ]
+    },
+    {
+      "category": "ui_chrome",
+      "filename": "UI_Button_Active.png",
+      "relative_path": "ui_chrome/UI_Button_Active.png",
+      "source": "M:\\DevilApproaches_Masters\\generated_local\\ui\\chrome\\UI_Button_Active.png",
+      "bytes": 36802,
+      "sha256": "63a3c86e4310c40801762a05a560734c5930628d234d8895ee312167c7c0faac",
+      "dimensions": [
+        256,
+        64
+      ]
+    },
+    {
+      "category": "ui_chrome",
+      "filename": "UI_Button_Hover.png",
+      "relative_path": "ui_chrome/UI_Button_Hover.png",
+      "source": "M:\\DevilApproaches_Masters\\generated_local\\ui\\chrome\\UI_Button_Hover.png",
+      "bytes": 34114,
+      "sha256": "7aed0b61f63d9525cc830063cf7206809c64e3c16eeebe39a04ede8bd193f255",
+      "dimensions": [
+        256,
+        64
+      ]
+    },
+    {
+      "category": "ui_chrome",
+      "filename": "UI_Button_Normal.png",
+      "relative_path": "ui_chrome/UI_Button_Normal.png",
+      "source": "M:\\DevilApproaches_Masters\\generated_local\\ui\\chrome\\UI_Button_Normal.png",
+      "bytes": 29756,
+      "sha256": "61eba51eaebc7601da939108e474190718cff2799bd82884406a375f6375e926",
+      "dimensions": [
+        256,
+        64
+      ]
+    },
+    {
+      "category": "ui_chrome",
+      "filename": "UI_Panel_Frame.png",
+      "relative_path": "ui_chrome/UI_Panel_Frame.png",
+      "source": "M:\\DevilApproaches_Masters\\generated_local\\ui\\chrome\\UI_Panel_Frame.png",
+      "bytes": 231183,
+      "sha256": "6b8614d584bc6795b29476dfed74e2be0fa2be6adb7aa267eaa4fac6098b890d",
+      "dimensions": [
+        512,
+        256
+      ]
+    },
+    {
+      "category": "ui_chrome",
+      "filename": "UI_Sidebar_Clasp.png",
+      "relative_path": "ui_chrome/UI_Sidebar_Clasp.png",
+      "source": "M:\\DevilApproaches_Masters\\generated_local\\ui\\chrome\\UI_Sidebar_Clasp.png",
+      "bytes": 983,
+      "sha256": "0f0666a494fd32a1da6c56c417c520ee9c6169493efa72341c8d91e6b5127f45",
+      "dimensions": [
+        64,
+        128
+      ]
+    },
+    {
+      "category": "ui_chrome",
+      "filename": "UI_TopBar_Gothic.png",
+      "relative_path": "ui_chrome/UI_TopBar_Gothic.png",
+      "source": "M:\\DevilApproaches_Masters\\generated_local\\ui\\chrome\\UI_TopBar_Gothic.png",
+      "bytes": 133978,
+      "sha256": "382d2c8345e24bf9d97843a237e7302fb2ba0d3d02333b134ce8e46bcbf30b5c",
+      "dimensions": [
+        1920,
+        64
+      ]
+    },
+    {
+      "category": "fonts",
+      "filename": "CrimsonText-Regular.ttf",
+      "relative_path": "fonts/CrimsonText-Regular.ttf",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\fonts\\crimson-text\\CrimsonText-Regular.ttf",
+      "bytes": 107200,
+      "sha256": "48e6c5d5ad1d01599d374ecb817e15890d1feb3b8a3a88e527d44c90389e1f06"
+    },
+    {
+      "category": "fonts",
+      "filename": "OFL.txt",
+      "relative_path": "fonts/OFL.txt",
+      "source": "C:\\Dev\\DevilApproaches\\docs\\design\\assets\\fonts\\crimson-text\\OFL.txt",
+      "bytes": 4393,
+      "sha256": "50fd67cddc097377a5c871e8452b778bc5aedfa3480a705cb27c5e3a078218df"
+    },
+    {
+      "category": "models_3d_glb",
+      "filename": "CHR_C02_COMMANDER_MASTER.glb",
+      "relative_path": "models_3d_glb/CHR_C02_COMMANDER_MASTER.glb",
+      "source": "M:\\DevilApproaches_Masters\\meshes\\CHR_C02_COMMANDER_MASTER.glb",
+      "bytes": 4873896,
+      "sha256": "97f1add697a89cc56a79679b3390cebb67b902db76567e62dd26428dddc933a5"
+    },
+    {
+      "category": "models_3d_glb",
+      "filename": "CHR_C03_ARCHIVIST_MASTER.glb",
+      "relative_path": "models_3d_glb/CHR_C03_ARCHIVIST_MASTER.glb",
+      "source": "M:\\DevilApproaches_Masters\\meshes\\CHR_C03_ARCHIVIST_MASTER.glb",
+      "bytes": 4447744,
+      "sha256": "181be2d3dc8d1b3470b73df5e7502e05d3e3d5b477e81558f91d984ec3b3ac9e"
+    },
+    {
+      "category": "models_3d_glb",
+      "filename": "CHR_C04_OVERSEER_MASTER.glb",
+      "relative_path": "models_3d_glb/CHR_C04_OVERSEER_MASTER.glb",
+      "source": "M:\\DevilApproaches_Masters\\meshes\\CHR_C04_OVERSEER_MASTER.glb",
+      "bytes": 4543340,
+      "sha256": "17b4827ebf70f54a0e90ce5a96be8f20c3440ef89b2d87121146216df1c42b56"
+    },
+    {
+      "category": "models_3d_glb",
+      "filename": "CHR_C05_ENVOY_MASTER.glb",
+      "relative_path": "models_3d_glb/CHR_C05_ENVOY_MASTER.glb",
+      "source": "M:\\DevilApproaches_Masters\\meshes\\CHR_C05_ENVOY_MASTER.glb",
+      "bytes": 3660392,
+      "sha256": "7dffe280c857f7002664579db2ac857294656c570328ce6d2d67bb2a72e37415"
+    },
+    {
+      "category": "models_3d_glb",
+      "filename": "ENV_BASALT_PILLAR_01.glb",
+      "relative_path": "models_3d_glb/ENV_BASALT_PILLAR_01.glb",
+      "source": "M:\\DevilApproaches_Masters\\meshes\\ENV_BASALT_PILLAR_01.glb",
+      "bytes": 4176576,
+      "sha256": "ce68fd62d602d625fc750907de10037185da72a58751682cc92481ee5716db2f"
+    },
+    {
+      "category": "models_3d_glb",
+      "filename": "ENV_LIMESTONE_WALL_MOD_01.glb",
+      "relative_path": "models_3d_glb/ENV_LIMESTONE_WALL_MOD_01.glb",
+      "source": "M:\\DevilApproaches_Masters\\meshes\\ENV_LIMESTONE_WALL_MOD_01.glb",
+      "bytes": 5715376,
+      "sha256": "ac9c5d9d6f1f1394a2152489f2762ff2f2fae32e9b63b0a8e97f60d89d358b34"
+    },
+    {
+      "category": "models_3d_glb",
+      "filename": "ENV_ORE_VEIN_01.glb",
+      "relative_path": "models_3d_glb/ENV_ORE_VEIN_01.glb",
+      "source": "M:\\DevilApproaches_Masters\\meshes\\ENV_ORE_VEIN_01.glb",
+      "bytes": 5572372,
+      "sha256": "c74bc3775bdd88a01fa073a70764a1a73e527ec8d68ec969cbb122a7579fe0b3"
+    },
+    {
+      "category": "models_3d_glb",
+      "filename": "PROP_GATE_COLOSSUS_BRAZIER_01.glb",
+      "relative_path": "models_3d_glb/PROP_GATE_COLOSSUS_BRAZIER_01.glb",
+      "source": "M:\\DevilApproaches_Masters\\meshes\\PROP_GATE_COLOSSUS_BRAZIER_01.glb",
+      "bytes": 5218872,
+      "sha256": "7cba0fd0fd0b091fd3911f3906232e73a1c940433814349c30096a3a0a00245e"
+    },
+    {
+      "category": "models_3d_glb",
+      "filename": "ENV_GALLERY_DAIS.glb",
+      "relative_path": "models_3d_glb/ENV_GALLERY_DAIS.glb",
+      "source": "M:\\DevilApproaches_Masters\\generated_local\\meshes\\ENV_GALLERY_DAIS.glb",
+      "bytes": 46664,
+      "sha256": "b689df82dab7e86136ae0379849b924e0f1d0ff46cb8e58c6ff9bc4d03b4ed40"
+    },
+    {
+      "category": "models_3d_glb",
+      "filename": "ENV_GALLERY_SANCTUM.glb",
+      "relative_path": "models_3d_glb/ENV_GALLERY_SANCTUM.glb",
+      "source": "M:\\DevilApproaches_Masters\\generated_local\\meshes\\ENV_GALLERY_SANCTUM.glb",
+      "bytes": 429736,
+      "sha256": "c9fdbebb10a1daed63199d0b6aa1f0c49276cb444ee0e17b70b4eed42c343298"
+    },
+    {
+      "category": "models_3d_glb",
+      "filename": "ENV_HEART_SCULPTED.glb",
+      "relative_path": "models_3d_glb/ENV_HEART_SCULPTED.glb",
+      "source": "M:\\DevilApproaches_Masters\\generated_local\\meshes\\ENV_HEART_SCULPTED.glb",
+      "bytes": 248600,
+      "sha256": "7c711055976c7e456531b04963a8f4becc24506e44270a0343b39e0c83b386d5"
+    },
+    {
+      "category": "models_3d_glb",
+      "filename": "ENV_HEART_SHRINE_DAIS.glb",
+      "relative_path": "models_3d_glb/ENV_HEART_SHRINE_DAIS.glb",
+      "source": "M:\\DevilApproaches_Masters\\generated_local\\meshes\\ENV_HEART_SHRINE_DAIS.glb",
+      "bytes": 241436,
+      "sha256": "a43eb818dc362ada9285b4fa4f86f4fd5be27c2ada04c7267f4d0aab081b0381"
+    },
+    {
+      "category": "models_3d_glb",
+      "filename": "ENV_WALL_DIRT_VAR_A.glb",
+      "relative_path": "models_3d_glb/ENV_WALL_DIRT_VAR_A.glb",
+      "source": "M:\\DevilApproaches_Masters\\generated_local\\meshes\\ENV_WALL_DIRT_VAR_A.glb",
+      "bytes": 20116,
+      "sha256": "8a83c9660e9baaeb63d1ed5f2ce809b78b681463f7fa496c979daa6830af356f"
+    },
+    {
+      "category": "models_3d_glb",
+      "filename": "ENV_WALL_DIRT_VAR_B.glb",
+      "relative_path": "models_3d_glb/ENV_WALL_DIRT_VAR_B.glb",
+      "source": "M:\\DevilApproaches_Masters\\generated_local\\meshes\\ENV_WALL_DIRT_VAR_B.glb",
+      "bytes": 21332,
+      "sha256": "b15e40adaf03846ce038dec59980ff49651f8556d853abd719e97f0ac80f0c3b"
+    },
+    {
+      "category": "models_3d_glb",
+      "filename": "ENV_WALL_FORTIFIED.glb",
+      "relative_path": "models_3d_glb/ENV_WALL_FORTIFIED.glb",
+      "source": "M:\\DevilApproaches_Masters\\generated_local\\meshes\\ENV_WALL_FORTIFIED.glb",
+      "bytes": 9676,
+      "sha256": "57c68b1453f5757582a782a5a799261fe52399f70dfe204190819462a55af1e4"
+    },
+    {
+      "category": "audio_sfx",
+      "filename": "SFX_CLAIM_CHIME_01.wav",
+      "relative_path": "audio_sfx/SFX_CLAIM_CHIME_01.wav",
+      "source": "M:\\DevilApproaches_Masters\\audio\\delivery\\sfx\\SFX_CLAIM_CHIME_01.wav",
+      "bytes": 122502,
+      "sha256": "0a22b29c0583922bd60f97f1d3d661248a464b219726a21df81a388e915bc533"
+    },
+    {
+      "category": "audio_sfx",
+      "filename": "SFX_COIN_DEPOSIT_01.wav",
+      "relative_path": "audio_sfx/SFX_COIN_DEPOSIT_01.wav",
+      "source": "M:\\DevilApproaches_Masters\\audio\\delivery\\sfx\\SFX_COIN_DEPOSIT_01.wav",
+      "bytes": 43302,
+      "sha256": "77bf6206a9d0d42fc4a898b6cc484e76c36c61fea90274ac6a45558e5449a4b1"
+    },
+    {
+      "category": "audio_sfx",
+      "filename": "SFX_DIG_STRIKE_01.wav",
+      "relative_path": "audio_sfx/SFX_DIG_STRIKE_01.wav",
+      "source": "M:\\DevilApproaches_Masters\\audio\\delivery\\sfx\\SFX_DIG_STRIKE_01.wav",
+      "bytes": 50502,
+      "sha256": "0d0559b687d531157b1b5fbe422da0072d893690ddfd4622968d50da33e0f3f0"
+    },
+    {
+      "category": "audio_sfx",
+      "filename": "SFX_ERROR_BUZZ_01.wav",
+      "relative_path": "audio_sfx/SFX_ERROR_BUZZ_01.wav",
+      "source": "M:\\DevilApproaches_Masters\\audio\\delivery\\sfx\\SFX_ERROR_BUZZ_01.wav",
+      "bytes": 40422,
+      "sha256": "c309cad8cbc73e4cfd444b15918352ea01ce1012910ddc99d0729e21f64fa606"
+    },
+    {
+      "category": "audio_sfx",
+      "filename": "SFX_ORE_DROP_01.wav",
+      "relative_path": "audio_sfx/SFX_ORE_DROP_01.wav",
+      "source": "M:\\DevilApproaches_Masters\\audio\\delivery\\sfx\\SFX_ORE_DROP_01.wav",
+      "bytes": 64902,
+      "sha256": "2eb4a2270af7054e0a0b14d2f8916ee637179cfb4c2f09c659975e757763ccc0"
+    },
+    {
+      "category": "audio_sfx",
+      "filename": "SFX_RAID_HORN_01.wav",
+      "relative_path": "audio_sfx/SFX_RAID_HORN_01.wav",
+      "source": "M:\\DevilApproaches_Masters\\audio\\delivery\\sfx\\SFX_RAID_HORN_01.wav",
+      "bytes": 374502,
+      "sha256": "a2163ea82a1c524f9fe04dddfc08afe5f1de6349a7b2d8454f3bd6c924c6b894"
+    },
+    {
+      "category": "audio_sfx",
+      "filename": "SFX_ROOM_BUILD_01.wav",
+      "relative_path": "audio_sfx/SFX_ROOM_BUILD_01.wav",
+      "source": "M:\\DevilApproaches_Masters\\audio\\delivery\\sfx\\SFX_ROOM_BUILD_01.wav",
+      "bytes": 79302,
+      "sha256": "0d82447e1a01253d90d5751d981caa4fdc546dabe6046b839c7665f86d4e39ca"
+    },
+    {
+      "category": "audio_sfx",
+      "filename": "SFX_UI_CLICK_01.wav",
+      "relative_path": "audio_sfx/SFX_UI_CLICK_01.wav",
+      "source": "M:\\DevilApproaches_Masters\\audio\\delivery\\sfx\\SFX_UI_CLICK_01.wav",
+      "bytes": 13062,
+      "sha256": "cbf3e4e7073773a149b70f04ad71328d6f65dd8c23553c3b7b67fb542f620032"
+    },
+    {
+      "category": "lore_data",
+      "filename": "creatures.json",
+      "relative_path": "lore_data/creatures.json",
+      "source": "C:\\Dev\\DevilApproaches\\data\\manifests\\creatures.json",
+      "bytes": 16665,
+      "sha256": "9205f975c9b46af9bec5d63227ca65f2da4c88dfd0675f760b39bb505e473834"
+    },
+    {
+      "category": "lore_data",
+      "filename": "rooms_0_to_10.json",
+      "relative_path": "lore_data/rooms_0_to_10.json",
+      "source": "C:\\Dev\\DevilApproaches\\data\\manifests\\rooms_0_to_10.json",
+      "bytes": 159976,
+      "sha256": "2c2e78c3ed374b56ef34350d00f1f550fae17a737c5c1c7e6617154a18bea4a8"
+    },
+    {
+      "category": "lore_data",
+      "filename": "campaign_bosses.json",
+      "relative_path": "lore_data/campaign_bosses.json",
+      "source": "C:\\Dev\\DevilApproaches\\data\\manifests\\campaign_bosses.json",
+      "bytes": 11074,
+      "sha256": "66d195490bcc6186bd1142dd0c52ccc93e1f97b52c81dbdf618c83a9f8396f24"
+    },
+    {
+      "category": "lore_data",
+      "filename": "campaign.json",
+      "relative_path": "lore_data/campaign.json",
+      "source": "C:\\Dev\\DevilApproaches\\data\\manifests\\campaign.json",
+      "bytes": 1156,
+      "sha256": "0b7a01766f659498246fd38a7be7bb2311af2d1ff9bc28887562494407efc5b7"
+    },
+    {
+      "category": "lore_data",
+      "filename": "unit_portraits.json",
+      "relative_path": "lore_data/unit_portraits.json",
+      "source": "C:\\Dev\\DevilApproaches\\data\\manifests\\unit_portraits.json",
+      "bytes": 15865,
+      "sha256": "eb5ded3498855bad690265cbf1a3ec2eb6d0d0c2e3d4dc10e56e7028ad31f3c4"
+    },
+    {
+      "category": "lore_data",
+      "filename": "resources.json",
+      "relative_path": "lore_data/resources.json",
+      "source": "C:\\Dev\\DevilApproaches\\data\\manifests\\resources.json",
+      "bytes": 1389,
+      "sha256": "d8a64ff8ffb01a03447508ec62a6503127c59893d28b468ac512c581f669fc10"
+    }
+  ]
+}

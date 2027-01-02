@@ -187,6 +187,24 @@ private:
     UPROPERTY(VisibleAnywhere)
     UHierarchicalInstancedStaticMeshComponent* SelectedRoomInstances;
 
+    UPROPERTY(VisibleAnywhere)
+    UHierarchicalInstancedStaticMeshComponent* WaterSurfaceInstances;
+
+    UPROPERTY(VisibleAnywhere)
+    UHierarchicalInstancedStaticMeshComponent* DoorInstances;
+
+    UPROPERTY(VisibleAnywhere)
+    UHierarchicalInstancedStaticMeshComponent* DoorLockedInstances;
+
+    UPROPERTY(VisibleAnywhere)
+    UHierarchicalInstancedStaticMeshComponent* TrapInstances;
+
+    UPROPERTY(VisibleAnywhere)
+    UHierarchicalInstancedStaticMeshComponent* EnemyPortalInstances;
+
+    UPROPERTY(VisibleAnywhere)
+    UHierarchicalInstancedStaticMeshComponent* BossNodeInstances;
+
     UPROPERTY(Transient)
     UStaticMesh* CachedCubeMesh = nullptr;
 
@@ -239,6 +257,15 @@ private:
 
     UPROPERTY(Transient)
     UMaterialInstanceDynamic* SelectedRoomMat = nullptr;
+
+    UPROPERTY(Transient)
+    UMaterialInstanceDynamic* WaterSurfaceMat = nullptr;
+
+    UPROPERTY(Transient)
+    UMaterialInstanceDynamic* DoorLockedMat = nullptr;
+
+    UPROPERTY(Transient)
+    UMaterialInstanceDynamic* TrapMat = nullptr;
 
     UPROPERTY(Transient)
     UMaterialInstanceDynamic* HoverMat = nullptr;

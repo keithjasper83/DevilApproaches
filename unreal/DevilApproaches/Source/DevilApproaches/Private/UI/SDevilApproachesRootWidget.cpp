@@ -1,4 +1,8 @@
 #include "UI/SDevilApproachesRootWidget.h"
+#include "DungeonPlayerController.h"
+#include "Engine/TextureRenderTarget2D.h"
+#include "ImageUtils.h"
+#include "Kismet/KismetSystemLibrary.h"
 #include "DungeonAudioSubsystem.h"
 #include "ImageUtils.h"
 #include "Misc/Paths.h"
@@ -85,6 +89,20 @@ void SDevilApproachesRootWidget::Construct(const FArguments& InArgs)
             SAssignNew(TooltipDescText, STextBlock).Font(TipBodyFont).ColorAndOpacity(DevilUI::ColText).AutoWrapText(true)
         ];
 
+    if (UTexture2D* CrestTex = FImageUtils::ImportFileAsTexture2D(FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("Content/DevilApproaches/UI/MainMenu/UI_MainMenu_CrestPanel.png"))))
+    {
+        GalleryConceptTextures.Add(TStrongObjectPtr<UTexture2D>(CrestTex));
+        MainMenuCrestBrush = MakeShared<FSlateBrush>();
+        MainMenuCrestBrush->SetResourceObject(CrestTex);
+        MainMenuCrestBrush->ImageSize = FVector2D(450.0f, 630.0f);
+    }
+    if (UTexture2D* RibbonTex = FImageUtils::ImportFileAsTexture2D(FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("Content/DevilApproaches/UI/MainMenu/UI_MainMenu_HoverRibbon.png"))))
+    {
+        GalleryConceptTextures.Add(TStrongObjectPtr<UTexture2D>(RibbonTex));
+        MainMenuRibbonBrush = MakeShared<FSlateBrush>();
+        MainMenuRibbonBrush->SetResourceObject(RibbonTex);
+        MainMenuRibbonBrush->ImageSize = FVector2D(360.0f, 56.0f);
+    }
     ChildSlot
     [
         SNew(SOverlay)
@@ -441,18 +459,7 @@ void SDevilApproachesRootWidget::Construct(const FArguments& InArgs)
             .OnFocusInput_Lambda([GetHUD]() { if (ADevilApproachesHUD* H = GetHUD()) H->HandleFocusDebugInputFromUI(); })
         ]
 
-        + SOverlay::Slot()
-        [
-            SAssignNew(OptionsModal, SDevilOptionsModal)
-            .Resources(Resources)
-            .Visibility(EVisibility::Collapsed)
-            .OnCloseOptions_Lambda([GetHUD]() { if (ADevilApproachesHUD* H = GetHUD()) H->HandleCloseOptionsFromUI(); })
-            .OnToggleBlood_Lambda([GetHUD]() { if (ADevilApproachesHUD* H = GetHUD()) H->HandleToggleBloodFromUI(); })
-            .OnSelectResumeSpeed_Lambda([GetHUD](int32 Spd) { if (ADevilApproachesHUD* H = GetHUD()) H->HandleSelectResumeSpeedFromUI(Spd); })
-            .OnAudioDown_Lambda([GetHUD]() { if (ADevilApproachesHUD* H = GetHUD()) H->HandleAdjustVolumeFromUI(-0.10f); })
-            .OnAudioUp_Lambda([GetHUD]() { if (ADevilApproachesHUD* H = GetHUD()) H->HandleAdjustVolumeFromUI(0.10f); })
-            .OnAudioMute_Lambda([GetHUD]() { if (ADevilApproachesHUD* H = GetHUD()) H->HandleToggleMuteFromUI(); })
-        ]
+        // Options modal is mounted after MainMenuOverlay so it renders on top of the Main Menu
 
         + SOverlay::Slot()
         [
@@ -465,228 +472,94 @@ void SDevilApproachesRootWidget::Construct(const FArguments& InArgs)
         [
             SAssignNew(MainMenuOverlay, SBorder)
             .BorderImage(FCoreStyle::Get().GetBrush("NoBrush"))
-            .Visibility(EVisibility::Visible)
-            .Padding(FMargin(72.0f, 0.0f, 0.0f, 0.0f))
-            .HAlign(HAlign_Left)
+            .Visibility(EVisibility::SelfHitTestInvisible)
+            .Padding(FMargin(0.0f, 0.0f, 110.0f, 0.0f))
+            .HAlign(HAlign_Right)
             .VAlign(VAlign_Center)
             [
-                SNew(SBorder)
-                .BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush"))
-                .BorderBackgroundColor(FLinearColor(0.02f, 0.015f, 0.022f, 0.78f))
-                .Padding(FMargin(36.0f, 32.0f))
+                SNew(SBox)
+                .WidthOverride(450.0f)
+                .HeightOverride(630.0f)
                 [
-                    SNew(SVerticalBox)
-                    + SVerticalBox::Slot().AutoHeight().Padding(0.0f, 0.0f, 0.0f, 6.0f)
+                    SNew(SOverlay)
+                    + SOverlay::Slot()
                     [
-                        SNew(SButton)
-                        .ButtonStyle(Resources->InvisibleButtonStyle.Get())
-                        .IsFocusable(false)
-                        .ContentPadding(FMargin(0.0f))
-                        .OnClicked_Lambda([this, GetHUD]()
-                        {
-                            static const TCHAR* kEasterEggs[] = {
-                                TEXT("Stop poking the Heart."),
-                                TEXT("It remembers your cursor."),
-                                TEXT("The Bellback hears you."),
-                                TEXT("Fine. One free sinister chuckle.")
-                            };
-                            if (MenuEasterEggText.IsValid())
-                            {
-                                MenuEasterEggText->SetText(FText::FromString(kEasterEggs[MenuEasterEggClicks % UE_ARRAY_COUNT(kEasterEggs)]));
-                            }
-                            ++MenuEasterEggClicks;
-                            if (ADevilApproachesHUD* H = GetHUD())
-                            {
-                                if (UDungeonAudioSubsystem* Audio = H->GetWorld()->GetGameInstance()->GetSubsystem<UDungeonAudioSubsystem>())
-                                {
-                                    Audio->PlaySfxCue(TEXT("sfx_heart_pulse"));
-                                }
-                            }
-                            return FReply::Handled();
-                        })
+                        SNew(SImage)
+                        .Image(MainMenuCrestBrush.IsValid() ? MainMenuCrestBrush.Get() : Resources->GetTextureBrush(TEXT("HUD_Reference_Plaque")))
+                    ]
+                    + SOverlay::Slot()
+                    .Padding(FMargin(44.0f, 78.0f, 44.0f, 64.0f))
+                    [
+                        SNew(SVerticalBox)
+                        + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.0f, 0.0f, 0.0f, 4.0f)
                         [
                             SNew(STextBlock)
                             .Text(FText::FromString(TEXT("DEVIL APPROACHES")))
-                            .Font(FCoreStyle::GetDefaultFontStyle("Bold", 32))
-                            .ColorAndOpacity(DevilUI::ColGold)
+                            .Font(FCoreStyle::GetDefaultFontStyle("Bold", 23))
+                            .ColorAndOpacity(FLinearColor(0.96f, 0.92f, 0.89f, 1.0f))
+                            .ShadowOffset(FVector2D(1.0f, 2.0f))
+                            .ShadowColorAndOpacity(FLinearColor(0.0f, 0.0f, 0.0f, 0.85f))
                         ]
-                    ]
-                    + SVerticalBox::Slot().AutoHeight().Padding(0.0f, 0.0f, 0.0f, 22.0f)
-                    [
-                        SAssignNew(MenuEasterEggText, STextBlock)
-                        .Text(FText::FromString(TEXT("THE DEEPHOLD AWAITS")))
-                        .Font(FCoreStyle::GetDefaultFontStyle("Italic", 13))
-                        .ColorAndOpacity(DevilUI::ColMuted)
-                    ]
-                    + SVerticalBox::Slot().AutoHeight().Padding(0.0f, 0.0f, 0.0f, 10.0f)
-                    [
-                        SNew(SButton)
-                        .ButtonStyle(Resources->InvisibleButtonStyle.Get())
-                        .IsFocusable(false)
-                        .OnHovered_Lambda([GetHUD]()
-                        {
-                            if (ADevilApproachesHUD* H = GetHUD())
-                                if (UDungeonAudioSubsystem* Audio = H->GetWorld()->GetGameInstance()->GetSubsystem<UDungeonAudioSubsystem>())
-                                    Audio->PlaySfxCue(TEXT("sfx_ui_hover"));
-                        })
-                        .OnClicked_Lambda([this, GetHUD]()
-                        {
-                            bMainMenuActive = false;
-                            TransitionLoadSec = 0.0f;
-                            if (MainMenuOverlay.IsValid()) MainMenuOverlay->SetVisibility(EVisibility::Collapsed);
-                            if (LoadingSplashImage.IsValid()) LoadingSplashImage->SetVisibility(EVisibility::Collapsed);
-                            if (LoadingBackdropBorder.IsValid())
-                            {
-                                LoadingBackdropBorder->SetBorderBackgroundColor(FLinearColor(0.0f, 0.0f, 0.0f, 0.0f));
-                                LoadingBackdropBorder->SetVisibility(EVisibility::Visible);
-                            }
-                            if (ADevilApproachesHUD* H = GetHUD())
-                            {
-                                if (UDungeonSimSubsystem* SS = H->GetWorld()->GetGameInstance()->GetSubsystem<UDungeonSimSubsystem>())
-                                {
-                                    SS->bPendingLoadSave = true;
-                                    SS->SetMenuFlowPhase(EMenuFlowPhase::LoadingIntoGame);
-                                }
-                                if (UDungeonAudioSubsystem* Audio = H->GetWorld()->GetGameInstance()->GetSubsystem<UDungeonAudioSubsystem>())
-                                    Audio->PlaySfxCue(TEXT("sfx_ui_click"));
-                            }
-                            return FReply::Handled();
-                        })
+                        + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.0f, 0.0f, 0.0f, 26.0f)
                         [
-                            SNew(SBorder)
-                            .BorderImage(Resources->GetTextureBrush(TEXT("HUD_Reference_Tiles")))
-                            .Padding(FMargin(28.0f, 10.0f))
-                            [
-                                SNew(STextBlock)
-                                .Text(FText::FromString(TEXT("Continue")))
-                                .Font(FCoreStyle::GetDefaultFontStyle("Medium", 16))
-                                .ColorAndOpacity(DevilUI::ColGold)
-                            ]
+                            SAssignNew(MenuEasterEggText, STextBlock)
+                            .Text(FText::FromString(TEXT("T H E   D E E P H O L D   A W A I T S")))
+                            .Font(FCoreStyle::GetDefaultFontStyle("Regular", 9))
+                            .ColorAndOpacity(FLinearColor(0.76f, 0.68f, 0.65f, 1.0f))
                         ]
-                    ]
-                    + SVerticalBox::Slot().AutoHeight().Padding(0.0f, 0.0f, 0.0f, 10.0f)
-                    [
-                        SAssignNew(NewGameButton, SButton)
-                        .ButtonStyle(Resources->InvisibleButtonStyle.Get())
-                        .IsFocusable(false)
-                        .OnHovered_Lambda([GetHUD]()
-                        {
-                            if (ADevilApproachesHUD* H = GetHUD())
-                                if (UDungeonAudioSubsystem* Audio = H->GetWorld()->GetGameInstance()->GetSubsystem<UDungeonAudioSubsystem>())
-                                    Audio->PlaySfxCue(TEXT("sfx_ui_hover"));
-                        })
-                        .OnClicked_Lambda([this]()
-                        {
-                            TriggerMainMenuAction(false);
-                            return FReply::Handled();
-                        })
+                        + SVerticalBox::Slot().AutoHeight().Padding(0.0f, 2.0f)
                         [
-                            SNew(SBorder)
-                            .BorderImage(Resources->GetTextureBrush(TEXT("HUD_Reference_Tiles")))
-                            .Padding(FMargin(28.0f, 10.0f))
-                            [
-                                SNew(STextBlock)
-                                .Text(FText::FromString(TEXT("New Game")))
-                                .Font(FCoreStyle::GetDefaultFontStyle("Medium", 16))
-                                .ColorAndOpacity(DevilUI::ColGold)
-                            ]
+                            SNew(SButton)
+                            .ButtonStyle(Resources->InvisibleButtonStyle.Get())
+                            .IsFocusable(false)
+                            .OnHovered_Lambda([this, GetHUD]() { HoveredMenuIndex = 0; if (ADevilApproachesHUD* H = GetHUD()) if (UDungeonAudioSubsystem* Audio = H->GetWorld()->GetGameInstance()->GetSubsystem<UDungeonAudioSubsystem>()) Audio->PlaySfxCue(TEXT("sfx_ui_hover")); })
+                            .OnClicked_Lambda([this, GetHUD]() { bMainMenuActive = false; TransitionLoadSec = 0.0f; if (MainMenuOverlay.IsValid()) MainMenuOverlay->SetVisibility(EVisibility::Collapsed); if (LoadingSplashImage.IsValid()) LoadingSplashImage->SetVisibility(EVisibility::Collapsed); if (LoadingBackdropBorder.IsValid()) { LoadingBackdropBorder->SetBorderBackgroundColor(FLinearColor(0.0f, 0.0f, 0.0f, 0.0f)); LoadingBackdropBorder->SetVisibility(EVisibility::Visible); } if (ADevilApproachesHUD* H = GetHUD()) { if (UDungeonSimSubsystem* SS = H->GetWorld()->GetGameInstance()->GetSubsystem<UDungeonSimSubsystem>()) { SS->bPendingLoadSave = true; SS->SetMenuFlowPhase(EMenuFlowPhase::LoadingIntoGame); } if (UDungeonAudioSubsystem* Audio = H->GetWorld()->GetGameInstance()->GetSubsystem<UDungeonAudioSubsystem>()) Audio->PlaySfxCue(TEXT("sfx_ui_click")); } return FReply::Handled(); })
+                            [ SNew(SBox).HeightOverride(48.0f) [ SNew(SOverlay) + SOverlay::Slot() [ SNew(SImage).Visibility_Lambda([this]() { return HoveredMenuIndex == 0 ? EVisibility::Visible : EVisibility::Collapsed; }).Image(MainMenuRibbonBrush.IsValid() ? MainMenuRibbonBrush.Get() : Resources->GetTextureBrush(TEXT("HUD_Reference_Tiles"))) ] + SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center) [ SNew(STextBlock).Text(FText::FromString(TEXT("Continue"))).Font(FCoreStyle::GetDefaultFontStyle("Regular", 16)).ColorAndOpacity(FLinearColor(0.96f, 0.92f, 0.89f, 1.0f)) ] ] ]
                         ]
-                    ]
-                    + SVerticalBox::Slot().AutoHeight().Padding(0.0f, 0.0f, 0.0f, 10.0f)
-                    [
-                        SNew(SButton)
-                        .ButtonStyle(Resources->InvisibleButtonStyle.Get())
-                        .IsFocusable(false)
-                        .OnHovered_Lambda([GetHUD]()
-                        {
-                            if (ADevilApproachesHUD* H = GetHUD())
-                            {
-                                if (UDungeonAudioSubsystem* Audio = H->GetWorld()->GetGameInstance()->GetSubsystem<UDungeonAudioSubsystem>())
-                                    Audio->PlaySfxCue(TEXT("sfx_ui_hover"));
-                            }
-                        })
-                        .OnClicked_Lambda([GetHUD]()
-                        {
-                            if (ADevilApproachesHUD* H = GetHUD())
-                            {
-                                if (UDungeonAudioSubsystem* Audio = H->GetWorld()->GetGameInstance()->GetSubsystem<UDungeonAudioSubsystem>())
-                                    Audio->PlaySfxCue(TEXT("sfx_ui_click"));
-                                H->HandleOpenOptionsFromUI();
-                            }
-                            return FReply::Handled();
-                        })
+                        + SVerticalBox::Slot().AutoHeight().Padding(0.0f, 2.0f)
                         [
-                            SNew(SBorder)
-                            .BorderImage(Resources->GetTextureBrush(TEXT("HUD_Reference_Tiles")))
-                            .Padding(FMargin(28.0f, 10.0f))
-                            [
-                                SNew(STextBlock)
-                                .Text(FText::FromString(TEXT("Options")))
-                                .Font(FCoreStyle::GetDefaultFontStyle("Medium", 16))
-                                .ColorAndOpacity(DevilUI::ColParchment)
-                            ]
+                            SAssignNew(NewGameButton, SButton)
+                            .ButtonStyle(Resources->InvisibleButtonStyle.Get())
+                            .IsFocusable(false)
+                            .OnHovered_Lambda([this, GetHUD]() { HoveredMenuIndex = 1; if (ADevilApproachesHUD* H = GetHUD()) if (UDungeonAudioSubsystem* Audio = H->GetWorld()->GetGameInstance()->GetSubsystem<UDungeonAudioSubsystem>()) Audio->PlaySfxCue(TEXT("sfx_ui_hover")); })
+                            .OnClicked_Lambda([this]() { TriggerMainMenuAction(false); return FReply::Handled(); })
+                            [ SNew(SBox).HeightOverride(48.0f) [ SNew(SOverlay) + SOverlay::Slot() [ SNew(SImage).Visibility_Lambda([this]() { return HoveredMenuIndex == 1 ? EVisibility::Visible : EVisibility::Collapsed; }).Image(MainMenuRibbonBrush.IsValid() ? MainMenuRibbonBrush.Get() : Resources->GetTextureBrush(TEXT("HUD_Reference_Tiles"))) ] + SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center) [ SNew(STextBlock).Text(FText::FromString(TEXT("New Game"))).Font(FCoreStyle::GetDefaultFontStyle("Regular", 16)).ColorAndOpacity(FLinearColor(0.96f, 0.92f, 0.89f, 1.0f)) ] ] ]
                         ]
-                    ]
-                    + SVerticalBox::Slot().AutoHeight().Padding(0.0f, 0.0f, 0.0f, 10.0f)
-                    [
-                        SNew(SButton)
-                        .ButtonStyle(Resources->InvisibleButtonStyle.Get())
-                        .IsFocusable(false)
-                        .OnHovered_Lambda([GetHUD]()
-                        {
-                            if (ADevilApproachesHUD* H = GetHUD())
-                                if (UDungeonAudioSubsystem* Audio = H->GetWorld()->GetGameInstance()->GetSubsystem<UDungeonAudioSubsystem>())
-                                    Audio->PlaySfxCue(TEXT("sfx_ui_hover"));
-                        })
-                        .OnClicked_Lambda([this, GetHUD]()
-                        {
-                            bCreditsOpen = !bCreditsOpen;
-                            if (CreditsModal.IsValid()) CreditsModal->SetVisibility(bCreditsOpen ? EVisibility::Visible : EVisibility::Collapsed);
-                            if (ADevilApproachesHUD* H = GetHUD())
-                                if (UDungeonAudioSubsystem* Audio = H->GetWorld()->GetGameInstance()->GetSubsystem<UDungeonAudioSubsystem>())
-                                    Audio->PlaySfxCue(TEXT("sfx_ui_click"));
-                            return FReply::Handled();
-                        })
+                        + SVerticalBox::Slot().AutoHeight().Padding(0.0f, 2.0f)
                         [
-                            SNew(SBorder)
-                            .BorderImage(Resources->GetTextureBrush(TEXT("HUD_Reference_Tiles")))
-                            .Padding(FMargin(28.0f, 10.0f))
-                            [
-                                SNew(STextBlock)
-                                .Text(FText::FromString(TEXT("Credits")))
-                                .Font(FCoreStyle::GetDefaultFontStyle("Medium", 16))
-                                .ColorAndOpacity(DevilUI::ColParchment)
-                            ]
+                            SAssignNew(GalleryButton, SButton)
+                            .ButtonStyle(Resources->InvisibleButtonStyle.Get())
+                            .IsFocusable(false)
+                            .OnHovered_Lambda([this, GetHUD]() { HoveredMenuIndex = 2; if (ADevilApproachesHUD* H = GetHUD()) if (UDungeonAudioSubsystem* Audio = H->GetWorld()->GetGameInstance()->GetSubsystem<UDungeonAudioSubsystem>()) Audio->PlaySfxCue(TEXT("sfx_ui_hover")); })
+                            .OnClicked_Lambda([this]() { OpenGalleryModal(0, 0); return FReply::Handled(); })
+                            [ SNew(SBox).HeightOverride(48.0f) [ SNew(SOverlay) + SOverlay::Slot() [ SNew(SImage).Visibility_Lambda([this]() { return HoveredMenuIndex == 2 ? EVisibility::Visible : EVisibility::Collapsed; }).Image(MainMenuRibbonBrush.IsValid() ? MainMenuRibbonBrush.Get() : Resources->GetTextureBrush(TEXT("HUD_Reference_Tiles"))) ] + SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center) [ SNew(STextBlock).Text(FText::FromString(TEXT("Gallery"))).Font(FCoreStyle::GetDefaultFontStyle("Regular", 16)).ColorAndOpacity(FLinearColor(0.96f, 0.92f, 0.89f, 1.0f)) ] ] ]
                         ]
-                    ]
-                    + SVerticalBox::Slot().AutoHeight()
-                    [
-                        SNew(SButton)
-                        .ButtonStyle(Resources->InvisibleButtonStyle.Get())
-                        .IsFocusable(false)
-                        .OnHovered_Lambda([GetHUD]()
-                        {
-                            if (ADevilApproachesHUD* H = GetHUD())
-                            {
-                                if (UDungeonAudioSubsystem* Audio = H->GetWorld()->GetGameInstance()->GetSubsystem<UDungeonAudioSubsystem>())
-                                    Audio->PlaySfxCue(TEXT("sfx_ui_hover"));
-                            }
-                        })
-                        .OnClicked_Lambda([]()
-                        {
-                            FPlatformMisc::RequestExit(false);
-                            return FReply::Handled();
-                        })
+                        + SVerticalBox::Slot().AutoHeight().Padding(0.0f, 2.0f)
                         [
-                            SNew(SBorder)
-                            .BorderImage(Resources->GetTextureBrush(TEXT("HUD_Reference_Tiles")))
-                            .Padding(FMargin(28.0f, 10.0f))
-                            [
-                                SNew(STextBlock)
-                                .Text(FText::FromString(TEXT("Exit")))
-                                .Font(FCoreStyle::GetDefaultFontStyle("Medium", 16))
-                                .ColorAndOpacity(DevilUI::ColMuted)
-                            ]
+                            SNew(SButton)
+                            .ButtonStyle(Resources->InvisibleButtonStyle.Get())
+                            .IsFocusable(false)
+                            .OnHovered_Lambda([this, GetHUD]() { HoveredMenuIndex = 3; if (ADevilApproachesHUD* H = GetHUD()) if (UDungeonAudioSubsystem* Audio = H->GetWorld()->GetGameInstance()->GetSubsystem<UDungeonAudioSubsystem>()) Audio->PlaySfxCue(TEXT("sfx_ui_hover")); })
+                            .OnClicked_Lambda([GetHUD]() { if (ADevilApproachesHUD* H = GetHUD()) { if (UDungeonAudioSubsystem* Audio = H->GetWorld()->GetGameInstance()->GetSubsystem<UDungeonAudioSubsystem>()) Audio->PlaySfxCue(TEXT("sfx_ui_click")); H->HandleOpenOptionsFromUI(); } return FReply::Handled(); })
+                            [ SNew(SBox).HeightOverride(48.0f) [ SNew(SOverlay) + SOverlay::Slot() [ SNew(SImage).Visibility_Lambda([this]() { return HoveredMenuIndex == 3 ? EVisibility::Visible : EVisibility::Collapsed; }).Image(MainMenuRibbonBrush.IsValid() ? MainMenuRibbonBrush.Get() : Resources->GetTextureBrush(TEXT("HUD_Reference_Tiles"))) ] + SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center) [ SNew(STextBlock).Text(FText::FromString(TEXT("Options"))).Font(FCoreStyle::GetDefaultFontStyle("Regular", 16)).ColorAndOpacity(FLinearColor(0.96f, 0.92f, 0.89f, 1.0f)) ] ] ]
+                        ]
+                        + SVerticalBox::Slot().AutoHeight().Padding(0.0f, 2.0f)
+                        [
+                            SNew(SButton)
+                            .ButtonStyle(Resources->InvisibleButtonStyle.Get())
+                            .IsFocusable(false)
+                            .OnHovered_Lambda([this, GetHUD]() { HoveredMenuIndex = 4; if (ADevilApproachesHUD* H = GetHUD()) if (UDungeonAudioSubsystem* Audio = H->GetWorld()->GetGameInstance()->GetSubsystem<UDungeonAudioSubsystem>()) Audio->PlaySfxCue(TEXT("sfx_ui_hover")); })
+                            .OnClicked_Lambda([this, GetHUD]() { bCreditsOpen = !bCreditsOpen; if (CreditsModal.IsValid()) CreditsModal->SetVisibility(bCreditsOpen ? EVisibility::Visible : EVisibility::Collapsed); if (ADevilApproachesHUD* H = GetHUD()) if (UDungeonAudioSubsystem* Audio = H->GetWorld()->GetGameInstance()->GetSubsystem<UDungeonAudioSubsystem>()) Audio->PlaySfxCue(TEXT("sfx_ui_click")); return FReply::Handled(); })
+                            [ SNew(SBox).HeightOverride(48.0f) [ SNew(SOverlay) + SOverlay::Slot() [ SNew(SImage).Visibility_Lambda([this]() { return HoveredMenuIndex == 4 ? EVisibility::Visible : EVisibility::Collapsed; }).Image(MainMenuRibbonBrush.IsValid() ? MainMenuRibbonBrush.Get() : Resources->GetTextureBrush(TEXT("HUD_Reference_Tiles"))) ] + SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center) [ SNew(STextBlock).Text(FText::FromString(TEXT("Credits"))).Font(FCoreStyle::GetDefaultFontStyle("Regular", 16)).ColorAndOpacity(FLinearColor(0.96f, 0.92f, 0.89f, 1.0f)) ] ] ]
+                        ]
+                        + SVerticalBox::Slot().AutoHeight().Padding(0.0f, 2.0f)
+                        [
+                            SNew(SButton)
+                            .ButtonStyle(Resources->InvisibleButtonStyle.Get())
+                            .IsFocusable(false)
+                            .OnHovered_Lambda([this, GetHUD]() { HoveredMenuIndex = 5; if (ADevilApproachesHUD* H = GetHUD()) if (UDungeonAudioSubsystem* Audio = H->GetWorld()->GetGameInstance()->GetSubsystem<UDungeonAudioSubsystem>()) Audio->PlaySfxCue(TEXT("sfx_ui_hover")); })
+                            .OnClicked_Lambda([GetHUD]() { if (ADevilApproachesHUD* H = GetHUD()) { if (UWorld* W = H->GetWorld()) UKismetSystemLibrary::QuitGame(W, H->GetOwningPlayerController(), EQuitPreference::Quit, false); } FPlatformMisc::RequestExit(false); return FReply::Handled(); })
+                            [ SNew(SBox).HeightOverride(48.0f) [ SNew(SOverlay) + SOverlay::Slot() [ SNew(SImage).Visibility_Lambda([this]() { return HoveredMenuIndex == 5 ? EVisibility::Visible : EVisibility::Collapsed; }).Image(MainMenuRibbonBrush.IsValid() ? MainMenuRibbonBrush.Get() : Resources->GetTextureBrush(TEXT("HUD_Reference_Tiles"))) ] + SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center) [ SNew(STextBlock).Text(FText::FromString(TEXT("Exit"))).Font(FCoreStyle::GetDefaultFontStyle("Regular", 16)).ColorAndOpacity(FLinearColor(0.96f, 0.92f, 0.89f, 1.0f)) ] ] ]
                         ]
                     ]
                 ]
@@ -880,6 +753,182 @@ void SDevilApproachesRootWidget::Construct(const FArguments& InArgs)
                     FMargin(16.0f, 8.0f))
             ]
         ]
+
+        + SOverlay::Slot()
+        [
+            SAssignNew(OptionsModal, SDevilOptionsModal)
+            .Resources(Resources)
+            .Visibility(EVisibility::Collapsed)
+            .OnCloseOptions_Lambda([GetHUD]() { if (ADevilApproachesHUD* H = GetHUD()) H->HandleCloseOptionsFromUI(); })
+            .OnToggleBlood_Lambda([GetHUD]() { if (ADevilApproachesHUD* H = GetHUD()) H->HandleToggleBloodFromUI(); })
+            .OnSelectResumeSpeed_Lambda([GetHUD](int32 Spd) { if (ADevilApproachesHUD* H = GetHUD()) H->HandleSelectResumeSpeedFromUI(Spd); })
+            .OnAudioDown_Lambda([GetHUD]() { if (ADevilApproachesHUD* H = GetHUD()) H->HandleAdjustVolumeFromUI(-0.10f); })
+            .OnAudioUp_Lambda([GetHUD]() { if (ADevilApproachesHUD* H = GetHUD()) H->HandleAdjustVolumeFromUI(0.10f); })
+            .OnAudioMute_Lambda([GetHUD]() { if (ADevilApproachesHUD* H = GetHUD()) H->HandleToggleMuteFromUI(); })
+        ]
+
+        + SOverlay::Slot()
+        .HAlign(HAlign_Fill)
+        .VAlign(VAlign_Fill)
+        [
+            SAssignNew(GalleryModalOverlay, SBorder)
+            .Visibility(EVisibility::Collapsed)
+            .BorderImage(FCoreStyle::Get().GetBrush("NoBrush"))
+            .Padding(FMargin(36.0f, 28.0f))
+            [
+                SNew(SVerticalBox)
+                + SVerticalBox::Slot().AutoHeight().Padding(0.0f, 0.0f, 0.0f, 12.0f)
+                [
+                    SNew(SHorizontalBox)
+                    + SHorizontalBox::Slot().AutoWidth().Padding(0.0f, 0.0f, 8.0f, 0.0f)
+                    [
+                        SNew(SButton).ButtonStyle(Resources->InvisibleButtonStyle.Get())
+                        .OnClicked_Lambda([this]() { OpenGalleryModal(0, 0); return FReply::Handled(); })
+                        [ SNew(SBorder).BorderImage(Resources->GetTextureBrush(TEXT("HUD_Reference_Tiles"))).Padding(FMargin(16.0f, 8.0f))
+                          [ SNew(STextBlock).Text(FText::FromString(TEXT("Player"))).ColorAndOpacity(DevilUI::ColGold) ] ]
+                    ]
+                    + SHorizontalBox::Slot().AutoWidth().Padding(0.0f, 0.0f, 8.0f, 0.0f)
+                    [
+                        SNew(SButton).ButtonStyle(Resources->InvisibleButtonStyle.Get())
+                        .OnClicked_Lambda([this]() { OpenGalleryModal(1, 0); return FReply::Handled(); })
+                        [ SNew(SBorder).BorderImage(Resources->GetTextureBrush(TEXT("HUD_Reference_Tiles"))).Padding(FMargin(16.0f, 8.0f))
+                          [ SNew(STextBlock).Text(FText::FromString(TEXT("Bosses"))).ColorAndOpacity(DevilUI::ColGold) ] ]
+                    ]
+                    + SHorizontalBox::Slot().AutoWidth().Padding(0.0f, 0.0f, 8.0f, 0.0f)
+                    [
+                        SNew(SButton).ButtonStyle(Resources->InvisibleButtonStyle.Get())
+                        .OnClicked_Lambda([this]() { OpenGalleryModal(2, 0); return FReply::Handled(); })
+                        [ SNew(SBorder).BorderImage(Resources->GetTextureBrush(TEXT("HUD_Reference_Tiles"))).Padding(FMargin(16.0f, 8.0f))
+                          [ SNew(STextBlock).Text(FText::FromString(TEXT("Dungeon Dwellers"))).ColorAndOpacity(DevilUI::ColGold) ] ]
+                    ]
+                    + SHorizontalBox::Slot().AutoWidth().Padding(0.0f, 0.0f, 8.0f, 0.0f)
+                    [
+                        SNew(SButton).ButtonStyle(Resources->InvisibleButtonStyle.Get())
+                        .OnClicked_Lambda([this]() { OpenGalleryModal(3, 0); return FReply::Handled(); })
+                        [ SNew(SBorder).BorderImage(Resources->GetTextureBrush(TEXT("HUD_Reference_Tiles"))).Padding(FMargin(16.0f, 8.0f))
+                          [ SNew(STextBlock).Text(FText::FromString(TEXT("Concepts"))).ColorAndOpacity(DevilUI::ColGold) ] ]
+                    ]
+                    + SHorizontalBox::Slot().FillWidth(1.0f) [ SNew(SSpacer) ]
+                    + SHorizontalBox::Slot().AutoWidth()
+                    [
+                        SNew(SButton).ButtonStyle(Resources->InvisibleButtonStyle.Get())
+                        .OnClicked_Lambda([this]() { CloseGalleryModal(); return FReply::Handled(); })
+                        [ SNew(SBorder).BorderImage(Resources->GetTextureBrush(TEXT("HUD_Reference_Tiles"))).Padding(FMargin(16.0f, 8.0f))
+                          [ SNew(STextBlock).Text(FText::FromString(TEXT("Close"))).ColorAndOpacity(DevilUI::ColGold) ] ]
+                    ]
+                ]
+                + SVerticalBox::Slot().FillHeight(1.0f)
+                [
+                    SNew(SBorder)
+                    .BorderImage(FCoreStyle::Get().GetBrush("NoBrush"))
+                    .OnMouseButtonDown_Lambda([this](const FGeometry&, const FPointerEvent& E)
+                    {
+                        if (E.GetEffectingButton() == EKeys::LeftMouseButton && GalleryTabIndex != 3)
+                        {
+                            bGalleryDragging = true;
+                            return FReply::Handled();
+                        }
+                        return FReply::Unhandled();
+                    })
+                    .OnMouseButtonUp_Lambda([this](const FGeometry&, const FPointerEvent&)
+                    {
+                        bGalleryDragging = false;
+                        return FReply::Handled();
+                    })
+                    .OnMouseMove_Lambda([this](const FGeometry&, const FPointerEvent& E)
+                    {
+                        if (bGalleryDragging && GalleryTabIndex != 3)
+                        {
+                            if (ADevilApproachesHUD* H = OwnerHUD.Get())
+                                if (ADungeonPlayerController* PC = Cast<ADungeonPlayerController>(H->GetOwningPlayerController()))
+                                    PC->RotateGalleryCharacter(E.GetCursorDelta().X * 0.65f);
+                            return FReply::Handled();
+                        }
+                        return FReply::Unhandled();
+                    })
+                    [
+                        SNew(SBox)
+                        .HAlign(HAlign_Center)
+                        .VAlign(VAlign_Center)
+                        [
+                            SAssignNew(GalleryPreviewImage, SImage)
+                            .Visibility(EVisibility::Collapsed)
+                        ]
+                    ]
+                ]
+                + SVerticalBox::Slot().AutoHeight().Padding(0.0f, 10.0f, 0.0f, 0.0f)
+                [
+                    SNew(SBorder)
+                    .BorderImage(Resources->GetTextureBrush(TEXT("HUD_Reference_Plaque")))
+                    .BorderBackgroundColor(FLinearColor(0.05f, 0.03f, 0.04f, 0.88f))
+                    .Padding(FMargin(20.0f, 14.0f))
+                    [
+                        SNew(SHorizontalBox)
+                        + SHorizontalBox::Slot().FillWidth(1.0f)
+                        [
+                            SNew(SVerticalBox)
+                            + SVerticalBox::Slot().AutoHeight().Padding(0.0f, 0.0f, 0.0f, 4.0f)
+                            [
+                                SAssignNew(GalleryTitleText, STextBlock)
+                                .Font(FCoreStyle::GetDefaultFontStyle("Bold", 16))
+                                .ColorAndOpacity(DevilUI::ColGold)
+                            ]
+                            + SVerticalBox::Slot().AutoHeight()
+                            [
+                                SAssignNew(GalleryDescText, STextBlock)
+                                .Font(FCoreStyle::GetDefaultFontStyle("Regular", 11))
+                                .ColorAndOpacity(DevilUI::ColParchment)
+                                .AutoWrapText(true)
+                            ]
+                        ]
+                        + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(16.0f, 0.0f)
+                        [
+                            SAssignNew(GalleryAnimCaptionText, STextBlock)
+                            .Font(FCoreStyle::GetDefaultFontStyle("Medium", 12))
+                            .ColorAndOpacity(DevilUI::ColGold)
+                        ]
+                        + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(4.0f, 0.0f)
+                        [
+                            SNew(SButton).ButtonStyle(Resources->InvisibleButtonStyle.Get())
+                            .OnClicked_Lambda([this]() {
+                                if (ADevilApproachesHUD* H = OwnerHUD.Get())
+                                    if (ADungeonPlayerController* PC = Cast<ADungeonPlayerController>(H->GetOwningPlayerController()))
+                                        PC->CycleGalleryAnimation(-1);
+                                return FReply::Handled();
+                            })
+                            [ SNew(SBorder).BorderImage(Resources->GetTextureBrush(TEXT("HUD_Reference_Tiles"))).Padding(FMargin(10.0f, 6.0f))
+                              [ SNew(STextBlock).Text(FText::FromString(TEXT("Prev Anim"))).ColorAndOpacity(DevilUI::ColGold) ] ]
+                        ]
+                        + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(4.0f, 0.0f)
+                        [
+                            SNew(SButton).ButtonStyle(Resources->InvisibleButtonStyle.Get())
+                            .OnClicked_Lambda([this]() {
+                                if (ADevilApproachesHUD* H = OwnerHUD.Get())
+                                    if (ADungeonPlayerController* PC = Cast<ADungeonPlayerController>(H->GetOwningPlayerController()))
+                                        PC->CycleGalleryAnimation(1);
+                                return FReply::Handled();
+                            })
+                            [ SNew(SBorder).BorderImage(Resources->GetTextureBrush(TEXT("HUD_Reference_Tiles"))).Padding(FMargin(10.0f, 6.0f))
+                              [ SNew(STextBlock).Text(FText::FromString(TEXT("Next Anim"))).ColorAndOpacity(DevilUI::ColGold) ] ]
+                        ]
+                        + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(4.0f, 0.0f)
+                        [
+                            SNew(SButton).ButtonStyle(Resources->InvisibleButtonStyle.Get())
+                            .OnClicked_Lambda([this]() { OpenGalleryModal(GalleryTabIndex, GalleryItemIndex - 1); return FReply::Handled(); })
+                            [ SNew(SBorder).BorderImage(Resources->GetTextureBrush(TEXT("HUD_Reference_Tiles"))).Padding(FMargin(12.0f, 6.0f))
+                              [ SNew(STextBlock).Text(FText::FromString(TEXT("Prev"))).ColorAndOpacity(DevilUI::ColGold) ] ]
+                        ]
+                        + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(4.0f, 0.0f)
+                        [
+                            SNew(SButton).ButtonStyle(Resources->InvisibleButtonStyle.Get())
+                            .OnClicked_Lambda([this]() { OpenGalleryModal(GalleryTabIndex, GalleryItemIndex + 1); return FReply::Handled(); })
+                            [ SNew(SBorder).BorderImage(Resources->GetTextureBrush(TEXT("HUD_Reference_Tiles"))).Padding(FMargin(12.0f, 6.0f))
+                              [ SNew(STextBlock).Text(FText::FromString(TEXT("Next"))).ColorAndOpacity(DevilUI::ColGold) ] ]
+                        ]
+                    ]
+                ]
+            ]
+        ]
     ];
 }
 
@@ -921,7 +970,7 @@ bool SDevilApproachesRootWidget::TriggerMainMenuAction(bool bContinue)
             }
             if (UDungeonAudioSubsystem* Audio = World->GetGameInstance() ? World->GetGameInstance()->GetSubsystem<UDungeonAudioSubsystem>() : nullptr)
             {
-                Audio->PlaySfxCue(TEXT("sfx_ui_click"));
+                Audio->PlaySfxCueVaried(TEXT("SFX_UI_CLICK"), 3);
             }
         }
         return true;
@@ -1041,7 +1090,18 @@ void SDevilApproachesRootWidget::UpdateFromHUD(
     if (FlowOverlay.IsValid())
     {
         FlowOverlay->SetVisibility(bPlaying ? EVisibility::Collapsed : EVisibility::Visible);
-        if (!bPlaying)
+        if (bGalleryOpen && GalleryTabIndex != 3 && GalleryAnimCaptionText.IsValid())
+    {
+        if (ADevilApproachesHUD* H = OwnerHUD.Get())
+        {
+            if (ADungeonPlayerController* PC = Cast<ADungeonPlayerController>(H->GetOwningPlayerController()))
+            {
+                GalleryAnimCaptionText->SetText(FText::FromString(PC->GetGalleryAnimCaption()));
+            }
+        }
+    }
+
+    if (!bPlaying)
         {
             FlowOverlay->UpdateFlowState(FlowStateByte, IntroShotIdx, SimSub);
         }
@@ -1130,6 +1190,17 @@ void SDevilApproachesRootWidget::UpdateFromHUD(
                     : (Selected->species() == devil::core::SpeciesId::GlyphScribe) ? TEXT("Warder") : TEXT("Spec B");
                 CrewSpecAText->SetText(FText::FromString(ALabel));
                 CrewSpecBText->SetText(FText::FromString(BLabel));
+            }
+        }
+    }
+
+    if (bGalleryOpen && GalleryTabIndex != 3 && GalleryAnimCaptionText.IsValid())
+    {
+        if (ADevilApproachesHUD* H = OwnerHUD.Get())
+        {
+            if (ADungeonPlayerController* PC = Cast<ADungeonPlayerController>(H->GetOwningPlayerController()))
+            {
+                GalleryAnimCaptionText->SetText(FText::FromString(PC->GetGalleryAnimCaption()));
             }
         }
     }
@@ -1265,7 +1336,7 @@ void SDevilApproachesRootWidget::UpdateFromHUD(
             {
                 if (UDungeonAudioSubsystem* Audio = H->GetWorld()->GetGameInstance()->GetSubsystem<UDungeonAudioSubsystem>())
                 {
-                    Audio->PlaySfxCue(TEXT("sfx_heart_pulse"));
+                    Audio->PlaySfxCue(TEXT("SFX_HEART_PULSE_01"));
                 }
             }
         }
@@ -1672,4 +1743,159 @@ FDevilHUDLayoutSnapshot SDevilApproachesRootWidget::BuildLayoutSnapshot(
     Snap.OverlapCount = Overlaps;
 
     return Snap;
+}
+
+void SDevilApproachesRootWidget::OpenGalleryModal(int32 TabIdx, int32 ItemIdx)
+{
+    GalleryTabIndex = FMath::Clamp(TabIdx, 0, 3);
+    GalleryItemIndex = ItemIdx;
+    bGalleryOpen = true;
+    if (MainMenuOverlay.IsValid())
+    {
+        MainMenuOverlay->SetVisibility(EVisibility::Collapsed);
+    }
+    if (GalleryModalOverlay.IsValid())
+    {
+        GalleryModalOverlay->SetVisibility(EVisibility::Visible);
+    }
+    RefreshGalleryEntry();
+}
+
+void SDevilApproachesRootWidget::CloseGalleryModal()
+{
+    bGalleryOpen = false;
+    bGalleryDragging = false;
+    if (GalleryModalOverlay.IsValid())
+    {
+        GalleryModalOverlay->SetVisibility(EVisibility::Collapsed);
+    }
+    if (MainMenuOverlay.IsValid() && bMainMenuActive)
+    {
+        MainMenuOverlay->SetVisibility(EVisibility::SelfHitTestInvisible);
+    }
+    if (ADevilApproachesHUD* H = OwnerHUD.Get())
+    {
+        if (ADungeonPlayerController* PC = Cast<ADungeonPlayerController>(H->GetOwningPlayerController()))
+        {
+            PC->CloseGalleryStage();
+        }
+    }
+}
+
+void SDevilApproachesRootWidget::RefreshGalleryEntry()
+{
+    struct FGalleryCharInfo { const TCHAR* Folder; const TCHAR* Title; const TCHAR* Story; };
+    static const FGalleryCharInfo kPlayerEntries[] = {
+        { TEXT("DEVIL_OVERLORD"), TEXT("The Devil Himself — Sovereign of the Deephold"), TEXT("Ancient architect of the subterranean realms. Though bound to the pulsing Dungeon Heart, his will commands every pickaxe, forge, and blade below.") },
+        { TEXT("CREW_01_DELVER"), TEXT("Delver — Subterranean Pioneer"), TEXT("Tireless excavators of the Deephold. Armed with iron picks and oil lanterns, they carve new chambers, haul raw gold, and fortify the outer walls.") },
+        { TEXT("CREW_02_IRONCLAD"), TEXT("Ironclad Brute — Deephold Vanguard"), TEXT("Encased in riveted basalt-iron plate, the Ironclad holds narrow chokepoints against surface raids and absorbs blows meant for softer kin.") },
+        { TEXT("CREW_03_VEIN_STALKER"), TEXT("Vein Stalker — Tunnel Assassin"), TEXT("Born in the lightless seams, Vein Stalkers slip through shadows to hamstring enemy archers and scouts before they reach the Heart.") },
+        { TEXT("CREW_04_GLYPH_SCRIBE"), TEXT("Glyph Scribe — Archive Arcanist"), TEXT("Keepers of forbidden ink and runic wards. In the Archive they unlock subterranean doctrines; in battle they hurl searing sigils.") },
+        { TEXT("CREW_05_CINDER_ARBALEST"), TEXT("Cinder Arbalest — Siege Marksman"), TEXT("Wielders of heavy repeating crossbows loaded with ember-tipped bolts, raining fire down long corridors.") },
+        { TEXT("CREW_06_ASH_MARSHAL"), TEXT("Ash Marshal — Warband Commander"), TEXT("Veteran tacticians whose banners rally nearby crew, turning desperate corridor scrambles into disciplined counter-offensives.") },
+        { TEXT("CREW_07_DEEP_SAPPER"), TEXT("Deep Sapper — Demolition Specialist"), TEXT("Masters of black-powder charges and structural collapse, capable of shattering fortified barricades in a single blast.") },
+        { TEXT("CREW_08_RUNESMITH"), TEXT("Runesmith — Forge Master"), TEXT("Artisans of the Workshop who temper iron doors and spike traps, then march out with rune-etched warhammers.") },
+        { TEXT("CREW_09_BLIGHT_ALCHEMIST"), TEXT("Blight Alchemist — Plague Brewer"), TEXT("Brewers of caustic subterranean ichor that corrodes heavy armor and denies chokepoints to advancing surface squads.") },
+        { TEXT("CREW_10_CRYPT_WARDEN"), TEXT("Crypt Warden — Bastion Sentinel"), TEXT("Tower-shielded guardians of the inner sanctum, sworn never to yield a single claimed tile while breath remains.") },
+        { TEXT("CREW_11_HOUND_MASTER"), TEXT("Hound Master — Pack Handler"), TEXT("Trackers who loose subterranean cave-hounds ahead of the line to flush out ambushes and harry retreating foes.") },
+        { TEXT("CREW_12_VEIL_WEAVER"), TEXT("Veil Weaver — Shadow Mystic"), TEXT("Weavers of mist and illusion who cloak allied formations and sap the resolve of surface invaders.") },
+        { TEXT("CREW_13_IRON_PIONIER"), TEXT("Iron Pionier — Combat Engineer"), TEXT("Frontline builders who erect field barricades and repair damaged doors under fire.") },
+        { TEXT("CREW_14_OMEN_SEER"), TEXT("Omen Seer — Fate Reader"), TEXT("Blind prophets who read tremors in the stone, foretelling raid portals and boss openings before they strike.") },
+        { TEXT("CREW_15_PYRE_EXECUTIONER"), TEXT("Pyre Executioner — Judgment Blade"), TEXT("Towering executioners bearing white-hot greataxes, reserved for breaking the heaviest enemy champions.") }
+    };
+    static const FGalleryCharInfo kBossEntries[] = {
+        { TEXT("BOSS_10_BELLBACK"), TEXT("The Bellback — Warden of the Shallow Holds"), TEXT("A squat bronze-shelled colossus whose carapace halves normal strikes. Bait its charge beneath the suspended counterweight to shatter its shell.") },
+        { TEXT("BOSS_20_ROOT_WIDOW"), TEXT("The Root Widow — Weaver of the Sunken Roots"), TEXT("A long-legged burrower anchored to living root-nests that mend its wounds. Sever its feeding tendrils to force a vulnerable transit.") },
+        { TEXT("BOSS_30_CINDER_GRAZER"), TEXT("The Cinder Grazer — Furnace of the Basalt Warrens"), TEXT("A ceramic-plated beast whose throat glows white-hot before a breath cone. Redirect the cooling sluice to crack its superheated hide.") },
+        { TEXT("BOSS_40_CHOIR_OF_TEETH"), TEXT("The Choir of Teeth — Resonance Horror"), TEXT("A many-jawed abomination whose echoing calls stagger attackers. Interrupt its vocal perches in sequence to silence the chorus.") },
+        { TEXT("BOSS_50_SALT_REGENT"), TEXT("The Salt Regent — Sovereign of Flooded Sluices"), TEXT("A crusted amphibian that retreats into deep basins. Drain its flooded sanctum while holding a dry causeway open for your assault crew.") },
+        { TEXT("BOSS_60_LANTERN_MAW"), TEXT("The Lantern Maw — Blind Cave Hunter"), TEXT("A predator that stalks from darkness toward motion-reactive lures. Bait it out of its alcove and cut off its return route.") },
+        { TEXT("BOSS_70_OSSUARY_ENGINE"), TEXT("The Ossuary Engine — Scavenger Construct"), TEXT("A jointed bone-and-iron frame that rebuilds shattered armor from loose rubble. Deny it fresh debris and strike its exposed core.") },
+        { TEXT("BOSS_80_CROWN_OF_MOTHS"), TEXT("The Crown of Moths — Brood Host"), TEXT("A winged sovereign shielded by a shifting moth swarm. Cycle the arena braziers in order to peel the brood away and force it to land.") },
+        { TEXT("BOSS_90_UNDERTOW_SAINT"), TEXT("The Undertow Saint — Tethered Sentinel"), TEXT("Bound to twin pressure sluices whose currents sweep crews back. Split your warband to close both valves and strike on the lull.") },
+        { TEXT("BOSS_100_HOLLOW_SOVEREIGN"), TEXT("The Hollow Sovereign — Lord of the Nether Sanctum"), TEXT("A towering four-layer armored sovereign echoing every guardian below. Strip each layer in sequence before committing your reserve.") }
+    };
+    static const FGalleryCharInfo kDwellerEntries[] = {
+        { TEXT("ENEMY_SOLDIER"), TEXT("Surface Soldier — Vanguard Infantry"), TEXT("Disciplined surface-world footmen sent through Nether portals to breach dungeon doors and strike the Heart.") },
+        { TEXT("ENEMY_ARCHER"), TEXT("Surface Archer — Corridor Marksman"), TEXT("Lightly armored sharpshooters who pepper defenders from behind soldier shields.") },
+        { TEXT("ENEMY_SPELLCASTER"), TEXT("Surface Spellcaster — Arcane Breacher"), TEXT("Mages tasked with shattering fortified walls and suppressing Delvers with arcane bolts.") },
+        { TEXT("ENEMY_TANK"), TEXT("Surface Tank — Siege Juggernaut"), TEXT("Heavy shield-bearers who soak trap blasts and batter down Lv.1–10 dungeon doors.") }
+    };
+    struct FConceptInfo { const TCHAR* Title; const TCHAR* Desc; const TCHAR* RelPath; };
+    static const FConceptInfo kConcepts[] = {
+        { TEXT("The Obsidian Soul Forge"), TEXT("Pre-release concept: vaulted basalt smithy for late-game traps & runic doors."), TEXT("Content/DevilApproaches/Gallery/Concepts/CONCEPT_SOUL_FORGE.png") },
+        { TEXT("The Abyssal Reliquary"), TEXT("Pre-release concept: endgame subterranean vault housing ancient artifacts."), TEXT("Content/DevilApproaches/Gallery/Concepts/CONCEPT_ABYSSAL_RELIQUARY.png") },
+        { TEXT("Flooded Sluice Siege Engine"), TEXT("Update concept: heavy iron sluice gates & water-channel boss arena hazard."), TEXT("Content/DevilApproaches/Gallery/Concepts/CONCEPT_SLUICE_SIEGE.png") },
+        { TEXT("Deephold HUD Direction"), TEXT("Approved Gothic HUD & chamber atmosphere reference."), TEXT("../../docs/design/assets/hud_reference/HUD_Full_Reference.png") }
+    };
+
+    ADevilApproachesHUD* H = OwnerHUD.Get();
+    ADungeonPlayerController* PC = H ? Cast<ADungeonPlayerController>(H->GetOwningPlayerController()) : nullptr;
+
+    if (GalleryTabIndex == 3)
+    {
+        if (PC) PC->CloseGalleryStage();
+        const int32 Count = UE_ARRAY_COUNT(kConcepts);
+        GalleryItemIndex = (GalleryItemIndex % Count + Count) % Count;
+        const FConceptInfo& C = kConcepts[GalleryItemIndex];
+        if (GalleryTitleText.IsValid()) GalleryTitleText->SetText(FText::FromString(C.Title));
+        if (GalleryDescText.IsValid()) GalleryDescText->SetText(FText::FromString(C.Desc));
+        if (GalleryAnimCaptionText.IsValid()) GalleryAnimCaptionText->SetText(FText::GetEmpty());
+        if (GalleryPreviewImage.IsValid()) GalleryPreviewImage->SetVisibility(EVisibility::Visible);
+        const FString FullPath = FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / C.RelPath);
+        if (UTexture2D* Tex = FImageUtils::ImportFileAsTexture2D(FullPath))
+        {
+            GalleryConceptTextures.Add(TStrongObjectPtr<UTexture2D>(Tex));
+            if (!GalleryConceptBrush.IsValid())
+            {
+                GalleryConceptBrush = MakeShared<FSlateBrush>();
+            }
+            GalleryConceptBrush->SetResourceObject(Tex);
+            GalleryConceptBrush->ImageSize = FVector2D(1280.0f, 720.0f);
+            if (GalleryPreviewImage.IsValid())
+            {
+                GalleryPreviewImage->SetImage(GalleryConceptBrush.Get());
+            }
+        }
+        return;
+    }
+
+    if (GalleryPreviewImage.IsValid())
+    {
+        GalleryPreviewImage->SetVisibility(EVisibility::Collapsed);
+    }
+
+    const FGalleryCharInfo* Entry = &kPlayerEntries[0];
+    bool bIsBoss = false;
+    if (GalleryTabIndex == 0)
+    {
+        const int32 Count = UE_ARRAY_COUNT(kPlayerEntries);
+        GalleryItemIndex = (GalleryItemIndex % Count + Count) % Count;
+        Entry = &kPlayerEntries[GalleryItemIndex];
+    }
+    else if (GalleryTabIndex == 1)
+    {
+        const int32 Count = UE_ARRAY_COUNT(kBossEntries);
+        GalleryItemIndex = (GalleryItemIndex % Count + Count) % Count;
+        Entry = &kBossEntries[GalleryItemIndex];
+        bIsBoss = true;
+    }
+    else
+    {
+        const int32 Count = UE_ARRAY_COUNT(kDwellerEntries);
+        GalleryItemIndex = (GalleryItemIndex % Count + Count) % Count;
+        Entry = &kDwellerEntries[GalleryItemIndex];
+    }
+
+    if (GalleryTitleText.IsValid()) GalleryTitleText->SetText(FText::FromString(Entry->Title));
+    if (GalleryDescText.IsValid()) GalleryDescText->SetText(FText::FromString(Entry->Story));
+
+    if (PC)
+    {
+        PC->OpenGalleryStage(Entry->Folder, bIsBoss);
+        if (GalleryAnimCaptionText.IsValid())
+        {
+            GalleryAnimCaptionText->SetText(FText::FromString(PC->GetGalleryAnimCaption()));
+        }
+    }
 }

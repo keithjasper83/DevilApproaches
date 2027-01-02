@@ -1190,9 +1190,18 @@ def _build_sculpted_heart(bpy, out_path):
         vein_obj.data.materials.append(flesh_mat)
         objs.append(vein_obj)
 
-    # Forged obsidian vascular collar ring & 6 gothic claw prongs around base
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.46, minor_radius=0.08, location=(0.0, 0.0, 0.12))
-    collar = bpy.context.active_object
+    # Forged obsidian lathed vascular collar ring & 6 gothic claw prongs around base
+    collar_bm = bmesh.new()
+    collar_prof = [
+        (0.38, 0.04), (0.50, 0.06), (0.54, 0.12), (0.50, 0.18), (0.40, 0.20), (0.36, 0.12),
+    ]
+    gak.add_lathed_profile(collar_bm, (0.0, 0.0, 0.0), collar_prof, segs=24, mat_idx=0, smooth=True)
+    gak.apply_shading_and_uvs(collar_bm, uv_scale=1.0, smooth_angle_deg=42.0)
+    collar_mesh = bpy.data.meshes.new("HeartCollar_Lathed")
+    collar_bm.to_mesh(collar_mesh)
+    collar_bm.free()
+    collar = bpy.data.objects.new("HeartCollar_Lathed", collar_mesh)
+    bpy.context.scene.collection.objects.link(collar)
     collar.data.materials.append(collar_mat)
     objs.append(collar)
 
@@ -1393,10 +1402,11 @@ def _build_heart_shrine_dais(bpy, out_path):
                 wx = r_c * ca - lat * sa
                 wy = r_c * sa + lat * ca
                 add_oriented_box(wx, wy, -0.01, z1, len_c, 0.095, ang, mat_idx=0)
-            # Small gothic terminal bollard beside exit lip (Z <= 0.14 m)
+            # Lathed gothic terminal bollard beside exit lip (Z <= 0.14 m)
             wx_b = 2.16 * ca - (side * 0.20) * sa
             wy_b = 2.16 * sa + (side * 0.20) * ca
-            add_oriented_box(wx_b, wy_b, -0.01, 0.14, 0.10, 0.10, ang, mat_idx=0)
+            bollard_prof = [(0.065, -0.01), (0.065, 0.03), (0.048, 0.09), (0.056, 0.115), (0.0, 0.14)]
+            gak.add_lathed_profile(bm, (wx_b, wy_b, 0.0), bollard_prof, segs=8, mat_idx=0, smooth=False)
 
     # 4. 4 Cardinal Under-Arch Sluices & Raised Stone Piers (0, 90, 180, 270 deg)
     card_profile = [
@@ -1442,7 +1452,7 @@ def _build_heart_shrine_dais(bpy, out_path):
                 wy = rc * sa + sl * ca
                 add_oriented_box(wx, wy, 0.275, 0.305, 0.08, 0.08, ang, mat_idx=0)
 
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    gak.apply_shading_and_uvs(bm, uv_scale=0.5, smooth_angle_deg=35.0)
     dais_mesh = bpy.data.meshes.new("ENV_HEART_SHRINE_DAIS")
     bm.to_mesh(dais_mesh)
     bm.free()
@@ -1478,6 +1488,11 @@ def _build_heart_shrine_dais(bpy, out_path):
 
 def run_blender_meshes():
     import bpy
+    tools_dir = os.path.dirname(os.path.abspath(__file__))
+    if tools_dir not in sys.path:
+        sys.path.insert(0, tools_dir)
+    global gak
+    import gothic_arch_kit as gak
 
     os.makedirs(MESH_DIR, exist_ok=True)
     _build_wall_variant(bpy, "ENV_WALL_DIRT_VAR_A", seed=1001, out_path=os.path.join(MESH_DIR, "ENV_WALL_DIRT_VAR_A.glb"))

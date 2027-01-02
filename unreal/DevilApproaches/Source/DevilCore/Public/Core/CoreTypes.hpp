@@ -72,6 +72,9 @@ struct SpatialEnemy {
     int32_t maxHp = 100;
     int32_t attack = 12;
     bool blocksMovement = false;
+    float moveAccum = 0.0f;
+    double attackCooldownSec = 0.0;
+    uint64_t portalId = 0;
 };
 
 enum class BossEncounterState : uint8_t {
@@ -90,6 +93,29 @@ enum class BiomeId : uint8_t {
     HollowSanctum
 };
 
+enum class BossArenaNodeKind : uint8_t {
+    Counterweight = 0,
+    FeedingRoot,
+    CoolingSluice,
+    VocalPerch,
+    FloodBasin,
+    MotionLure,
+    DebrisPile,
+    ArenaBrazier,
+    SluiceValve,
+    SovereignPylon
+};
+
+struct BossArenaNode {
+    uint64_t id = 0;
+    BossArenaNodeKind kind = BossArenaNodeKind::Counterweight;
+    TileCoord tile{0, 0};
+    int32_t hp = 100;
+    int32_t maxHp = 100;
+    bool active = true;
+    int32_t orderIndex = 0;
+};
+
 struct BossEncounterRuntime {
     int32_t missionNumber = 0;
     std::string bossId;
@@ -105,6 +131,13 @@ struct BossEncounterRuntime {
     float vulnerabilityTimerSec = 0.0f;
     int32_t revealedHintLevel = 0;
     bool gateUnlocked = false;
+    TileCoord bossTile{0, 0};
+    float moveAccum = 0.0f;
+    float telegraphTimerSec = 0.0f;
+    float attackCooldownSec = 0.0f;
+    bool telegraphing = false;
+    int32_t expectedOrderIndex = 0;
+    std::vector<BossArenaNode> arenaNodes;
 };
 
 enum class FactionId : uint8_t {
@@ -114,6 +147,68 @@ enum class FactionId : uint8_t {
     Rival2,
     Nether
 };
+
+struct EnemyPortal {
+    uint64_t id = 0;
+    TileCoord tile{0, 0};
+    FactionId faction = FactionId::Nether;
+};
+
+enum class TrapKind : uint8_t {
+    None = 0,
+    Spike,
+    Flame,
+    Snare,
+    Boulder
+};
+
+struct TrapInstance {
+    uint64_t id = 0;
+    TrapKind kind = TrapKind::Spike;
+    FactionId owner = FactionId::Player;
+    TileCoord tile{0, 0};
+    int32_t charges = 3;
+    int32_t damage = 45;
+    float cooldownSec = 0.0f;
+};
+
+struct DoorInstance {
+    uint64_t id = 0;
+    FactionId owner = FactionId::Player;
+    TileCoord tile{0, 0};
+    uint8_t level = 1; // 1..10, scales like fortified walls
+    int32_t hp = 517;
+    int32_t maxHp = 517;
+    bool locked = false; // Locked blocks player units too; enemies are ALWAYS blocked unless destroyed
+};
+
+enum class AttackAlertKind : uint8_t {
+    None = 0,
+    DungeonUnderAttack,
+    WallsUnderAttack,
+    DoorsUnderAttack,
+    UnitsUnderAttack,
+    HeartUnderAttack
+};
+
+struct AttackAlertEvent {
+    AttackAlertKind kind = AttackAlertKind::None;
+    TileCoord tile{0, 0};
+    std::string message;
+    double timestampSec = 0.0;
+};
+
+inline constexpr int32_t wallMaxHpForLevel(uint8_t wallLevel) noexcept {
+    const int32_t lv = (wallLevel > 10) ? 10 : static_cast<int32_t>(wallLevel);
+    return 250 + lv * 200; // Lv0=250, Lv1=450, ..., Lv10=2250
+}
+
+inline constexpr int32_t doorMaxHpForLevel(uint8_t doorLevel) noexcept {
+    const uint8_t clamped = (doorLevel < 1) ? 1 : ((doorLevel > 10) ? 10 : doorLevel);
+    const int32_t wallHp = wallMaxHpForLevel(clamped);
+    // Doors are ~15% stronger than same-level walls so enemies attack doors rather than trivially bypassing via walls
+    return wallHp + (wallHp * 15) / 100;
+}
 
 enum class Visibility : uint8_t {
     Unexplored = 0,
@@ -186,6 +281,16 @@ struct SpawnQueueEntry {
     FactionId owner = FactionId::Player;
     float totalDurationSec = 10.0f;
     float remainingSec = 10.0f;
+};
+
+struct RoomAuraUpgrade {
+    std::string id = "upg_delver_heart_swiftness";
+    bool researched = false;
+    bool purchased = false;
+    int32_t goldCost = 200;
+    float speedMultiplier = 1.15f;
+    float radiusTiles = 10.0f;
+    bool heartCentered = true;
 };
 
 } // namespace devil::core

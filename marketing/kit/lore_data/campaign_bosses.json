@@ -1,0 +1,325 @@
+{
+  "schema_version": "1.0.0",
+  "bosses": [
+    {
+      "mission": 10,
+      "boss_id": "boss_bellback",
+      "display_name": "The Bellback",
+      "silhouette": "Squat bronze-shelled beast with a bell-shaped carapace",
+      "arena_bounds": {
+        "min": [
+          10,
+          4
+        ],
+        "max": [
+          22,
+          16
+        ]
+      },
+      "max_hp": 1200,
+      "phases": 1,
+      "defense_mechanic": "Bronze carapace halves normal damage until staggered",
+      "opening_trigger": "Bait charge beneath suspended counterweight and drop it during recovery",
+      "opening_damage_ratio": 0.5,
+      "vulnerability_window_sec": 10.0,
+      "disengage_reset_sec": 6.0,
+      "practiced_clear_sec": 30.0,
+      "failed_attempt_cost_gold": 250,
+      "hint_progression": [
+        "The bronze shell rings hollow beneath the ceiling chains.",
+        "Its charge leaves it briefly rooted under the counterweight.",
+        "Drop the counterweight while The Bellback recovers to shatter half its HP."
+      ],
+      "gate_unlock_on_defeat": true,
+      "rig_folder": "BOSS_10_BELLBACK"
+    },
+    {
+      "mission": 20,
+      "boss_id": "boss_root_widow",
+      "display_name": "The Root Widow",
+      "silhouette": "Long-legged burrower with a root-bound abdomen",
+      "arena_bounds": {
+        "min": [
+          8,
+          8
+        ],
+        "max": [
+          24,
+          24
+        ]
+      },
+      "max_hp": 1800,
+      "phases": 2,
+      "defense_mechanic": "Feeding tendrils regenerate HP while anchored to nests",
+      "opening_trigger": "Trace and cut feeding roots, then strike during nest-to-nest transit",
+      "opening_damage_ratio": 0.25,
+      "vulnerability_window_sec": 12.0,
+      "disengage_reset_sec": 6.0,
+      "practiced_clear_sec": 75.0,
+      "failed_attempt_cost_gold": 350,
+      "hint_progression": [
+        "Glowing tendrils pulse between the walls and its abdomen.",
+        "Severing the feeding roots halts its regeneration.",
+        "Commit your damage crew while it crosses between nests."
+      ],
+      "gate_unlock_on_defeat": true,
+      "rig_folder": "BOSS_20_ROOT_WIDOW"
+    },
+    {
+      "mission": 30,
+      "boss_id": "boss_cinder_grazer",
+      "display_name": "The Cinder Grazer",
+      "silhouette": "Furnace-throated quadruped with cracked ceramic hide",
+      "arena_bounds": {
+        "min": [
+          8,
+          8
+        ],
+        "max": [
+          26,
+          26
+        ]
+      },
+      "max_hp": 2400,
+      "phases": 2,
+      "defense_mechanic": "Superheated ceramic plates deflect frontal strikes",
+      "opening_trigger": "Draw out flame breath, redirect cooling channel, strike contracting plates",
+      "opening_damage_ratio": 0.3,
+      "vulnerability_window_sec": 10.0,
+      "disengage_reset_sec": 6.0,
+      "practiced_clear_sec": 95.0,
+      "failed_attempt_cost_gold": 450,
+      "hint_progression": [
+        "Its throat glows white-hot right before a breath cone.",
+        "Water from the side sluice cools its ceramic hide.",
+        "Redirect the cooling channel after flame breath to expose its plates."
+      ],
+      "gate_unlock_on_defeat": true,
+      "rig_folder": "BOSS_30_CINDER_GRAZER"
+    },
+    {
+      "mission": 40,
+      "boss_id": "boss_choir_of_teeth",
+      "display_name": "The Choir of Teeth",
+      "silhouette": "Many-jawed horror whose calls echo from fixed perches",
+      "arena_bounds": {
+        "min": [
+          10,
+          10
+        ],
+        "max": [
+          28,
+          28
+        ]
+      },
+      "max_hp": 2800,
+      "phases": 2,
+      "defense_mechanic": "Echoing calls stagger attackers and shield the main body",
+      "opening_trigger": "Identify lead caller and interrupt calls in perch order",
+      "opening_damage_ratio": 0.25,
+      "vulnerability_window_sec": 11.0,
+      "disengage_reset_sec": 6.0,
+      "practiced_clear_sec": 110.0,
+      "failed_attempt_cost_gold": 500,
+      "hint_progression": [
+        "The resonance passes from one fixed perch to the next.",
+        "Watch which jaw opens first to lead the chorus.",
+        "Interrupt the perches in call order to create a window of silence."
+      ],
+      "gate_unlock_on_defeat": true,
+      "rig_folder": "BOSS_40_CHOIR_OF_TEETH"
+    },
+    {
+      "mission": 50,
+      "boss_id": "boss_salt_regent",
+      "display_name": "The Salt Regent",
+      "silhouette": "Crusted amphibian shifting between flooded basins",
+      "arena_bounds": {
+        "min": [
+          10,
+          10
+        ],
+        "max": [
+          30,
+          30
+        ]
+      },
+      "max_hp": 3400,
+      "phases": 2,
+      "defense_mechanic": "Submerged basins grant evasion and slow assault crews",
+      "opening_trigger": "Lower water level while holding a dry route open for the assault crew",
+      "opening_damage_ratio": 0.2,
+      "vulnerability_window_sec": 12.0,
+      "disengage_reset_sec": 6.0,
+      "practiced_clear_sec": 130.0,
+      "failed_attempt_cost_gold": 600,
+      "hint_progression": [
+        "It retreats into whichever basin is deepest.",
+        "Draining a basin forces it across the dry causeway.",
+        "Hold the dry route open while draining its basin to trap it."
+      ],
+      "gate_unlock_on_defeat": true,
+      "rig_folder": "BOSS_50_SALT_REGENT"
+    },
+    {
+      "mission": 60,
+      "boss_id": "boss_lantern_maw",
+      "display_name": "The Lantern Maw",
+      "silhouette": "Blind cave hunter with independently moving luminous lures",
+      "arena_bounds": {
+        "min": [
+          10,
+          10
+        ],
+        "max": [
+          32,
+          32
+        ]
+      },
+      "max_hp": 3900,
+      "phases": 2,
+      "defense_mechanic": "Ambush lunges from darkness toward moving lures",
+      "opening_trigger": "Identify motion-reactive lure, bait hunter away, cut off return route",
+      "opening_damage_ratio": 0.25,
+      "vulnerability_window_sec": 10.0,
+      "disengage_reset_sec": 6.0,
+      "practiced_clear_sec": 140.0,
+      "failed_attempt_cost_gold": 700,
+      "hint_progression": [
+        "Only one of the floating lures twitches when your crew moves.",
+        "Pull the hunter away from its alcove using the reactive lure.",
+        "Split a second group behind it to cut off its return route."
+      ],
+      "gate_unlock_on_defeat": true,
+      "rig_folder": "BOSS_60_LANTERN_MAW"
+    },
+    {
+      "mission": 70,
+      "boss_id": "boss_ossuary_engine",
+      "display_name": "The Ossuary Engine",
+      "silhouette": "Jointed scavenger that rebuilds its shell from debris",
+      "arena_bounds": {
+        "min": [
+          12,
+          12
+        ],
+        "max": [
+          34,
+          34
+        ]
+      },
+      "max_hp": 4500,
+      "phases": 3,
+      "defense_mechanic": "Rebuilds armor from loose rubble and bone piles",
+      "opening_trigger": "Deny fresh material, disable exposed joints, commit reserve when core opens",
+      "opening_damage_ratio": 0.2,
+      "vulnerability_window_sec": 9.0,
+      "disengage_reset_sec": 6.0,
+      "practiced_clear_sec": 160.0,
+      "failed_attempt_cost_gold": 800,
+      "hint_progression": [
+        "It drags nearby debris into its frame whenever armor breaks.",
+        "Clear debris piles and focus the glowing joints.",
+        "Commit your reserve crew the moment the central shell opens."
+      ],
+      "gate_unlock_on_defeat": true,
+      "rig_folder": "BOSS_70_OSSUARY_ENGINE"
+    },
+    {
+      "mission": 80,
+      "boss_id": "boss_crown_of_moths",
+      "display_name": "The Crown of Moths",
+      "silhouette": "Winged host surrounded by a dense, shifting brood",
+      "arena_bounds": {
+        "min": [
+          12,
+          12
+        ],
+        "max": [
+          36,
+          36
+        ]
+      },
+      "max_hp": 5000,
+      "phases": 3,
+      "defense_mechanic": "Shifting moth brood absorbs ranged and melee hits",
+      "opening_trigger": "Redirect swarm with arena lights, remove anchors in order, strike when host lands",
+      "opening_damage_ratio": 0.2,
+      "vulnerability_window_sec": 10.0,
+      "disengage_reset_sec": 6.0,
+      "practiced_clear_sec": 180.0,
+      "failed_attempt_cost_gold": 900,
+      "hint_progression": [
+        "The brood clusters around whichever brazier burns brightest.",
+        "Extinguish or relight anchors in sequence to peel the swarm away.",
+        "Strike when the stripped host is forced to land."
+      ],
+      "gate_unlock_on_defeat": true,
+      "rig_folder": "BOSS_80_CROWN_OF_MOTHS"
+    },
+    {
+      "mission": 90,
+      "boss_id": "boss_undertow_saint",
+      "display_name": "The Undertow Saint",
+      "silhouette": "Long-bodied sentinel tethered to a series of sluices",
+      "arena_bounds": {
+        "min": [
+          12,
+          12
+        ],
+        "max": [
+          38,
+          38
+        ]
+      },
+      "max_hp": 5800,
+      "phases": 3,
+      "defense_mechanic": "Sluice currents sweep crews back during high pressure",
+      "opening_trigger": "Split crew to control sluices, cross safely on pressure shifts, regroup for staggered windows",
+      "opening_damage_ratio": 0.2,
+      "vulnerability_window_sec": 11.0,
+      "disengage_reset_sec": 6.0,
+      "practiced_clear_sec": 210.0,
+      "failed_attempt_cost_gold": 1000,
+      "hint_progression": [
+        "Its tethers hum in time with the sluice gates.",
+        "Closing two sluices drops the current long enough to cross.",
+        "Regroup at the central dais for each staggered attack window."
+      ],
+      "gate_unlock_on_defeat": true,
+      "rig_folder": "BOSS_90_UNDERTOW_SAINT"
+    },
+    {
+      "mission": 100,
+      "boss_id": "boss_hollow_sovereign",
+      "display_name": "The Hollow Sovereign",
+      "silhouette": "Towering armored sovereign whose stance shifts as armor layers open",
+      "arena_bounds": {
+        "min": [
+          12,
+          12
+        ],
+        "max": [
+          42,
+          42
+        ]
+      },
+      "max_hp": 8000,
+      "phases": 4,
+      "defense_mechanic": "Four-layer sovereign armor combining baiting, arena control, role sequencing, and reserves",
+      "opening_trigger": "Combine prior boss lessons per phase as each armor layer opens",
+      "opening_damage_ratio": 0.2,
+      "vulnerability_window_sec": 10.0,
+      "disengage_reset_sec": 8.0,
+      "practiced_clear_sec": 300.0,
+      "failed_attempt_cost_gold": 1500,
+      "hint_progression": [
+        "Each armor layer echoes a guardian from the deeper holds.",
+        "Watch its stance shift: bait, cool, silence, and strip its outer plates.",
+        "Commit your reserve only when the inner core opens in Phase 4."
+      ],
+      "gate_unlock_on_defeat": true,
+      "rig_folder": "BOSS_100_HOLLOW_SOVEREIGN"
+    }
+  ]
+}

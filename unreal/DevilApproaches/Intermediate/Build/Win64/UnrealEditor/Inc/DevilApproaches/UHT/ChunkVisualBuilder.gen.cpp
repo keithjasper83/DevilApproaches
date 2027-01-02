@@ -438,6 +438,36 @@ struct UHT_STATICS
 		{ "EditInline", "true" },
 		{ "ModuleRelativePath", "Public/ChunkVisualBuilder.h" },
 	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_WaterSurfaceInstances_MetaData[] = {
+		{ "Category", "ChunkVisualBuilder" },
+		{ "EditInline", "true" },
+		{ "ModuleRelativePath", "Public/ChunkVisualBuilder.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_DoorInstances_MetaData[] = {
+		{ "Category", "ChunkVisualBuilder" },
+		{ "EditInline", "true" },
+		{ "ModuleRelativePath", "Public/ChunkVisualBuilder.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_DoorLockedInstances_MetaData[] = {
+		{ "Category", "ChunkVisualBuilder" },
+		{ "EditInline", "true" },
+		{ "ModuleRelativePath", "Public/ChunkVisualBuilder.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_TrapInstances_MetaData[] = {
+		{ "Category", "ChunkVisualBuilder" },
+		{ "EditInline", "true" },
+		{ "ModuleRelativePath", "Public/ChunkVisualBuilder.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_EnemyPortalInstances_MetaData[] = {
+		{ "Category", "ChunkVisualBuilder" },
+		{ "EditInline", "true" },
+		{ "ModuleRelativePath", "Public/ChunkVisualBuilder.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_BossNodeInstances_MetaData[] = {
+		{ "Category", "ChunkVisualBuilder" },
+		{ "EditInline", "true" },
+		{ "ModuleRelativePath", "Public/ChunkVisualBuilder.h" },
+	};
 	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_CachedCubeMesh_MetaData[] = {
 		{ "ModuleRelativePath", "Public/ChunkVisualBuilder.h" },
 	};
@@ -489,6 +519,15 @@ struct UHT_STATICS
 	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_SelectedRoomMat_MetaData[] = {
 		{ "ModuleRelativePath", "Public/ChunkVisualBuilder.h" },
 	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_WaterSurfaceMat_MetaData[] = {
+		{ "ModuleRelativePath", "Public/ChunkVisualBuilder.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_DoorLockedMat_MetaData[] = {
+		{ "ModuleRelativePath", "Public/ChunkVisualBuilder.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_TrapMat_MetaData[] = {
+		{ "ModuleRelativePath", "Public/ChunkVisualBuilder.h" },
+	};
 	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_HoverMat_MetaData[] = {
 		{ "ModuleRelativePath", "Public/ChunkVisualBuilder.h" },
 	};
@@ -528,6 +567,12 @@ struct UHT_STATICS
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_QueuedJobInstances;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_DragSelectInstances;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_SelectedRoomInstances;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_WaterSurfaceInstances;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_DoorInstances;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_DoorLockedInstances;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_TrapInstances;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_EnemyPortalInstances;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_BossNodeInstances;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_CachedCubeMesh;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_CachedSphereMesh;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_BasaltPillarMesh;
@@ -545,6 +590,9 @@ struct UHT_STATICS
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_BedrockMat;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_FloorGoldMat;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_SelectedRoomMat;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_WaterSurfaceMat;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_DoorLockedMat;
+	static const UECodeGen_Private::FObjectPropertyParams NewProp_TrapMat;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_HoverMat;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_HoverFaceMat;
 	static const UECodeGen_Private::FObjectPropertyParams NewProp_QueuedJobMat;
@@ -588,6 +636,12 @@ const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_HoverFaceCom
 const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_QueuedJobInstances = { "QueuedJobInstances", nullptr, (EPropertyFlags)0x00400000000a0009, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, STRUCT_OFFSET(AChunkVisualBuilder, QueuedJobInstances), Z_Construct_UClass_UHierarchicalInstancedStaticMeshComponent, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_QueuedJobInstances_MetaData), NewProp_QueuedJobInstances_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_DragSelectInstances = { "DragSelectInstances", nullptr, (EPropertyFlags)0x00400000000a0009, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, STRUCT_OFFSET(AChunkVisualBuilder, DragSelectInstances), Z_Construct_UClass_UHierarchicalInstancedStaticMeshComponent, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_DragSelectInstances_MetaData), NewProp_DragSelectInstances_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_SelectedRoomInstances = { "SelectedRoomInstances", nullptr, (EPropertyFlags)0x00400000000a0009, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, STRUCT_OFFSET(AChunkVisualBuilder, SelectedRoomInstances), Z_Construct_UClass_UHierarchicalInstancedStaticMeshComponent, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_SelectedRoomInstances_MetaData), NewProp_SelectedRoomInstances_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_WaterSurfaceInstances = { "WaterSurfaceInstances", nullptr, (EPropertyFlags)0x00400000000a0009, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, STRUCT_OFFSET(AChunkVisualBuilder, WaterSurfaceInstances), Z_Construct_UClass_UHierarchicalInstancedStaticMeshComponent, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_WaterSurfaceInstances_MetaData), NewProp_WaterSurfaceInstances_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_DoorInstances = { "DoorInstances", nullptr, (EPropertyFlags)0x00400000000a0009, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, STRUCT_OFFSET(AChunkVisualBuilder, DoorInstances), Z_Construct_UClass_UHierarchicalInstancedStaticMeshComponent, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_DoorInstances_MetaData), NewProp_DoorInstances_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_DoorLockedInstances = { "DoorLockedInstances", nullptr, (EPropertyFlags)0x00400000000a0009, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, STRUCT_OFFSET(AChunkVisualBuilder, DoorLockedInstances), Z_Construct_UClass_UHierarchicalInstancedStaticMeshComponent, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_DoorLockedInstances_MetaData), NewProp_DoorLockedInstances_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_TrapInstances = { "TrapInstances", nullptr, (EPropertyFlags)0x00400000000a0009, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, STRUCT_OFFSET(AChunkVisualBuilder, TrapInstances), Z_Construct_UClass_UHierarchicalInstancedStaticMeshComponent, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_TrapInstances_MetaData), NewProp_TrapInstances_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_EnemyPortalInstances = { "EnemyPortalInstances", nullptr, (EPropertyFlags)0x00400000000a0009, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, STRUCT_OFFSET(AChunkVisualBuilder, EnemyPortalInstances), Z_Construct_UClass_UHierarchicalInstancedStaticMeshComponent, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_EnemyPortalInstances_MetaData), NewProp_EnemyPortalInstances_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_BossNodeInstances = { "BossNodeInstances", nullptr, (EPropertyFlags)0x00400000000a0009, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, STRUCT_OFFSET(AChunkVisualBuilder, BossNodeInstances), Z_Construct_UClass_UHierarchicalInstancedStaticMeshComponent, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_BossNodeInstances_MetaData), NewProp_BossNodeInstances_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_CachedCubeMesh = { "CachedCubeMesh", nullptr, (EPropertyFlags)0x0040000000002000, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, STRUCT_OFFSET(AChunkVisualBuilder, CachedCubeMesh), Z_Construct_UClass_UStaticMesh, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_CachedCubeMesh_MetaData), NewProp_CachedCubeMesh_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_CachedSphereMesh = { "CachedSphereMesh", nullptr, (EPropertyFlags)0x0040000000002000, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, STRUCT_OFFSET(AChunkVisualBuilder, CachedSphereMesh), Z_Construct_UClass_UStaticMesh, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_CachedSphereMesh_MetaData), NewProp_CachedSphereMesh_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_BasaltPillarMesh = { "BasaltPillarMesh", nullptr, (EPropertyFlags)0x0040000000002000, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, STRUCT_OFFSET(AChunkVisualBuilder, BasaltPillarMesh), Z_Construct_UClass_UStaticMesh, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_BasaltPillarMesh_MetaData), NewProp_BasaltPillarMesh_MetaData) };
@@ -605,6 +659,9 @@ const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_FogMat = { "
 const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_BedrockMat = { "BedrockMat", nullptr, (EPropertyFlags)0x0040000000002000, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, STRUCT_OFFSET(AChunkVisualBuilder, BedrockMat), Z_Construct_UClass_UMaterialInstanceDynamic, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_BedrockMat_MetaData), NewProp_BedrockMat_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_FloorGoldMat = { "FloorGoldMat", nullptr, (EPropertyFlags)0x0040000000002000, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, STRUCT_OFFSET(AChunkVisualBuilder, FloorGoldMat), Z_Construct_UClass_UMaterialInstanceDynamic, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_FloorGoldMat_MetaData), NewProp_FloorGoldMat_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_SelectedRoomMat = { "SelectedRoomMat", nullptr, (EPropertyFlags)0x0040000000002000, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, STRUCT_OFFSET(AChunkVisualBuilder, SelectedRoomMat), Z_Construct_UClass_UMaterialInstanceDynamic, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_SelectedRoomMat_MetaData), NewProp_SelectedRoomMat_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_WaterSurfaceMat = { "WaterSurfaceMat", nullptr, (EPropertyFlags)0x0040000000002000, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, STRUCT_OFFSET(AChunkVisualBuilder, WaterSurfaceMat), Z_Construct_UClass_UMaterialInstanceDynamic, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_WaterSurfaceMat_MetaData), NewProp_WaterSurfaceMat_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_DoorLockedMat = { "DoorLockedMat", nullptr, (EPropertyFlags)0x0040000000002000, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, STRUCT_OFFSET(AChunkVisualBuilder, DoorLockedMat), Z_Construct_UClass_UMaterialInstanceDynamic, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_DoorLockedMat_MetaData), NewProp_DoorLockedMat_MetaData) };
+const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_TrapMat = { "TrapMat", nullptr, (EPropertyFlags)0x0040000000002000, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, STRUCT_OFFSET(AChunkVisualBuilder, TrapMat), Z_Construct_UClass_UMaterialInstanceDynamic, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_TrapMat_MetaData), NewProp_TrapMat_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_HoverMat = { "HoverMat", nullptr, (EPropertyFlags)0x0040000000002000, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, STRUCT_OFFSET(AChunkVisualBuilder, HoverMat), Z_Construct_UClass_UMaterialInstanceDynamic, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_HoverMat_MetaData), NewProp_HoverMat_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_HoverFaceMat = { "HoverFaceMat", nullptr, (EPropertyFlags)0x0040000000002000, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, STRUCT_OFFSET(AChunkVisualBuilder, HoverFaceMat), Z_Construct_UClass_UMaterialInstanceDynamic, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_HoverFaceMat_MetaData), NewProp_HoverFaceMat_MetaData) };
 const UECodeGen_Private::FObjectPropertyParams UHT_STATICS::NewProp_QueuedJobMat = { "QueuedJobMat", nullptr, (EPropertyFlags)0x0040000000002000, UECodeGen_Private::EPropertyGenFlags::Object, nullptr, nullptr, 1, STRUCT_OFFSET(AChunkVisualBuilder, QueuedJobMat), Z_Construct_UClass_UMaterialInstanceDynamic, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_QueuedJobMat_MetaData), NewProp_QueuedJobMat_MetaData) };
@@ -632,6 +689,12 @@ const UECodeGen_Private::FPropertyParamsBase* const UHT_STATICS::PropPointers[] 
 	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_QueuedJobInstances,
 	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_DragSelectInstances,
 	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_SelectedRoomInstances,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_WaterSurfaceInstances,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_DoorInstances,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_DoorLockedInstances,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_TrapInstances,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_EnemyPortalInstances,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_BossNodeInstances,
 	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_CachedCubeMesh,
 	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_CachedSphereMesh,
 	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_BasaltPillarMesh,
@@ -649,6 +712,9 @@ const UECodeGen_Private::FPropertyParamsBase* const UHT_STATICS::PropPointers[] 
 	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_BedrockMat,
 	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_FloorGoldMat,
 	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_SelectedRoomMat,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_WaterSurfaceMat,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_DoorLockedMat,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_TrapMat,
 	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_HoverMat,
 	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_HoverFaceMat,
 	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_QueuedJobMat,
@@ -738,10 +804,10 @@ struct UHT_STATICS
 		{ Z_Construct_UScriptStruct_FCrumbleShard, Z_Construct_UScriptStruct_FCrumbleShard_Statics::NewStructOps, TEXT("CrumbleShard"),&Z_Registration_Info_UScriptStruct_FCrumbleShard, CONSTRUCT_RELOAD_VERSION_INFO(FStructReloadVersionInfo, sizeof(FCrumbleShard), 1967039629U) },
 	};
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_AChunkVisualBuilder, TEXT("AChunkVisualBuilder"), &Z_Registration_Info_UClass_AChunkVisualBuilder, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(AChunkVisualBuilder), 2082078496U) },
+		{ Z_Construct_UClass_AChunkVisualBuilder, TEXT("AChunkVisualBuilder"), &Z_Registration_Info_UClass_AChunkVisualBuilder, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(AChunkVisualBuilder), 1495089800U) },
 	};
 }; // UHT_STATICS 
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_Dev_DevilApproaches_unreal_DevilApproaches_Source_DevilApproaches_Public_ChunkVisualBuilder_h__Script_DevilApproaches_2a2e7b5f664f7ebd0a797b1bc94a11cbf3721139{
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_Dev_DevilApproaches_unreal_DevilApproaches_Source_DevilApproaches_Public_ChunkVisualBuilder_h__Script_DevilApproaches_11340af342995cf7739d59252210752d9f7f19a3{
 	TEXT("/Script/DevilApproaches"),
 	UHT_STATICS::ClassInfo, UE_ARRAY_COUNT(UHT_STATICS::ClassInfo),
 	UHT_STATICS::ScriptStructInfo, UE_ARRAY_COUNT(UHT_STATICS::ScriptStructInfo),

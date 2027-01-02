@@ -312,7 +312,59 @@ void UDungeonAudioSubsystem::PlaySfxCue(const FString& CueId)
     if (USoundWave* Wave = LoadAndCacheSfxWave(CueId))
     {
         UGameplayStatics::PlaySound2D(World, Wave, Volume);
+        RecordPlayedSfx(CueId, Wave, Volume, 1.0f);
     }
+}
+
+void UDungeonAudioSubsystem::PlaySfxCueVaried(const FString& BaseCuePrefix, int32 VariantCount, float PitchMin, float PitchMax, float VolumeScale)
+{
+    if (BaseCuePrefix.IsEmpty() || VariantCount <= 0)
+    {
+        return;
+    }
+
+    const FName PrefixKey(*BaseCuePrefix);
+    int32 Chosen = 1;
+    if (VariantCount > 1)
+    {
+        const int32 Prev = LastVariantIndex.FindRef(PrefixKey);
+        Chosen = FMath::RandRange(1, VariantCount);
+        if (Chosen == Prev)
+        {
+            Chosen = (Chosen % VariantCount) + 1;
+        }
+        LastVariantIndex.Add(PrefixKey, Chosen);
+    }
+
+    const FString CueId = FString::Printf(TEXT("%s_%02d"), *BaseCuePrefix, Chosen);
+    const EDungeonAudioBus Bus = ResolveSfxBus(CueId);
+    const float Volume = GetEffectiveBusVolume(Bus) * FMath::Clamp(VolumeScale, 0.0f, 1.5f);
+    if (Volume <= KINDA_SMALL_NUMBER)
+    {
+        return;
+    }
+
+    UWorld* World = GetGameInstance() ? GetGameInstance()->GetWorld() : nullptr;
+    if (!World)
+    {
+        return;
+    }
+
+    if (USoundWave* Wave = LoadAndCacheSfxWave(CueId))
+    {
+        const float Pitch = FMath::FRandRange(FMath::Min(PitchMin, PitchMax), FMath::Max(PitchMin, PitchMax));
+        UGameplayStatics::PlaySound2D(World, Wave, Volume, Pitch);
+        RecordPlayedSfx(CueId, Wave, Volume, Pitch);
+    }
+}
+
+void UDungeonAudioSubsystem::PlayCharacterClickSfx(const FString& CharacterFolder)
+{
+    if (CharacterFolder.IsEmpty())
+    {
+        return;
+    }
+    PlaySfxCueVaried(FString::Printf(TEXT("SFX_CHAR_%s"), *CharacterFolder), 5, 0.95f, 1.05f, 1.0f);
 }
 
 void UDungeonAudioSubsystem::PlaySfxAtLocation(const FString& CueId, FVector WorldLocation)
@@ -332,7 +384,29 @@ void UDungeonAudioSubsystem::PlaySfxAtLocation(const FString& CueId, FVector Wor
 
     if (USoundWave* Wave = LoadAndCacheSfxWave(CueId))
     {
-        UGameplayStatics::PlaySoundAtLocation(World, Wave, WorldLocation, Volume);
+        float Atten = 1.0f;
+        if (APlayerController* PC = World->GetFirstPlayerController())
+        {
+            FVector CamLoc;
+            FRotator CamRot;
+            PC->GetPlayerViewPoint(CamLoc, CamRot);
+            const float Dist = FVector::Dist(CamLoc, WorldLocation);
+            Atten = FMath::Clamp(1.0f - (Dist - 1200.0f) / 4200.0f, 0.28f, 1.0f);
+        }
+        const float Pitch = FMath::FRandRange(0.95f, 1.05f);
+        UGameplayStatics::PlaySound2D(World, Wave, Volume * Atten, Pitch);
+        RecordPlayedSfx(CueId, Wave, Volume * Atten, Pitch);
+    }
+}
+
+void UDungeonAudioSubsystem::RecordPlayedSfx(const FString& CueId, USoundWave* Wave, float Volume, float Pitch)
+{
+    ++TotalSfxPlayedCount;
+    const float Dur = Wave ? Wave->Duration : 0.0f;
+    RecentPlayedSfx.Add(FString::Printf(TEXT("%s (dur=%.2fs vol=%.2f pitch=%.2f)"), *CueId, Dur, Volume, Pitch));
+    if (RecentPlayedSfx.Num() > 64)
+    {
+        RecentPlayedSfx.RemoveAt(0, RecentPlayedSfx.Num() - 64);
     }
 }
 

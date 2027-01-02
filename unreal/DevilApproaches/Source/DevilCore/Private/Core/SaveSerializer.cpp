@@ -257,6 +257,10 @@ SaveBlob SaveSerializer::serializeSnapshot(
         appendPOD(p, r.maxHp);
         appendPOD(p, r.attack);
         appendPOD(p, r.attackCooldownSec);
+        appendPOD(p, r.tile.x);
+        appendPOD(p, r.tile.y);
+        appendPOD(p, r.moveAccum);
+        appendPOD(p, r.portalId);
     }
 
     const uint64_t seenCount = static_cast<uint64_t>(meta.raidsSeen.size());
@@ -314,6 +318,148 @@ SaveBlob SaveSerializer::serializeSnapshot(
         appendPOD(p, amt);
     }
 
+    // 9. v5 fields: wallHp/wallMaxHp, defenses, portals, spatial enemies, unit positions, mission & boss state
+    for (int32_t y = 0; y < h; ++y) {
+        for (int32_t x = 0; x < w; ++x) {
+            const CellState* c = grid.getCell(x, y);
+            appendPOD(p, c->wallHp);
+            appendPOD(p, c->wallMaxHp);
+        }
+    }
+    appendPOD(p, meta.craftedDoors);
+    const uint64_t cTrapCount = static_cast<uint64_t>(meta.craftedTraps.size());
+    appendPOD(p, cTrapCount);
+    for (const auto& [tk, cnt] : meta.craftedTraps) {
+        appendPOD(p, tk);
+        appendPOD(p, cnt);
+    }
+    appendPOD(p, meta.nextDefenseId);
+
+    const uint64_t doorCount = static_cast<uint64_t>(meta.doors.size());
+    appendPOD(p, doorCount);
+    for (const auto& [tc, d] : meta.doors) {
+        appendPOD(p, tc.x);
+        appendPOD(p, tc.y);
+        appendPOD(p, d.id);
+        appendPOD(p, d.owner);
+        appendPOD(p, d.tile.x);
+        appendPOD(p, d.tile.y);
+        appendPOD(p, d.level);
+        appendPOD(p, d.hp);
+        appendPOD(p, d.maxHp);
+        const uint8_t locked = d.locked ? 1u : 0u;
+        appendPOD(p, locked);
+    }
+
+    const uint64_t trapCount = static_cast<uint64_t>(meta.traps.size());
+    appendPOD(p, trapCount);
+    for (const auto& [tc, t] : meta.traps) {
+        appendPOD(p, tc.x);
+        appendPOD(p, tc.y);
+        appendPOD(p, t.id);
+        appendPOD(p, t.kind);
+        appendPOD(p, t.owner);
+        appendPOD(p, t.tile.x);
+        appendPOD(p, t.tile.y);
+        appendPOD(p, t.charges);
+        appendPOD(p, t.damage);
+        appendPOD(p, t.cooldownSec);
+    }
+
+    const uint64_t portalCount = static_cast<uint64_t>(meta.enemyPortals.size());
+    appendPOD(p, portalCount);
+    for (const auto& ep : meta.enemyPortals) {
+        appendPOD(p, ep.id);
+        appendPOD(p, ep.tile.x);
+        appendPOD(p, ep.tile.y);
+        appendPOD(p, ep.faction);
+    }
+    appendPOD(p, meta.nextPortalId);
+
+    const uint64_t spatialCount = static_cast<uint64_t>(meta.spatialEnemies.size());
+    appendPOD(p, spatialCount);
+    for (const auto& se : meta.spatialEnemies) {
+        appendPOD(p, se.id);
+        appendPOD(p, se.role);
+        appendPOD(p, se.tile.x);
+        appendPOD(p, se.tile.y);
+        appendPOD(p, se.hp);
+        appendPOD(p, se.maxHp);
+        appendPOD(p, se.attack);
+        const uint8_t blk = se.blocksMovement ? 1u : 0u;
+        appendPOD(p, blk);
+        appendPOD(p, se.moveAccum);
+        appendPOD(p, se.attackCooldownSec);
+        appendPOD(p, se.portalId);
+    }
+    appendPOD(p, meta.nextSpatialEnemyId);
+
+    const uint64_t wPosCount = static_cast<uint64_t>(meta.workerTilePositions.size());
+    appendPOD(p, wPosCount);
+    for (const auto& [eid, tc] : meta.workerTilePositions) {
+        appendPOD(p, eid);
+        appendPOD(p, tc.x);
+        appendPOD(p, tc.y);
+    }
+
+    appendPOD(p, meta.currentMission);
+    appendPOD(p, meta.currentBiome);
+    appendPOD(p, meta.dungeonGateCoord.x);
+    appendPOD(p, meta.dungeonGateCoord.y);
+    const uint8_t gateClaimed = meta.dungeonGateClaimed ? 1u : 0u;
+    appendPOD(p, gateClaimed);
+
+    appendString(p, meta.delverSpeedUpgrade.id);
+    const uint8_t upgRes = meta.delverSpeedUpgrade.researched ? 1u : 0u;
+    const uint8_t upgPur = meta.delverSpeedUpgrade.purchased ? 1u : 0u;
+    const uint8_t upgHeart = meta.delverSpeedUpgrade.heartCentered ? 1u : 0u;
+    appendPOD(p, upgRes);
+    appendPOD(p, upgPur);
+    appendPOD(p, meta.delverSpeedUpgrade.goldCost);
+    appendPOD(p, meta.delverSpeedUpgrade.speedMultiplier);
+    appendPOD(p, meta.delverSpeedUpgrade.radiusTiles);
+    appendPOD(p, upgHeart);
+
+    const auto& be = meta.bossEncounter;
+    appendPOD(p, be.missionNumber);
+    appendString(p, be.bossId);
+    appendPOD(p, be.arenaMin.x);
+    appendPOD(p, be.arenaMin.y);
+    appendPOD(p, be.arenaMax.x);
+    appendPOD(p, be.arenaMax.y);
+    appendPOD(p, be.hp);
+    appendPOD(p, be.maxHp);
+    appendPOD(p, be.phase);
+    appendPOD(p, be.maxPhases);
+    appendPOD(p, be.state);
+    appendPOD(p, be.disengageTimerSec);
+    appendPOD(p, be.disengageDurationSec);
+    appendPOD(p, be.vulnerabilityTimerSec);
+    appendPOD(p, be.revealedHintLevel);
+    const uint8_t gateUnl = be.gateUnlocked ? 1u : 0u;
+    appendPOD(p, gateUnl);
+    appendPOD(p, be.bossTile.x);
+    appendPOD(p, be.bossTile.y);
+    appendPOD(p, be.moveAccum);
+    appendPOD(p, be.telegraphTimerSec);
+    appendPOD(p, be.attackCooldownSec);
+    const uint8_t tele = be.telegraphing ? 1u : 0u;
+    appendPOD(p, tele);
+    appendPOD(p, be.expectedOrderIndex);
+    const uint64_t nodeCount = static_cast<uint64_t>(be.arenaNodes.size());
+    appendPOD(p, nodeCount);
+    for (const auto& n : be.arenaNodes) {
+        appendPOD(p, n.id);
+        appendPOD(p, n.kind);
+        appendPOD(p, n.tile.x);
+        appendPOD(p, n.tile.y);
+        appendPOD(p, n.hp);
+        appendPOD(p, n.maxHp);
+        const uint8_t nAct = n.active ? 1u : 0u;
+        appendPOD(p, nAct);
+        appendPOD(p, n.orderIndex);
+    }
+
     blob.checksum = fnv1a64(p);
     return blob;
 }
@@ -330,10 +476,11 @@ bool SaveSerializer::deserializeSnapshot(
     PenSimulation& outPens,
     EncounterDirector& outDirector,
     CampaignMetaSnapshot& outMeta) {
-    if (blob.magic != SaveBlob::kMagic || (blob.version != 2 && blob.version != 3 && blob.version != 4)) return false;
+    if (blob.magic != SaveBlob::kMagic || (blob.version != 2 && blob.version != 3 && blob.version != 4 && blob.version != 5)) return false;
     if (fnv1a64(blob.payload) != blob.checksum) return false;
     const bool isV3OrNewer = (blob.version >= 3);
     const bool isV4 = (blob.version >= 4);
+    const bool isV5 = (blob.version >= 5);
 
     size_t offset = 0;
     const auto& p = blob.payload;
@@ -378,6 +525,8 @@ bool SaveSerializer::deserializeSnapshot(
             } else {
                 cell.wallLevel = cell.fortified ? 1 : 0;
             }
+            cell.wallMaxHp = wallMaxHpForLevel(cell.wallLevel);
+            cell.wallHp = std::max(1, (static_cast<int32_t>(cell.condition) * cell.wallMaxHp) / 1000);
             outGrid.setCell(x, y, cell);
         }
     }
@@ -621,8 +770,9 @@ bool SaveSerializer::deserializeSnapshot(
 
     uint64_t raiderCount = 0;
     if (!readPOD(p, offset, raiderCount)) return false;
-    constexpr size_t kMinRaiderBytes =
-        sizeof(uint64_t) + sizeof(EncounterKind) + sizeof(int32_t) * 3 + sizeof(double);
+    const size_t kMinRaiderBytes =
+        sizeof(uint64_t) + sizeof(EncounterKind) + sizeof(int32_t) * 3 + sizeof(double) +
+        (isV5 ? (sizeof(int32_t) * 2 + sizeof(float) + sizeof(uint64_t)) : 0);
     if (!hasRemainingBytesForCount(p, offset, raiderCount, kMinRaiderBytes)) return false;
     outMeta.activeRaiders.reserve(static_cast<size_t>(raiderCount));
     for (uint64_t i = 0; i < raiderCount; ++i) {
@@ -634,6 +784,14 @@ bool SaveSerializer::deserializeSnapshot(
             !readPOD(p, offset, r.attack) ||
             !readPOD(p, offset, r.attackCooldownSec)) {
             return false;
+        }
+        if (isV5) {
+            if (!readPOD(p, offset, r.tile.x) ||
+                !readPOD(p, offset, r.tile.y) ||
+                !readPOD(p, offset, r.moveAccum) ||
+                !readPOD(p, offset, r.portalId)) {
+                return false;
+            }
         }
         outMeta.activeRaiders.push_back(r);
     }
@@ -743,6 +901,169 @@ bool SaveSerializer::deserializeSnapshot(
         outMeta.nextSpawnQueueId = 1;
         outMeta.spawnQueue.clear();
         outMeta.workerCarryGold.clear();
+    }
+
+    if (isV5) {
+        if (!hasRemainingBytesForCount(p, offset, totalCells, sizeof(int32_t) * 2)) return false;
+        for (int32_t y = 0; y < h; ++y) {
+            for (int32_t x = 0; x < w; ++x) {
+                CellState cell = *outGrid.getCell(x, y);
+                if (!readPOD(p, offset, cell.wallHp) || !readPOD(p, offset, cell.wallMaxHp)) return false;
+                outGrid.setCell(x, y, cell);
+            }
+        }
+        if (!readPOD(p, offset, outMeta.craftedDoors)) return false;
+        uint64_t cTrapCount = 0;
+        if (!readPOD(p, offset, cTrapCount)) return false;
+        if (!hasRemainingBytesForCount(p, offset, cTrapCount, sizeof(TrapKind) + sizeof(int32_t))) return false;
+        for (uint64_t i = 0; i < cTrapCount; ++i) {
+            TrapKind tk = TrapKind::None;
+            int32_t cnt = 0;
+            if (!readPOD(p, offset, tk) || !readPOD(p, offset, cnt)) return false;
+            if (cnt > 0) outMeta.craftedTraps[tk] = cnt;
+        }
+        if (!readPOD(p, offset, outMeta.nextDefenseId)) return false;
+
+        uint64_t doorCount = 0;
+        if (!readPOD(p, offset, doorCount)) return false;
+        constexpr size_t kMinDoorBytes = sizeof(int32_t) * 6 + sizeof(uint64_t) + sizeof(FactionId) + sizeof(uint8_t) * 2;
+        if (!hasRemainingBytesForCount(p, offset, doorCount, kMinDoorBytes)) return false;
+        for (uint64_t i = 0; i < doorCount; ++i) {
+            TileCoord tc{};
+            DoorInstance d{};
+            uint8_t locked = 0;
+            if (!readPOD(p, offset, tc.x) || !readPOD(p, offset, tc.y) ||
+                !readPOD(p, offset, d.id) || !readPOD(p, offset, d.owner) ||
+                !readPOD(p, offset, d.tile.x) || !readPOD(p, offset, d.tile.y) ||
+                !readPOD(p, offset, d.level) || !readPOD(p, offset, d.hp) ||
+                !readPOD(p, offset, d.maxHp) || !readPOD(p, offset, locked)) {
+                return false;
+            }
+            d.locked = (locked != 0);
+            outMeta.doors[tc] = d;
+        }
+
+        uint64_t trapCount = 0;
+        if (!readPOD(p, offset, trapCount)) return false;
+        constexpr size_t kMinTrapBytes = sizeof(int32_t) * 6 + sizeof(uint64_t) + sizeof(TrapKind) + sizeof(FactionId) + sizeof(float);
+        if (!hasRemainingBytesForCount(p, offset, trapCount, kMinTrapBytes)) return false;
+        for (uint64_t i = 0; i < trapCount; ++i) {
+            TileCoord tc{};
+            TrapInstance t{};
+            if (!readPOD(p, offset, tc.x) || !readPOD(p, offset, tc.y) ||
+                !readPOD(p, offset, t.id) || !readPOD(p, offset, t.kind) ||
+                !readPOD(p, offset, t.owner) || !readPOD(p, offset, t.tile.x) ||
+                !readPOD(p, offset, t.tile.y) || !readPOD(p, offset, t.charges) ||
+                !readPOD(p, offset, t.damage) || !readPOD(p, offset, t.cooldownSec)) {
+                return false;
+            }
+            outMeta.traps[tc] = t;
+        }
+
+        uint64_t portalCount = 0;
+        if (!readPOD(p, offset, portalCount)) return false;
+        if (!hasRemainingBytesForCount(p, offset, portalCount, sizeof(uint64_t) + sizeof(int32_t) * 2 + sizeof(FactionId))) return false;
+        outMeta.enemyPortals.reserve(static_cast<size_t>(portalCount));
+        for (uint64_t i = 0; i < portalCount; ++i) {
+            EnemyPortal ep{};
+            if (!readPOD(p, offset, ep.id) || !readPOD(p, offset, ep.tile.x) ||
+                !readPOD(p, offset, ep.tile.y) || !readPOD(p, offset, ep.faction)) {
+                return false;
+            }
+            outMeta.enemyPortals.push_back(ep);
+        }
+        if (!readPOD(p, offset, outMeta.nextPortalId)) return false;
+
+        uint64_t spatialCount = 0;
+        if (!readPOD(p, offset, spatialCount)) return false;
+        constexpr size_t kMinSpatialBytes = sizeof(EntityId) + sizeof(HostileRole) + sizeof(int32_t) * 5 + sizeof(uint8_t) + sizeof(float) + sizeof(double) + sizeof(uint64_t);
+        if (!hasRemainingBytesForCount(p, offset, spatialCount, kMinSpatialBytes)) return false;
+        outMeta.spatialEnemies.reserve(static_cast<size_t>(spatialCount));
+        for (uint64_t i = 0; i < spatialCount; ++i) {
+            SpatialEnemy se{};
+            uint8_t blk = 0;
+            if (!readPOD(p, offset, se.id) || !readPOD(p, offset, se.role) ||
+                !readPOD(p, offset, se.tile.x) || !readPOD(p, offset, se.tile.y) ||
+                !readPOD(p, offset, se.hp) || !readPOD(p, offset, se.maxHp) ||
+                !readPOD(p, offset, se.attack) || !readPOD(p, offset, blk) ||
+                !readPOD(p, offset, se.moveAccum) || !readPOD(p, offset, se.attackCooldownSec) ||
+                !readPOD(p, offset, se.portalId)) {
+                return false;
+            }
+            se.blocksMovement = (blk != 0);
+            outMeta.spatialEnemies.push_back(se);
+        }
+        if (!readPOD(p, offset, outMeta.nextSpatialEnemyId)) return false;
+
+        uint64_t wPosCount = 0;
+        if (!readPOD(p, offset, wPosCount)) return false;
+        if (!hasRemainingBytesForCount(p, offset, wPosCount, sizeof(EntityId) + sizeof(int32_t) * 2)) return false;
+        for (uint64_t i = 0; i < wPosCount; ++i) {
+            EntityId eid = 0;
+            TileCoord tc{};
+            if (!readPOD(p, offset, eid) || !readPOD(p, offset, tc.x) || !readPOD(p, offset, tc.y)) return false;
+            outMeta.workerTilePositions[eid] = tc;
+        }
+
+        uint8_t gateClaimed = 0;
+        if (!readPOD(p, offset, outMeta.currentMission) ||
+            !readPOD(p, offset, outMeta.currentBiome) ||
+            !readPOD(p, offset, outMeta.dungeonGateCoord.x) ||
+            !readPOD(p, offset, outMeta.dungeonGateCoord.y) ||
+            !readPOD(p, offset, gateClaimed)) {
+            return false;
+        }
+        outMeta.dungeonGateClaimed = (gateClaimed != 0);
+
+        uint8_t upgRes = 0, upgPur = 0, upgHeart = 0;
+        if (!readString(p, offset, outMeta.delverSpeedUpgrade.id) ||
+            !readPOD(p, offset, upgRes) || !readPOD(p, offset, upgPur) ||
+            !readPOD(p, offset, outMeta.delverSpeedUpgrade.goldCost) ||
+            !readPOD(p, offset, outMeta.delverSpeedUpgrade.speedMultiplier) ||
+            !readPOD(p, offset, outMeta.delverSpeedUpgrade.radiusTiles) ||
+            !readPOD(p, offset, upgHeart)) {
+            return false;
+        }
+        outMeta.delverSpeedUpgrade.researched = (upgRes != 0);
+        outMeta.delverSpeedUpgrade.purchased = (upgPur != 0);
+        outMeta.delverSpeedUpgrade.heartCentered = (upgHeart != 0);
+
+        auto& be = outMeta.bossEncounter;
+        uint8_t gateUnl = 0, tele = 0;
+        uint64_t nodeCount = 0;
+        if (!readPOD(p, offset, be.missionNumber) ||
+            !readString(p, offset, be.bossId) ||
+            !readPOD(p, offset, be.arenaMin.x) || !readPOD(p, offset, be.arenaMin.y) ||
+            !readPOD(p, offset, be.arenaMax.x) || !readPOD(p, offset, be.arenaMax.y) ||
+            !readPOD(p, offset, be.hp) || !readPOD(p, offset, be.maxHp) ||
+            !readPOD(p, offset, be.phase) || !readPOD(p, offset, be.maxPhases) ||
+            !readPOD(p, offset, be.state) ||
+            !readPOD(p, offset, be.disengageTimerSec) || !readPOD(p, offset, be.disengageDurationSec) ||
+            !readPOD(p, offset, be.vulnerabilityTimerSec) || !readPOD(p, offset, be.revealedHintLevel) ||
+            !readPOD(p, offset, gateUnl) ||
+            !readPOD(p, offset, be.bossTile.x) || !readPOD(p, offset, be.bossTile.y) ||
+            !readPOD(p, offset, be.moveAccum) || !readPOD(p, offset, be.telegraphTimerSec) ||
+            !readPOD(p, offset, be.attackCooldownSec) || !readPOD(p, offset, tele) ||
+            !readPOD(p, offset, be.expectedOrderIndex) || !readPOD(p, offset, nodeCount)) {
+            return false;
+        }
+        be.gateUnlocked = (gateUnl != 0);
+        be.telegraphing = (tele != 0);
+        constexpr size_t kMinNodeBytes = sizeof(uint64_t) + sizeof(BossArenaNodeKind) + sizeof(int32_t) * 5 + sizeof(uint8_t);
+        if (!hasRemainingBytesForCount(p, offset, nodeCount, kMinNodeBytes)) return false;
+        be.arenaNodes.reserve(static_cast<size_t>(nodeCount));
+        for (uint64_t i = 0; i < nodeCount; ++i) {
+            BossArenaNode n{};
+            uint8_t nAct = 0;
+            if (!readPOD(p, offset, n.id) || !readPOD(p, offset, n.kind) ||
+                !readPOD(p, offset, n.tile.x) || !readPOD(p, offset, n.tile.y) ||
+                !readPOD(p, offset, n.hp) || !readPOD(p, offset, n.maxHp) ||
+                !readPOD(p, offset, nAct) || !readPOD(p, offset, n.orderIndex)) {
+                return false;
+            }
+            n.active = (nAct != 0);
+            be.arenaNodes.push_back(n);
+        }
     }
 
     return offset == p.size() &&

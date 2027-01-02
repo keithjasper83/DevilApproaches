@@ -1,0 +1,3607 @@
+{
+  "schema_version": "1.0.0",
+  "tile_size_cm": 200,
+  "max_level": 10,
+  "rooms": [
+    {
+      "room_id": "dungeon_heart",
+      "display_name": "Dungeon Heart / Throne",
+      "purpose": "Command seat, territory influence anchor, core defeat condition",
+      "min_tiles": 9,
+      "protected": true,
+      "levels": [
+        {
+          "level": 0,
+          "visual_stage": "Designated footprint only",
+          "silhouette_kit": "dungeon_heart_kit_lv00: Chalk sigil dais",
+          "material_tier": "cleared_earth_chalk_stakes",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 0,
+            "stone": 0,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 0,
+          "staff_required": 0,
+          "capacity_per_tile": 0,
+          "throughput_multiplier": 0.0,
+          "maintenance_gold_per_cycle": 0,
+          "functional_unlock": "dungeon_heart_tier_0_designated",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_dungeon_heart_lv00_bed / vfx_dungeon_heart_lv00_ambient"
+        },
+        {
+          "level": 1,
+          "visual_stage": "Basic single operation",
+          "silhouette_kit": "dungeon_heart_kit_lv01: Rough stone plinth",
+          "material_tier": "primitive_dressed_limestone",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 400000,
+            "stone": 200000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 16,
+          "staff_required": 0,
+          "capacity_per_tile": 1,
+          "throughput_multiplier": 1.0,
+          "maintenance_gold_per_cycle": 25000,
+          "functional_unlock": "dungeon_heart_tier_1_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_dungeon_heart_lv01_bed / vfx_dungeon_heart_lv01_ambient"
+        },
+        {
+          "level": 2,
+          "visual_stage": "Organized storage & capacity",
+          "silhouette_kit": "dungeon_heart_kit_lv02: Brazier-lit dais",
+          "material_tier": "organized_ashlar_slate",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 540000,
+            "stone": 270000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 26,
+          "staff_required": 0,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.2,
+          "maintenance_gold_per_cycle": 34000,
+          "functional_unlock": "dungeon_heart_tier_2_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_dungeon_heart_lv02_bed / vfx_dungeon_heart_lv02_ambient"
+        },
+        {
+          "level": 3,
+          "visual_stage": "Reinforced lighting & 2nd role",
+          "silhouette_kit": "dungeon_heart_kit_lv03: Guarded iron seat",
+          "material_tier": "reinforced_banded_masonry",
+          "prerequisite_research": "res_masonry_i",
+          "upgrade_cost_milli": {
+            "gold": 700000,
+            "stone": 350000,
+            "ore": 95000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 44,
+          "staff_required": 1,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.42,
+          "maintenance_gold_per_cycle": 42000,
+          "functional_unlock": "dungeon_heart_tier_3_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_dungeon_heart_lv03_bed / vfx_dungeon_heart_lv03_ambient"
+        },
+        {
+          "level": 4,
+          "visual_stage": "Dedicated apparatus & waste reduction",
+          "silhouette_kit": "dungeon_heart_kit_lv04: Conduit-fed throne",
+          "material_tier": "iron_trimmed_basalt",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 880000,
+            "stone": 440000,
+            "ore": 140000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 68,
+          "staff_required": 1,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.66,
+          "maintenance_gold_per_cycle": 51000,
+          "functional_unlock": "dungeon_heart_tier_4_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_dungeon_heart_lv04_bed / vfx_dungeon_heart_lv04_ambient"
+        },
+        {
+          "level": 5,
+          "visual_stage": "Specialization choice & new ability",
+          "silhouette_kit": "dungeon_heart_kit_lv05: Vaulted command spire",
+          "material_tier": "monumental_gothic_ribbed",
+          "prerequisite_research": "res_ironwork_ii",
+          "upgrade_cost_milli": {
+            "gold": 1100000,
+            "stone": 550000,
+            "ore": 195000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 100,
+          "staff_required": 1,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.92,
+          "maintenance_gold_per_cycle": 60000,
+          "functional_unlock": "dungeon_heart_tier_5_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_dungeon_heart_lv05_bed / vfx_dungeon_heart_lv05_ambient"
+        },
+        {
+          "level": 6,
+          "visual_stage": "Integrated conduits & staff resilience",
+          "silhouette_kit": "dungeon_heart_kit_lv06: Chained heart-cage",
+          "material_tier": "pitted_black_iron_conduits",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 1360000,
+            "stone": 680000,
+            "ore": 260000,
+            "arcane_essence": 48000
+          },
+          "upgrade_duration_sec": 138,
+          "staff_required": 2,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.2,
+          "maintenance_gold_per_cycle": 69000,
+          "functional_unlock": "dungeon_heart_tier_6_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_dungeon_heart_lv06_bed / vfx_dungeon_heart_lv06_ambient"
+        },
+        {
+          "level": 7,
+          "visual_stage": "Specialist automation & ritual engraving",
+          "silhouette_kit": "dungeon_heart_kit_lv07: Rune-ringed sanctum",
+          "material_tier": "rune_engraved_obsidian",
+          "prerequisite_research": "res_ritual_engraving",
+          "upgrade_cost_milli": {
+            "gold": 1660000,
+            "stone": 830000,
+            "ore": 335000,
+            "arcane_essence": 96000
+          },
+          "upgrade_duration_sec": 184,
+          "staff_required": 2,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.5,
+          "maintenance_gold_per_cycle": 78000,
+          "functional_unlock": "dungeon_heart_tier_7_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_dungeon_heart_lv07_bed / vfx_dungeon_heart_lv07_ambient"
+        },
+        {
+          "level": 8,
+          "visual_stage": "Cross-room synergy & defensive framing",
+          "silhouette_kit": "dungeon_heart_kit_lv08: Obsidian gallery",
+          "material_tier": "rare_brass_obsidian_composite",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 2000000,
+            "stone": 1000000,
+            "ore": 420000,
+            "arcane_essence": 144000
+          },
+          "upgrade_duration_sec": 236,
+          "staff_required": 2,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 2.82,
+          "maintenance_gold_per_cycle": 86000,
+          "functional_unlock": "dungeon_heart_tier_8_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_dungeon_heart_lv08_bed / vfx_dungeon_heart_lv08_ambient"
+        },
+        {
+          "level": 9,
+          "visual_stage": "Elite vaulted operations",
+          "silhouette_kit": "dungeon_heart_kit_lv09: Sovereign war-throne",
+          "material_tier": "ornate_vaulted_iron_brass",
+          "prerequisite_research": "res_sovereign_architecture",
+          "upgrade_cost_milli": {
+            "gold": 2400000,
+            "stone": 1200000,
+            "ore": 520000,
+            "arcane_essence": 192000
+          },
+          "upgrade_duration_sec": 296,
+          "staff_required": 3,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 3.16,
+          "maintenance_gold_per_cycle": 95000,
+          "functional_unlock": "dungeon_heart_tier_9_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_dungeon_heart_lv09_bed / vfx_dungeon_heart_lv09_ambient"
+        },
+        {
+          "level": 10,
+          "visual_stage": "Apex centerpiece with upkeep tradeoffs",
+          "silhouette_kit": "dungeon_heart_kit_lv10: Colossal iron-gated abyssal dais",
+          "material_tier": "apex_monolithic_infernal_alloy",
+          "prerequisite_research": "res_apex_engineering",
+          "upgrade_cost_milli": {
+            "gold": 2880000,
+            "stone": 1440000,
+            "ore": 640000,
+            "arcane_essence": 240000
+          },
+          "upgrade_duration_sec": 362,
+          "staff_required": 3,
+          "capacity_per_tile": 6,
+          "throughput_multiplier": 3.55,
+          "maintenance_gold_per_cycle": 104000,
+          "functional_unlock": "dungeon_heart_tier_10_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_dungeon_heart_lv10_bed / vfx_dungeon_heart_lv10_ambient"
+        }
+      ]
+    },
+    {
+      "room_id": "treasury",
+      "display_name": "Treasury",
+      "purpose": "Gold storage, payroll distribution, and vault security",
+      "min_tiles": 4,
+      "protected": false,
+      "levels": [
+        {
+          "level": 0,
+          "visual_stage": "Designated footprint only",
+          "silhouette_kit": "treasury_kit_lv00: Staked vault floor",
+          "material_tier": "cleared_earth_chalk_stakes",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 0,
+            "stone": 0,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 0,
+          "staff_required": 0,
+          "capacity_per_tile": 0,
+          "throughput_multiplier": 0.0,
+          "maintenance_gold_per_cycle": 0,
+          "functional_unlock": "treasury_tier_0_designated",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_treasury_lv00_bed / vfx_treasury_lv00_ambient"
+        },
+        {
+          "level": 1,
+          "visual_stage": "Basic single operation",
+          "silhouette_kit": "treasury_kit_lv01: Iron-banded coin bins",
+          "material_tier": "primitive_dressed_limestone",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 160000,
+            "stone": 80000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 16,
+          "staff_required": 1,
+          "capacity_per_tile": 1,
+          "throughput_multiplier": 1.0,
+          "maintenance_gold_per_cycle": 10000,
+          "functional_unlock": "treasury_tier_1_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_treasury_lv01_bed / vfx_treasury_lv01_ambient"
+        },
+        {
+          "level": 2,
+          "visual_stage": "Organized storage & capacity",
+          "silhouette_kit": "treasury_kit_lv02: Ledger table & chests",
+          "material_tier": "organized_ashlar_slate",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 216000,
+            "stone": 108000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 26,
+          "staff_required": 1,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.2,
+          "maintenance_gold_per_cycle": 13000,
+          "functional_unlock": "treasury_tier_2_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_treasury_lv02_bed / vfx_treasury_lv02_ambient"
+        },
+        {
+          "level": 3,
+          "visual_stage": "Reinforced lighting & 2nd role",
+          "silhouette_kit": "treasury_kit_lv03: Barred coin cages",
+          "material_tier": "reinforced_banded_masonry",
+          "prerequisite_research": "res_masonry_i",
+          "upgrade_cost_milli": {
+            "gold": 280000,
+            "stone": 140000,
+            "ore": 38000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 44,
+          "staff_required": 2,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.42,
+          "maintenance_gold_per_cycle": 17000,
+          "functional_unlock": "treasury_tier_3_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_treasury_lv03_bed / vfx_treasury_lv03_ambient"
+        },
+        {
+          "level": 4,
+          "visual_stage": "Dedicated apparatus & waste reduction",
+          "silhouette_kit": "treasury_kit_lv04: Weighing scales & safes",
+          "material_tier": "iron_trimmed_basalt",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 352000,
+            "stone": 176000,
+            "ore": 56000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 68,
+          "staff_required": 2,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.66,
+          "maintenance_gold_per_cycle": 20000,
+          "functional_unlock": "treasury_tier_4_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_treasury_lv04_bed / vfx_treasury_lv04_ambient"
+        },
+        {
+          "level": 5,
+          "visual_stage": "Specialization choice & new ability",
+          "silhouette_kit": "treasury_kit_lv05: Double-locked bullion arch",
+          "material_tier": "monumental_gothic_ribbed",
+          "prerequisite_research": "res_ironwork_ii",
+          "upgrade_cost_milli": {
+            "gold": 440000,
+            "stone": 220000,
+            "ore": 78000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 100,
+          "staff_required": 2,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.92,
+          "maintenance_gold_per_cycle": 24000,
+          "functional_unlock": "treasury_tier_5_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_treasury_lv05_bed / vfx_treasury_lv05_ambient"
+        },
+        {
+          "level": 6,
+          "visual_stage": "Integrated conduits & staff resilience",
+          "silhouette_kit": "treasury_kit_lv06: Chain-hoist vault lifts",
+          "material_tier": "pitted_black_iron_conduits",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 544000,
+            "stone": 272000,
+            "ore": 104000,
+            "arcane_essence": 19000
+          },
+          "upgrade_duration_sec": 138,
+          "staff_required": 3,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.2,
+          "maintenance_gold_per_cycle": 28000,
+          "functional_unlock": "treasury_tier_6_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_treasury_lv06_bed / vfx_treasury_lv06_ambient"
+        },
+        {
+          "level": 7,
+          "visual_stage": "Specialist automation & ritual engraving",
+          "silhouette_kit": "treasury_kit_lv07: Ward-etched vault doors",
+          "material_tier": "rune_engraved_obsidian",
+          "prerequisite_research": "res_ritual_engraving",
+          "upgrade_cost_milli": {
+            "gold": 664000,
+            "stone": 332000,
+            "ore": 134000,
+            "arcane_essence": 38000
+          },
+          "upgrade_duration_sec": 184,
+          "staff_required": 3,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.5,
+          "maintenance_gold_per_cycle": 31000,
+          "functional_unlock": "treasury_tier_7_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_treasury_lv07_bed / vfx_treasury_lv07_ambient"
+        },
+        {
+          "level": 8,
+          "visual_stage": "Cross-room synergy & defensive framing",
+          "silhouette_kit": "treasury_kit_lv08: Obsidian reserve alcove",
+          "material_tier": "rare_brass_obsidian_composite",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 800000,
+            "stone": 400000,
+            "ore": 168000,
+            "arcane_essence": 58000
+          },
+          "upgrade_duration_sec": 236,
+          "staff_required": 3,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 2.82,
+          "maintenance_gold_per_cycle": 35000,
+          "functional_unlock": "treasury_tier_8_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_treasury_lv08_bed / vfx_treasury_lv08_ambient"
+        },
+        {
+          "level": 9,
+          "visual_stage": "Elite vaulted operations",
+          "silhouette_kit": "treasury_kit_lv09: Ornate sovereign vault",
+          "material_tier": "ornate_vaulted_iron_brass",
+          "prerequisite_research": "res_sovereign_architecture",
+          "upgrade_cost_milli": {
+            "gold": 960000,
+            "stone": 480000,
+            "ore": 208000,
+            "arcane_essence": 77000
+          },
+          "upgrade_duration_sec": 296,
+          "staff_required": 4,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 3.16,
+          "maintenance_gold_per_cycle": 38000,
+          "functional_unlock": "treasury_tier_9_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_treasury_lv09_bed / vfx_treasury_lv09_ambient"
+        },
+        {
+          "level": 10,
+          "visual_stage": "Apex centerpiece with upkeep tradeoffs",
+          "silhouette_kit": "treasury_kit_lv10: Mechanized citadel bank-core",
+          "material_tier": "apex_monolithic_infernal_alloy",
+          "prerequisite_research": "res_apex_engineering",
+          "upgrade_cost_milli": {
+            "gold": 1152000,
+            "stone": 576000,
+            "ore": 256000,
+            "arcane_essence": 96000
+          },
+          "upgrade_duration_sec": 362,
+          "staff_required": 4,
+          "capacity_per_tile": 6,
+          "throughput_multiplier": 3.55,
+          "maintenance_gold_per_cycle": 42000,
+          "functional_unlock": "treasury_tier_10_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_treasury_lv10_bed / vfx_treasury_lv10_ambient"
+        }
+      ]
+    },
+    {
+      "room_id": "stockpile",
+      "display_name": "Stockpile",
+      "purpose": "Bulk stone, ore, fungal timber logistics and haul slots",
+      "min_tiles": 4,
+      "protected": false,
+      "levels": [
+        {
+          "level": 0,
+          "visual_stage": "Designated footprint only",
+          "silhouette_kit": "stockpile_kit_lv00: Cleared staging pads",
+          "material_tier": "cleared_earth_chalk_stakes",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 0,
+            "stone": 0,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 0,
+          "staff_required": 0,
+          "capacity_per_tile": 0,
+          "throughput_multiplier": 0.0,
+          "maintenance_gold_per_cycle": 0,
+          "functional_unlock": "stockpile_tier_0_designated",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_stockpile_lv00_bed / vfx_stockpile_lv00_ambient"
+        },
+        {
+          "level": 1,
+          "visual_stage": "Basic single operation",
+          "silhouette_kit": "stockpile_kit_lv01: Timber pallets & crates",
+          "material_tier": "primitive_dressed_limestone",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 120000,
+            "stone": 60000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 16,
+          "staff_required": 1,
+          "capacity_per_tile": 1,
+          "throughput_multiplier": 1.0,
+          "maintenance_gold_per_cycle": 7000,
+          "functional_unlock": "stockpile_tier_1_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_stockpile_lv01_bed / vfx_stockpile_lv01_ambient"
+        },
+        {
+          "level": 2,
+          "visual_stage": "Organized storage & capacity",
+          "silhouette_kit": "stockpile_kit_lv02: Labeled ore bays",
+          "material_tier": "organized_ashlar_slate",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 162000,
+            "stone": 81000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 26,
+          "staff_required": 1,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.2,
+          "maintenance_gold_per_cycle": 10000,
+          "functional_unlock": "stockpile_tier_2_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_stockpile_lv02_bed / vfx_stockpile_lv02_ambient"
+        },
+        {
+          "level": 3,
+          "visual_stage": "Reinforced lighting & 2nd role",
+          "silhouette_kit": "stockpile_kit_lv03: Timber-braced shelves",
+          "material_tier": "reinforced_banded_masonry",
+          "prerequisite_research": "res_masonry_i",
+          "upgrade_cost_milli": {
+            "gold": 210000,
+            "stone": 105000,
+            "ore": 28000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 44,
+          "staff_required": 2,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.42,
+          "maintenance_gold_per_cycle": 13000,
+          "functional_unlock": "stockpile_tier_3_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_stockpile_lv03_bed / vfx_stockpile_lv03_ambient"
+        },
+        {
+          "level": 4,
+          "visual_stage": "Dedicated apparatus & waste reduction",
+          "silhouette_kit": "stockpile_kit_lv04: Rail-cart sorting frame",
+          "material_tier": "iron_trimmed_basalt",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 264000,
+            "stone": 132000,
+            "ore": 42000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 68,
+          "staff_required": 2,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.66,
+          "maintenance_gold_per_cycle": 15000,
+          "functional_unlock": "stockpile_tier_4_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_stockpile_lv04_bed / vfx_stockpile_lv04_ambient"
+        },
+        {
+          "level": 5,
+          "visual_stage": "Specialization choice & new ability",
+          "silhouette_kit": "stockpile_kit_lv05: Overhead chain gantry",
+          "material_tier": "monumental_gothic_ribbed",
+          "prerequisite_research": "res_ironwork_ii",
+          "upgrade_cost_milli": {
+            "gold": 330000,
+            "stone": 165000,
+            "ore": 58000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 100,
+          "staff_required": 2,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.92,
+          "maintenance_gold_per_cycle": 18000,
+          "functional_unlock": "stockpile_tier_5_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_stockpile_lv05_bed / vfx_stockpile_lv05_ambient"
+        },
+        {
+          "level": 6,
+          "visual_stage": "Integrated conduits & staff resilience",
+          "silhouette_kit": "stockpile_kit_lv06: Iron chute network",
+          "material_tier": "pitted_black_iron_conduits",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 408000,
+            "stone": 204000,
+            "ore": 78000,
+            "arcane_essence": 14000
+          },
+          "upgrade_duration_sec": 138,
+          "staff_required": 3,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.2,
+          "maintenance_gold_per_cycle": 21000,
+          "functional_unlock": "stockpile_tier_6_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_stockpile_lv06_bed / vfx_stockpile_lv06_ambient"
+        },
+        {
+          "level": 7,
+          "visual_stage": "Specialist automation & ritual engraving",
+          "silhouette_kit": "stockpile_kit_lv07: Sealed humidity vaults",
+          "material_tier": "rune_engraved_obsidian",
+          "prerequisite_research": "res_ritual_engraving",
+          "upgrade_cost_milli": {
+            "gold": 498000,
+            "stone": 249000,
+            "ore": 101000,
+            "arcane_essence": 29000
+          },
+          "upgrade_duration_sec": 184,
+          "staff_required": 3,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.5,
+          "maintenance_gold_per_cycle": 23000,
+          "functional_unlock": "stockpile_tier_7_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_stockpile_lv07_bed / vfx_stockpile_lv07_ambient"
+        },
+        {
+          "level": 8,
+          "visual_stage": "Cross-room synergy & defensive framing",
+          "silhouette_kit": "stockpile_kit_lv08: Automated rail spurs",
+          "material_tier": "rare_brass_obsidian_composite",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 600000,
+            "stone": 300000,
+            "ore": 126000,
+            "arcane_essence": 43000
+          },
+          "upgrade_duration_sec": 236,
+          "staff_required": 3,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 2.82,
+          "maintenance_gold_per_cycle": 26000,
+          "functional_unlock": "stockpile_tier_8_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_stockpile_lv08_bed / vfx_stockpile_lv08_ambient"
+        },
+        {
+          "level": 9,
+          "visual_stage": "Elite vaulted operations",
+          "silhouette_kit": "stockpile_kit_lv09: Multi-tier crane gallery",
+          "material_tier": "ornate_vaulted_iron_brass",
+          "prerequisite_research": "res_sovereign_architecture",
+          "upgrade_cost_milli": {
+            "gold": 720000,
+            "stone": 360000,
+            "ore": 156000,
+            "arcane_essence": 58000
+          },
+          "upgrade_duration_sec": 296,
+          "staff_required": 4,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 3.16,
+          "maintenance_gold_per_cycle": 29000,
+          "functional_unlock": "stockpile_tier_9_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_stockpile_lv09_bed / vfx_stockpile_lv09_ambient"
+        },
+        {
+          "level": 10,
+          "visual_stage": "Apex centerpiece with upkeep tradeoffs",
+          "silhouette_kit": "stockpile_kit_lv10: Apex logistic nexus",
+          "material_tier": "apex_monolithic_infernal_alloy",
+          "prerequisite_research": "res_apex_engineering",
+          "upgrade_cost_milli": {
+            "gold": 864000,
+            "stone": 432000,
+            "ore": 192000,
+            "arcane_essence": 72000
+          },
+          "upgrade_duration_sec": 362,
+          "staff_required": 4,
+          "capacity_per_tile": 6,
+          "throughput_multiplier": 3.55,
+          "maintenance_gold_per_cycle": 31000,
+          "functional_unlock": "stockpile_tier_10_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_stockpile_lv10_bed / vfx_stockpile_lv10_ambient"
+        }
+      ]
+    },
+    {
+      "room_id": "lair",
+      "display_name": "Lair / Barracks",
+      "purpose": "Beds, recovery, habitat comfort, and species preferences",
+      "min_tiles": 4,
+      "protected": false,
+      "levels": [
+        {
+          "level": 0,
+          "visual_stage": "Designated footprint only",
+          "silhouette_kit": "lair_kit_lv00: Bedroll chalk slots",
+          "material_tier": "cleared_earth_chalk_stakes",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 0,
+            "stone": 0,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 0,
+          "staff_required": 0,
+          "capacity_per_tile": 0,
+          "throughput_multiplier": 0.0,
+          "maintenance_gold_per_cycle": 0,
+          "functional_unlock": "lair_tier_0_designated",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_lair_lv00_bed / vfx_lair_lv00_ambient"
+        },
+        {
+          "level": 1,
+          "visual_stage": "Basic single operation",
+          "silhouette_kit": "lair_kit_lv01: Rough stone bunks",
+          "material_tier": "primitive_dressed_limestone",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 140000,
+            "stone": 70000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 16,
+          "staff_required": 0,
+          "capacity_per_tile": 1,
+          "throughput_multiplier": 1.0,
+          "maintenance_gold_per_cycle": 9000,
+          "functional_unlock": "lair_tier_1_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_lair_lv01_bed / vfx_lair_lv01_ambient"
+        },
+        {
+          "level": 2,
+          "visual_stage": "Organized storage & capacity",
+          "silhouette_kit": "lair_kit_lv02: Locker racks & hearths",
+          "material_tier": "organized_ashlar_slate",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 189000,
+            "stone": 94000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 26,
+          "staff_required": 0,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.2,
+          "maintenance_gold_per_cycle": 12000,
+          "functional_unlock": "lair_tier_2_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_lair_lv02_bed / vfx_lair_lv02_ambient"
+        },
+        {
+          "level": 3,
+          "visual_stage": "Reinforced lighting & 2nd role",
+          "silhouette_kit": "lair_kit_lv03: Partitioned alcoves",
+          "material_tier": "reinforced_banded_masonry",
+          "prerequisite_research": "res_masonry_i",
+          "upgrade_cost_milli": {
+            "gold": 245000,
+            "stone": 122000,
+            "ore": 33000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 44,
+          "staff_required": 1,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.42,
+          "maintenance_gold_per_cycle": 15000,
+          "functional_unlock": "lair_tier_3_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_lair_lv03_bed / vfx_lair_lv03_ambient"
+        },
+        {
+          "level": 4,
+          "visual_stage": "Dedicated apparatus & waste reduction",
+          "silhouette_kit": "lair_kit_lv04: Ventilated stone quarters",
+          "material_tier": "iron_trimmed_basalt",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 308000,
+            "stone": 154000,
+            "ore": 49000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 68,
+          "staff_required": 1,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.66,
+          "maintenance_gold_per_cycle": 18000,
+          "functional_unlock": "lair_tier_4_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_lair_lv04_bed / vfx_lair_lv04_ambient"
+        },
+        {
+          "level": 5,
+          "visual_stage": "Specialization choice & new ability",
+          "silhouette_kit": "lair_kit_lv05: Species-wing arches",
+          "material_tier": "monumental_gothic_ribbed",
+          "prerequisite_research": "res_ironwork_ii",
+          "upgrade_cost_milli": {
+            "gold": 385000,
+            "stone": 192000,
+            "ore": 68000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 100,
+          "staff_required": 1,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.92,
+          "maintenance_gold_per_cycle": 21000,
+          "functional_unlock": "lair_tier_5_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_lair_lv05_bed / vfx_lair_lv05_ambient"
+        },
+        {
+          "level": 6,
+          "visual_stage": "Integrated conduits & staff resilience",
+          "silhouette_kit": "lair_kit_lv06: Heated iron floor pipes",
+          "material_tier": "pitted_black_iron_conduits",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 476000,
+            "stone": 238000,
+            "ore": 91000,
+            "arcane_essence": 17000
+          },
+          "upgrade_duration_sec": 138,
+          "staff_required": 2,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.2,
+          "maintenance_gold_per_cycle": 24000,
+          "functional_unlock": "lair_tier_6_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_lair_lv06_bed / vfx_lair_lv06_ambient"
+        },
+        {
+          "level": 7,
+          "visual_stage": "Specialist automation & ritual engraving",
+          "silhouette_kit": "lair_kit_lv07: Quiet rune-warded cells",
+          "material_tier": "rune_engraved_obsidian",
+          "prerequisite_research": "res_ritual_engraving",
+          "upgrade_cost_milli": {
+            "gold": 581000,
+            "stone": 290000,
+            "ore": 117000,
+            "arcane_essence": 34000
+          },
+          "upgrade_duration_sec": 184,
+          "staff_required": 2,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.5,
+          "maintenance_gold_per_cycle": 27000,
+          "functional_unlock": "lair_tier_7_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_lair_lv07_bed / vfx_lair_lv07_ambient"
+        },
+        {
+          "level": 8,
+          "visual_stage": "Cross-room synergy & defensive framing",
+          "silhouette_kit": "lair_kit_lv08: Officer brass galleries",
+          "material_tier": "rare_brass_obsidian_composite",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 700000,
+            "stone": 350000,
+            "ore": 147000,
+            "arcane_essence": 50000
+          },
+          "upgrade_duration_sec": 236,
+          "staff_required": 2,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 2.82,
+          "maintenance_gold_per_cycle": 30000,
+          "functional_unlock": "lair_tier_8_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_lair_lv08_bed / vfx_lair_lv08_ambient"
+        },
+        {
+          "level": 9,
+          "visual_stage": "Elite vaulted operations",
+          "silhouette_kit": "lair_kit_lv09: Vaulted citadel dorm",
+          "material_tier": "ornate_vaulted_iron_brass",
+          "prerequisite_research": "res_sovereign_architecture",
+          "upgrade_cost_milli": {
+            "gold": 840000,
+            "stone": 420000,
+            "ore": 182000,
+            "arcane_essence": 67000
+          },
+          "upgrade_duration_sec": 296,
+          "staff_required": 3,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 3.16,
+          "maintenance_gold_per_cycle": 33000,
+          "functional_unlock": "lair_tier_9_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_lair_lv09_bed / vfx_lair_lv09_ambient"
+        },
+        {
+          "level": 10,
+          "visual_stage": "Apex centerpiece with upkeep tradeoffs",
+          "silhouette_kit": "lair_kit_lv10: Apex war-barracks hall",
+          "material_tier": "apex_monolithic_infernal_alloy",
+          "prerequisite_research": "res_apex_engineering",
+          "upgrade_cost_milli": {
+            "gold": 1008000,
+            "stone": 504000,
+            "ore": 224000,
+            "arcane_essence": 84000
+          },
+          "upgrade_duration_sec": 362,
+          "staff_required": 3,
+          "capacity_per_tile": 6,
+          "throughput_multiplier": 3.55,
+          "maintenance_gold_per_cycle": 36000,
+          "functional_unlock": "lair_tier_10_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_lair_lv10_bed / vfx_lair_lv10_ambient"
+        }
+      ]
+    },
+    {
+      "room_id": "animal_pen",
+      "display_name": "Animal Pen / Breeding Grotto",
+      "purpose": "Subterranean livestock lifecycle: birth, feed, water, sanitation, harvest",
+      "min_tiles": 6,
+      "protected": false,
+      "levels": [
+        {
+          "level": 0,
+          "visual_stage": "Designated footprint only",
+          "silhouette_kit": "animal_pen_kit_lv00: Fenced gravel pen",
+          "material_tier": "cleared_earth_chalk_stakes",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 0,
+            "stone": 0,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 0,
+          "staff_required": 0,
+          "capacity_per_tile": 0,
+          "throughput_multiplier": 0.0,
+          "maintenance_gold_per_cycle": 0,
+          "functional_unlock": "animal_pen_tier_0_designated",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_animal_pen_lv00_bed / vfx_animal_pen_lv00_ambient"
+        },
+        {
+          "level": 1,
+          "visual_stage": "Basic single operation",
+          "silhouette_kit": "animal_pen_kit_lv01: Iron hurdle enclosure",
+          "material_tier": "primitive_dressed_limestone",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 180000,
+            "stone": 90000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 16,
+          "staff_required": 1,
+          "capacity_per_tile": 1,
+          "throughput_multiplier": 1.0,
+          "maintenance_gold_per_cycle": 11000,
+          "functional_unlock": "animal_pen_tier_1_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_animal_pen_lv01_bed / vfx_animal_pen_lv01_ambient"
+        },
+        {
+          "level": 2,
+          "visual_stage": "Organized storage & capacity",
+          "silhouette_kit": "animal_pen_kit_lv02: Water trough & hay bins",
+          "material_tier": "organized_ashlar_slate",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 243000,
+            "stone": 122000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 26,
+          "staff_required": 1,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.2,
+          "maintenance_gold_per_cycle": 15000,
+          "functional_unlock": "animal_pen_tier_2_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_animal_pen_lv02_bed / vfx_animal_pen_lv02_ambient"
+        },
+        {
+          "level": 3,
+          "visual_stage": "Reinforced lighting & 2nd role",
+          "silhouette_kit": "animal_pen_kit_lv03: Drainage grate stalls",
+          "material_tier": "reinforced_banded_masonry",
+          "prerequisite_research": "res_masonry_i",
+          "upgrade_cost_milli": {
+            "gold": 315000,
+            "stone": 158000,
+            "ore": 43000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 44,
+          "staff_required": 2,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.42,
+          "maintenance_gold_per_cycle": 19000,
+          "functional_unlock": "animal_pen_tier_3_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_animal_pen_lv03_bed / vfx_animal_pen_lv03_ambient"
+        },
+        {
+          "level": 4,
+          "visual_stage": "Dedicated apparatus & waste reduction",
+          "silhouette_kit": "animal_pen_kit_lv04: Breeding nests & scales",
+          "material_tier": "iron_trimmed_basalt",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 396000,
+            "stone": 198000,
+            "ore": 63000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 68,
+          "staff_required": 2,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.66,
+          "maintenance_gold_per_cycle": 23000,
+          "functional_unlock": "animal_pen_tier_4_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_animal_pen_lv04_bed / vfx_animal_pen_lv04_ambient"
+        },
+        {
+          "level": 5,
+          "visual_stage": "Specialization choice & new ability",
+          "silhouette_kit": "animal_pen_kit_lv05: Split herd gating",
+          "material_tier": "monumental_gothic_ribbed",
+          "prerequisite_research": "res_ironwork_ii",
+          "upgrade_cost_milli": {
+            "gold": 495000,
+            "stone": 248000,
+            "ore": 88000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 100,
+          "staff_required": 2,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.92,
+          "maintenance_gold_per_cycle": 27000,
+          "functional_unlock": "animal_pen_tier_5_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_animal_pen_lv05_bed / vfx_animal_pen_lv05_ambient"
+        },
+        {
+          "level": 6,
+          "visual_stage": "Integrated conduits & staff resilience",
+          "silhouette_kit": "animal_pen_kit_lv06: Wash-chute sanitation",
+          "material_tier": "pitted_black_iron_conduits",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 612000,
+            "stone": 306000,
+            "ore": 117000,
+            "arcane_essence": 22000
+          },
+          "upgrade_duration_sec": 138,
+          "staff_required": 3,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.2,
+          "maintenance_gold_per_cycle": 31000,
+          "functional_unlock": "animal_pen_tier_6_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_animal_pen_lv06_bed / vfx_animal_pen_lv06_ambient"
+        },
+        {
+          "level": 7,
+          "visual_stage": "Specialist automation & ritual engraving",
+          "silhouette_kit": "animal_pen_kit_lv07: Climate spore lamps",
+          "material_tier": "rune_engraved_obsidian",
+          "prerequisite_research": "res_ritual_engraving",
+          "upgrade_cost_milli": {
+            "gold": 747000,
+            "stone": 374000,
+            "ore": 151000,
+            "arcane_essence": 43000
+          },
+          "upgrade_duration_sec": 184,
+          "staff_required": 3,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.5,
+          "maintenance_gold_per_cycle": 35000,
+          "functional_unlock": "animal_pen_tier_7_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_animal_pen_lv07_bed / vfx_animal_pen_lv07_ambient"
+        },
+        {
+          "level": 8,
+          "visual_stage": "Cross-room synergy & defensive framing",
+          "silhouette_kit": "animal_pen_kit_lv08: Automated feed augers",
+          "material_tier": "rare_brass_obsidian_composite",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 900000,
+            "stone": 450000,
+            "ore": 189000,
+            "arcane_essence": 65000
+          },
+          "upgrade_duration_sec": 236,
+          "staff_required": 3,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 2.82,
+          "maintenance_gold_per_cycle": 39000,
+          "functional_unlock": "animal_pen_tier_8_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_animal_pen_lv08_bed / vfx_animal_pen_lv08_ambient"
+        },
+        {
+          "level": 9,
+          "visual_stage": "Elite vaulted operations",
+          "silhouette_kit": "animal_pen_kit_lv09: Multi-pen abattoir ring",
+          "material_tier": "ornate_vaulted_iron_brass",
+          "prerequisite_research": "res_sovereign_architecture",
+          "upgrade_cost_milli": {
+            "gold": 1080000,
+            "stone": 540000,
+            "ore": 234000,
+            "arcane_essence": 86000
+          },
+          "upgrade_duration_sec": 296,
+          "staff_required": 4,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 3.16,
+          "maintenance_gold_per_cycle": 43000,
+          "functional_unlock": "animal_pen_tier_9_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_animal_pen_lv09_bed / vfx_animal_pen_lv09_ambient"
+        },
+        {
+          "level": 10,
+          "visual_stage": "Apex centerpiece with upkeep tradeoffs",
+          "silhouette_kit": "animal_pen_kit_lv10: Apex subterranean brood-hall",
+          "material_tier": "apex_monolithic_infernal_alloy",
+          "prerequisite_research": "res_apex_engineering",
+          "upgrade_cost_milli": {
+            "gold": 1296000,
+            "stone": 648000,
+            "ore": 288000,
+            "arcane_essence": 108000
+          },
+          "upgrade_duration_sec": 362,
+          "staff_required": 4,
+          "capacity_per_tile": 6,
+          "throughput_multiplier": 3.55,
+          "maintenance_gold_per_cycle": 47000,
+          "functional_unlock": "animal_pen_tier_10_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_animal_pen_lv10_bed / vfx_animal_pen_lv10_ambient"
+        }
+      ]
+    },
+    {
+      "room_id": "feed_hall",
+      "display_name": "Feed Hall / Kitchen",
+      "purpose": "Convert harvested livestock and fungi into rations, diets, and distribution",
+      "min_tiles": 4,
+      "protected": false,
+      "levels": [
+        {
+          "level": 0,
+          "visual_stage": "Designated footprint only",
+          "silhouette_kit": "feed_hall_kit_lv00: Firepit chalk zone",
+          "material_tier": "cleared_earth_chalk_stakes",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 0,
+            "stone": 0,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 0,
+          "staff_required": 0,
+          "capacity_per_tile": 0,
+          "throughput_multiplier": 0.0,
+          "maintenance_gold_per_cycle": 0,
+          "functional_unlock": "feed_hall_tier_0_designated",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_feed_hall_lv00_bed / vfx_feed_hall_lv00_ambient"
+        },
+        {
+          "level": 1,
+          "visual_stage": "Basic single operation",
+          "silhouette_kit": "feed_hall_kit_lv01: Butcher slab & cauldron",
+          "material_tier": "primitive_dressed_limestone",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 170000,
+            "stone": 85000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 16,
+          "staff_required": 1,
+          "capacity_per_tile": 1,
+          "throughput_multiplier": 1.0,
+          "maintenance_gold_per_cycle": 11000,
+          "functional_unlock": "feed_hall_tier_1_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_feed_hall_lv01_bed / vfx_feed_hall_lv01_ambient"
+        },
+        {
+          "level": 2,
+          "visual_stage": "Organized storage & capacity",
+          "silhouette_kit": "feed_hall_kit_lv02: Salting racks & tables",
+          "material_tier": "organized_ashlar_slate",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 230000,
+            "stone": 115000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 26,
+          "staff_required": 1,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.2,
+          "maintenance_gold_per_cycle": 14000,
+          "functional_unlock": "feed_hall_tier_2_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_feed_hall_lv02_bed / vfx_feed_hall_lv02_ambient"
+        },
+        {
+          "level": 3,
+          "visual_stage": "Reinforced lighting & 2nd role",
+          "silhouette_kit": "feed_hall_kit_lv03: Brick hearth & chimneys",
+          "material_tier": "reinforced_banded_masonry",
+          "prerequisite_research": "res_masonry_i",
+          "upgrade_cost_milli": {
+            "gold": 298000,
+            "stone": 149000,
+            "ore": 40000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 44,
+          "staff_required": 2,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.42,
+          "maintenance_gold_per_cycle": 18000,
+          "functional_unlock": "feed_hall_tier_3_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_feed_hall_lv03_bed / vfx_feed_hall_lv03_ambient"
+        },
+        {
+          "level": 4,
+          "visual_stage": "Dedicated apparatus & waste reduction",
+          "silhouette_kit": "feed_hall_kit_lv04: Diet-prep iron counters",
+          "material_tier": "iron_trimmed_basalt",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 374000,
+            "stone": 187000,
+            "ore": 60000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 68,
+          "staff_required": 2,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.66,
+          "maintenance_gold_per_cycle": 22000,
+          "functional_unlock": "feed_hall_tier_4_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_feed_hall_lv04_bed / vfx_feed_hall_lv04_ambient"
+        },
+        {
+          "level": 5,
+          "visual_stage": "Specialization choice & new ability",
+          "silhouette_kit": "feed_hall_kit_lv05: Smoke-cure chamber",
+          "material_tier": "monumental_gothic_ribbed",
+          "prerequisite_research": "res_ironwork_ii",
+          "upgrade_cost_milli": {
+            "gold": 468000,
+            "stone": 234000,
+            "ore": 83000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 100,
+          "staff_required": 2,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.92,
+          "maintenance_gold_per_cycle": 26000,
+          "functional_unlock": "feed_hall_tier_5_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_feed_hall_lv05_bed / vfx_feed_hall_lv05_ambient"
+        },
+        {
+          "level": 6,
+          "visual_stage": "Integrated conduits & staff resilience",
+          "silhouette_kit": "feed_hall_kit_lv06: Boiler pipe kettles",
+          "material_tier": "pitted_black_iron_conduits",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 578000,
+            "stone": 289000,
+            "ore": 110000,
+            "arcane_essence": 20000
+          },
+          "upgrade_duration_sec": 138,
+          "staff_required": 3,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.2,
+          "maintenance_gold_per_cycle": 29000,
+          "functional_unlock": "feed_hall_tier_6_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_feed_hall_lv06_bed / vfx_feed_hall_lv06_ambient"
+        },
+        {
+          "level": 7,
+          "visual_stage": "Specialist automation & ritual engraving",
+          "silhouette_kit": "feed_hall_kit_lv07: Preservation rune coldbox",
+          "material_tier": "rune_engraved_obsidian",
+          "prerequisite_research": "res_ritual_engraving",
+          "upgrade_cost_milli": {
+            "gold": 706000,
+            "stone": 353000,
+            "ore": 142000,
+            "arcane_essence": 41000
+          },
+          "upgrade_duration_sec": 184,
+          "staff_required": 3,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.5,
+          "maintenance_gold_per_cycle": 33000,
+          "functional_unlock": "feed_hall_tier_7_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_feed_hall_lv07_bed / vfx_feed_hall_lv07_ambient"
+        },
+        {
+          "level": 8,
+          "visual_stage": "Cross-room synergy & defensive framing",
+          "silhouette_kit": "feed_hall_kit_lv08: Twin-hearth banquet hall",
+          "material_tier": "rare_brass_obsidian_composite",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 850000,
+            "stone": 425000,
+            "ore": 178000,
+            "arcane_essence": 61000
+          },
+          "upgrade_duration_sec": 236,
+          "staff_required": 3,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 2.82,
+          "maintenance_gold_per_cycle": 37000,
+          "functional_unlock": "feed_hall_tier_8_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_feed_hall_lv08_bed / vfx_feed_hall_lv08_ambient"
+        },
+        {
+          "level": 9,
+          "visual_stage": "Elite vaulted operations",
+          "silhouette_kit": "feed_hall_kit_lv09: Brass steam refectory",
+          "material_tier": "ornate_vaulted_iron_brass",
+          "prerequisite_research": "res_sovereign_architecture",
+          "upgrade_cost_milli": {
+            "gold": 1020000,
+            "stone": 510000,
+            "ore": 221000,
+            "arcane_essence": 82000
+          },
+          "upgrade_duration_sec": 296,
+          "staff_required": 4,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 3.16,
+          "maintenance_gold_per_cycle": 40000,
+          "functional_unlock": "feed_hall_tier_9_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_feed_hall_lv09_bed / vfx_feed_hall_lv09_ambient"
+        },
+        {
+          "level": 10,
+          "visual_stage": "Apex centerpiece with upkeep tradeoffs",
+          "silhouette_kit": "feed_hall_kit_lv10: Apex imperial commissary",
+          "material_tier": "apex_monolithic_infernal_alloy",
+          "prerequisite_research": "res_apex_engineering",
+          "upgrade_cost_milli": {
+            "gold": 1224000,
+            "stone": 612000,
+            "ore": 272000,
+            "arcane_essence": 102000
+          },
+          "upgrade_duration_sec": 362,
+          "staff_required": 4,
+          "capacity_per_tile": 6,
+          "throughput_multiplier": 3.55,
+          "maintenance_gold_per_cycle": 44000,
+          "functional_unlock": "feed_hall_tier_10_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_feed_hall_lv10_bed / vfx_feed_hall_lv10_ambient"
+        }
+      ]
+    },
+    {
+      "room_id": "training_chamber",
+      "display_name": "Training Chamber",
+      "purpose": "Skill drills, sparring, weapons racks, and instructor progression",
+      "min_tiles": 6,
+      "protected": false,
+      "levels": [
+        {
+          "level": 0,
+          "visual_stage": "Designated footprint only",
+          "silhouette_kit": "training_chamber_kit_lv00: Sparring ring marks",
+          "material_tier": "cleared_earth_chalk_stakes",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 0,
+            "stone": 0,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 0,
+          "staff_required": 0,
+          "capacity_per_tile": 0,
+          "throughput_multiplier": 0.0,
+          "maintenance_gold_per_cycle": 0,
+          "functional_unlock": "training_chamber_tier_0_designated",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_training_chamber_lv00_bed / vfx_training_chamber_lv00_ambient"
+        },
+        {
+          "level": 1,
+          "visual_stage": "Basic single operation",
+          "silhouette_kit": "training_chamber_kit_lv01: Wooden dummies & sand",
+          "material_tier": "primitive_dressed_limestone",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 210000,
+            "stone": 105000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 16,
+          "staff_required": 1,
+          "capacity_per_tile": 1,
+          "throughput_multiplier": 1.0,
+          "maintenance_gold_per_cycle": 13000,
+          "functional_unlock": "training_chamber_tier_1_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_training_chamber_lv01_bed / vfx_training_chamber_lv01_ambient"
+        },
+        {
+          "level": 2,
+          "visual_stage": "Organized storage & capacity",
+          "silhouette_kit": "training_chamber_kit_lv02: Weapon racks & weights",
+          "material_tier": "organized_ashlar_slate",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 284000,
+            "stone": 142000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 26,
+          "staff_required": 1,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.2,
+          "maintenance_gold_per_cycle": 18000,
+          "functional_unlock": "training_chamber_tier_2_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_training_chamber_lv02_bed / vfx_training_chamber_lv02_ambient"
+        },
+        {
+          "level": 3,
+          "visual_stage": "Reinforced lighting & 2nd role",
+          "silhouette_kit": "training_chamber_kit_lv03: Reinforced pit walls",
+          "material_tier": "reinforced_banded_masonry",
+          "prerequisite_research": "res_masonry_i",
+          "upgrade_cost_milli": {
+            "gold": 368000,
+            "stone": 184000,
+            "ore": 50000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 44,
+          "staff_required": 2,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.42,
+          "maintenance_gold_per_cycle": 22000,
+          "functional_unlock": "training_chamber_tier_3_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_training_chamber_lv03_bed / vfx_training_chamber_lv03_ambient"
+        },
+        {
+          "level": 4,
+          "visual_stage": "Dedicated apparatus & waste reduction",
+          "silhouette_kit": "training_chamber_kit_lv04: Mechanical swing rigs",
+          "material_tier": "iron_trimmed_basalt",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 462000,
+            "stone": 231000,
+            "ore": 74000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 68,
+          "staff_required": 2,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.66,
+          "maintenance_gold_per_cycle": 27000,
+          "functional_unlock": "training_chamber_tier_4_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_training_chamber_lv04_bed / vfx_training_chamber_lv04_ambient"
+        },
+        {
+          "level": 5,
+          "visual_stage": "Specialization choice & new ability",
+          "silhouette_kit": "training_chamber_kit_lv05: Tactical sandbox floor",
+          "material_tier": "monumental_gothic_ribbed",
+          "prerequisite_research": "res_ironwork_ii",
+          "upgrade_cost_milli": {
+            "gold": 578000,
+            "stone": 289000,
+            "ore": 102000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 100,
+          "staff_required": 2,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.92,
+          "maintenance_gold_per_cycle": 32000,
+          "functional_unlock": "training_chamber_tier_5_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_training_chamber_lv05_bed / vfx_training_chamber_lv05_ambient"
+        },
+        {
+          "level": 6,
+          "visual_stage": "Integrated conduits & staff resilience",
+          "silhouette_kit": "training_chamber_kit_lv06: Iron-armored automaton",
+          "material_tier": "pitted_black_iron_conduits",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 714000,
+            "stone": 357000,
+            "ore": 136000,
+            "arcane_essence": 25000
+          },
+          "upgrade_duration_sec": 138,
+          "staff_required": 3,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.2,
+          "maintenance_gold_per_cycle": 36000,
+          "functional_unlock": "training_chamber_tier_6_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_training_chamber_lv06_bed / vfx_training_chamber_lv06_ambient"
+        },
+        {
+          "level": 7,
+          "visual_stage": "Specialist automation & ritual engraving",
+          "silhouette_kit": "training_chamber_kit_lv07: Hazard ward obstacle pit",
+          "material_tier": "rune_engraved_obsidian",
+          "prerequisite_research": "res_ritual_engraving",
+          "upgrade_cost_milli": {
+            "gold": 872000,
+            "stone": 436000,
+            "ore": 176000,
+            "arcane_essence": 50000
+          },
+          "upgrade_duration_sec": 184,
+          "staff_required": 3,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.5,
+          "maintenance_gold_per_cycle": 41000,
+          "functional_unlock": "training_chamber_tier_7_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_training_chamber_lv07_bed / vfx_training_chamber_lv07_ambient"
+        },
+        {
+          "level": 8,
+          "visual_stage": "Cross-room synergy & defensive framing",
+          "silhouette_kit": "training_chamber_kit_lv08: Dual-tier drill gallery",
+          "material_tier": "rare_brass_obsidian_composite",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 1050000,
+            "stone": 525000,
+            "ore": 220000,
+            "arcane_essence": 76000
+          },
+          "upgrade_duration_sec": 236,
+          "staff_required": 3,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 2.82,
+          "maintenance_gold_per_cycle": 45000,
+          "functional_unlock": "training_chamber_tier_8_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_training_chamber_lv08_bed / vfx_training_chamber_lv08_ambient"
+        },
+        {
+          "level": 9,
+          "visual_stage": "Elite vaulted operations",
+          "silhouette_kit": "training_chamber_kit_lv09: Grand iron colosseum",
+          "material_tier": "ornate_vaulted_iron_brass",
+          "prerequisite_research": "res_sovereign_architecture",
+          "upgrade_cost_milli": {
+            "gold": 1260000,
+            "stone": 630000,
+            "ore": 273000,
+            "arcane_essence": 101000
+          },
+          "upgrade_duration_sec": 296,
+          "staff_required": 4,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 3.16,
+          "maintenance_gold_per_cycle": 50000,
+          "functional_unlock": "training_chamber_tier_9_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_training_chamber_lv09_bed / vfx_training_chamber_lv09_ambient"
+        },
+        {
+          "level": 10,
+          "visual_stage": "Apex centerpiece with upkeep tradeoffs",
+          "silhouette_kit": "training_chamber_kit_lv10: Apex war-doctrine arena",
+          "material_tier": "apex_monolithic_infernal_alloy",
+          "prerequisite_research": "res_apex_engineering",
+          "upgrade_cost_milli": {
+            "gold": 1512000,
+            "stone": 756000,
+            "ore": 336000,
+            "arcane_essence": 126000
+          },
+          "upgrade_duration_sec": 362,
+          "staff_required": 4,
+          "capacity_per_tile": 6,
+          "throughput_multiplier": 3.55,
+          "maintenance_gold_per_cycle": 55000,
+          "functional_unlock": "training_chamber_tier_10_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_training_chamber_lv10_bed / vfx_training_chamber_lv10_ambient"
+        }
+      ]
+    },
+    {
+      "room_id": "archive",
+      "display_name": "Archive / Research Sanctum",
+      "purpose": "Discovery, teaching, relic deciphering, and tech tree progression",
+      "min_tiles": 4,
+      "protected": false,
+      "levels": [
+        {
+          "level": 0,
+          "visual_stage": "Designated footprint only",
+          "silhouette_kit": "archive_kit_lv00: Lectern footprint",
+          "material_tier": "cleared_earth_chalk_stakes",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 0,
+            "stone": 0,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 0,
+          "staff_required": 0,
+          "capacity_per_tile": 0,
+          "throughput_multiplier": 0.0,
+          "maintenance_gold_per_cycle": 0,
+          "functional_unlock": "archive_tier_0_designated",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_archive_lv00_bed / vfx_archive_lv00_ambient"
+        },
+        {
+          "level": 1,
+          "visual_stage": "Basic single operation",
+          "silhouette_kit": "archive_kit_lv01: Stone slate shelves",
+          "material_tier": "primitive_dressed_limestone",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 220000,
+            "stone": 110000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 16,
+          "staff_required": 1,
+          "capacity_per_tile": 1,
+          "throughput_multiplier": 1.0,
+          "maintenance_gold_per_cycle": 14000,
+          "functional_unlock": "archive_tier_1_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_archive_lv01_bed / vfx_archive_lv01_ambient"
+        },
+        {
+          "level": 2,
+          "visual_stage": "Organized storage & capacity",
+          "silhouette_kit": "archive_kit_lv02: Scroll racks & oil lamps",
+          "material_tier": "organized_ashlar_slate",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 297000,
+            "stone": 148000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 26,
+          "staff_required": 1,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.2,
+          "maintenance_gold_per_cycle": 18000,
+          "functional_unlock": "archive_tier_2_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_archive_lv02_bed / vfx_archive_lv02_ambient"
+        },
+        {
+          "level": 3,
+          "visual_stage": "Reinforced lighting & 2nd role",
+          "silhouette_kit": "archive_kit_lv03: Brass drafting table",
+          "material_tier": "reinforced_banded_masonry",
+          "prerequisite_research": "res_masonry_i",
+          "upgrade_cost_milli": {
+            "gold": 385000,
+            "stone": 192000,
+            "ore": 52000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 44,
+          "staff_required": 2,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.42,
+          "maintenance_gold_per_cycle": 23000,
+          "functional_unlock": "archive_tier_3_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_archive_lv03_bed / vfx_archive_lv03_ambient"
+        },
+        {
+          "level": 4,
+          "visual_stage": "Dedicated apparatus & waste reduction",
+          "silhouette_kit": "archive_kit_lv04: Optical caliper rig",
+          "material_tier": "iron_trimmed_basalt",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 484000,
+            "stone": 242000,
+            "ore": 77000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 68,
+          "staff_required": 2,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.66,
+          "maintenance_gold_per_cycle": 28000,
+          "functional_unlock": "archive_tier_4_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_archive_lv04_bed / vfx_archive_lv04_ambient"
+        },
+        {
+          "level": 5,
+          "visual_stage": "Specialization choice & new ability",
+          "silhouette_kit": "archive_kit_lv05: Vaulted folio stacks",
+          "material_tier": "monumental_gothic_ribbed",
+          "prerequisite_research": "res_ironwork_ii",
+          "upgrade_cost_milli": {
+            "gold": 605000,
+            "stone": 302000,
+            "ore": 107000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 100,
+          "staff_required": 2,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.92,
+          "maintenance_gold_per_cycle": 33000,
+          "functional_unlock": "archive_tier_5_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_archive_lv05_bed / vfx_archive_lv05_ambient"
+        },
+        {
+          "level": 6,
+          "visual_stage": "Integrated conduits & staff resilience",
+          "silhouette_kit": "archive_kit_lv06: Iron pulley archive",
+          "material_tier": "pitted_black_iron_conduits",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 748000,
+            "stone": 374000,
+            "ore": 143000,
+            "arcane_essence": 26000
+          },
+          "upgrade_duration_sec": 138,
+          "staff_required": 3,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.2,
+          "maintenance_gold_per_cycle": 38000,
+          "functional_unlock": "archive_tier_6_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_archive_lv06_bed / vfx_archive_lv06_ambient"
+        },
+        {
+          "level": 7,
+          "visual_stage": "Specialist automation & ritual engraving",
+          "silhouette_kit": "archive_kit_lv07: Glowing rune astrolabe",
+          "material_tier": "rune_engraved_obsidian",
+          "prerequisite_research": "res_ritual_engraving",
+          "upgrade_cost_milli": {
+            "gold": 913000,
+            "stone": 457000,
+            "ore": 184000,
+            "arcane_essence": 53000
+          },
+          "upgrade_duration_sec": 184,
+          "staff_required": 3,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.5,
+          "maintenance_gold_per_cycle": 43000,
+          "functional_unlock": "archive_tier_7_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_archive_lv07_bed / vfx_archive_lv07_ambient"
+        },
+        {
+          "level": 8,
+          "visual_stage": "Cross-room synergy & defensive framing",
+          "silhouette_kit": "archive_kit_lv08: Sealed relic vault",
+          "material_tier": "rare_brass_obsidian_composite",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 1100000,
+            "stone": 550000,
+            "ore": 231000,
+            "arcane_essence": 79000
+          },
+          "upgrade_duration_sec": 236,
+          "staff_required": 3,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 2.82,
+          "maintenance_gold_per_cycle": 48000,
+          "functional_unlock": "archive_tier_8_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_archive_lv08_bed / vfx_archive_lv08_ambient"
+        },
+        {
+          "level": 9,
+          "visual_stage": "Elite vaulted operations",
+          "silhouette_kit": "archive_kit_lv09: Grand scholar rotunda",
+          "material_tier": "ornate_vaulted_iron_brass",
+          "prerequisite_research": "res_sovereign_architecture",
+          "upgrade_cost_milli": {
+            "gold": 1320000,
+            "stone": 660000,
+            "ore": 286000,
+            "arcane_essence": 106000
+          },
+          "upgrade_duration_sec": 296,
+          "staff_required": 4,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 3.16,
+          "maintenance_gold_per_cycle": 52000,
+          "functional_unlock": "archive_tier_9_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_archive_lv09_bed / vfx_archive_lv09_ambient"
+        },
+        {
+          "level": 10,
+          "visual_stage": "Apex centerpiece with upkeep tradeoffs",
+          "silhouette_kit": "archive_kit_lv10: Apex forbidden library",
+          "material_tier": "apex_monolithic_infernal_alloy",
+          "prerequisite_research": "res_apex_engineering",
+          "upgrade_cost_milli": {
+            "gold": 1584000,
+            "stone": 792000,
+            "ore": 352000,
+            "arcane_essence": 132000
+          },
+          "upgrade_duration_sec": 362,
+          "staff_required": 4,
+          "capacity_per_tile": 6,
+          "throughput_multiplier": 3.55,
+          "maintenance_gold_per_cycle": 57000,
+          "functional_unlock": "archive_tier_10_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_archive_lv10_bed / vfx_archive_lv10_ambient"
+        }
+      ]
+    },
+    {
+      "room_id": "forge",
+      "display_name": "Forge / Workshop",
+      "purpose": "Tools, weapons, armor, traps, and room upgrade components",
+      "min_tiles": 6,
+      "protected": false,
+      "levels": [
+        {
+          "level": 0,
+          "visual_stage": "Designated footprint only",
+          "silhouette_kit": "forge_kit_lv00: Anvil pit outline",
+          "material_tier": "cleared_earth_chalk_stakes",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 0,
+            "stone": 0,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 0,
+          "staff_required": 0,
+          "capacity_per_tile": 0,
+          "throughput_multiplier": 0.0,
+          "maintenance_gold_per_cycle": 0,
+          "functional_unlock": "forge_tier_0_designated",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_forge_lv00_bed / vfx_forge_lv00_ambient"
+        },
+        {
+          "level": 1,
+          "visual_stage": "Basic single operation",
+          "silhouette_kit": "forge_kit_lv01: Hand forge & bellows",
+          "material_tier": "primitive_dressed_limestone",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 260000,
+            "stone": 130000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 16,
+          "staff_required": 2,
+          "capacity_per_tile": 1,
+          "throughput_multiplier": 1.0,
+          "maintenance_gold_per_cycle": 16000,
+          "functional_unlock": "forge_tier_1_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_forge_lv01_bed / vfx_forge_lv01_ambient"
+        },
+        {
+          "level": 2,
+          "visual_stage": "Organized storage & capacity",
+          "silhouette_kit": "forge_kit_lv02: Quench trough & racks",
+          "material_tier": "organized_ashlar_slate",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 351000,
+            "stone": 176000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 26,
+          "staff_required": 2,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.2,
+          "maintenance_gold_per_cycle": 22000,
+          "functional_unlock": "forge_tier_2_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_forge_lv02_bed / vfx_forge_lv02_ambient"
+        },
+        {
+          "level": 3,
+          "visual_stage": "Reinforced lighting & 2nd role",
+          "silhouette_kit": "forge_kit_lv03: Brick flue & hearth",
+          "material_tier": "reinforced_banded_masonry",
+          "prerequisite_research": "res_masonry_i",
+          "upgrade_cost_milli": {
+            "gold": 455000,
+            "stone": 228000,
+            "ore": 62000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 44,
+          "staff_required": 3,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.42,
+          "maintenance_gold_per_cycle": 28000,
+          "functional_unlock": "forge_tier_3_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_forge_lv03_bed / vfx_forge_lv03_ambient"
+        },
+        {
+          "level": 4,
+          "visual_stage": "Dedicated apparatus & waste reduction",
+          "silhouette_kit": "forge_kit_lv04: Trip-hammer axle",
+          "material_tier": "iron_trimmed_basalt",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 572000,
+            "stone": 286000,
+            "ore": 91000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 68,
+          "staff_required": 3,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.66,
+          "maintenance_gold_per_cycle": 33000,
+          "functional_unlock": "forge_tier_4_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_forge_lv04_bed / vfx_forge_lv04_ambient"
+        },
+        {
+          "level": 5,
+          "visual_stage": "Specialization choice & new ability",
+          "silhouette_kit": "forge_kit_lv05: Dual smelting crucibles",
+          "material_tier": "monumental_gothic_ribbed",
+          "prerequisite_research": "res_ironwork_ii",
+          "upgrade_cost_milli": {
+            "gold": 715000,
+            "stone": 358000,
+            "ore": 127000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 100,
+          "staff_required": 3,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.92,
+          "maintenance_gold_per_cycle": 39000,
+          "functional_unlock": "forge_tier_5_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_forge_lv05_bed / vfx_forge_lv05_ambient"
+        },
+        {
+          "level": 6,
+          "visual_stage": "Integrated conduits & staff resilience",
+          "silhouette_kit": "forge_kit_lv06: Molten slag conduits",
+          "material_tier": "pitted_black_iron_conduits",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 884000,
+            "stone": 442000,
+            "ore": 169000,
+            "arcane_essence": 31000
+          },
+          "upgrade_duration_sec": 138,
+          "staff_required": 4,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.2,
+          "maintenance_gold_per_cycle": 45000,
+          "functional_unlock": "forge_tier_6_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_forge_lv06_bed / vfx_forge_lv06_ambient"
+        },
+        {
+          "level": 7,
+          "visual_stage": "Specialist automation & ritual engraving",
+          "silhouette_kit": "forge_kit_lv07: Inscribed runic anvil",
+          "material_tier": "rune_engraved_obsidian",
+          "prerequisite_research": "res_ritual_engraving",
+          "upgrade_cost_milli": {
+            "gold": 1079000,
+            "stone": 540000,
+            "ore": 218000,
+            "arcane_essence": 62000
+          },
+          "upgrade_duration_sec": 184,
+          "staff_required": 4,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.5,
+          "maintenance_gold_per_cycle": 50000,
+          "functional_unlock": "forge_tier_7_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_forge_lv07_bed / vfx_forge_lv07_ambient"
+        },
+        {
+          "level": 8,
+          "visual_stage": "Cross-room synergy & defensive framing",
+          "silhouette_kit": "forge_kit_lv08: Brass press & molds",
+          "material_tier": "rare_brass_obsidian_composite",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 1300000,
+            "stone": 650000,
+            "ore": 273000,
+            "arcane_essence": 94000
+          },
+          "upgrade_duration_sec": 236,
+          "staff_required": 4,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 2.82,
+          "maintenance_gold_per_cycle": 56000,
+          "functional_unlock": "forge_tier_8_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_forge_lv08_bed / vfx_forge_lv08_ambient"
+        },
+        {
+          "level": 9,
+          "visual_stage": "Elite vaulted operations",
+          "silhouette_kit": "forge_kit_lv09: Grand foundry gantry",
+          "material_tier": "ornate_vaulted_iron_brass",
+          "prerequisite_research": "res_sovereign_architecture",
+          "upgrade_cost_milli": {
+            "gold": 1560000,
+            "stone": 780000,
+            "ore": 338000,
+            "arcane_essence": 125000
+          },
+          "upgrade_duration_sec": 296,
+          "staff_required": 5,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 3.16,
+          "maintenance_gold_per_cycle": 62000,
+          "functional_unlock": "forge_tier_9_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_forge_lv09_bed / vfx_forge_lv09_ambient"
+        },
+        {
+          "level": 10,
+          "visual_stage": "Apex centerpiece with upkeep tradeoffs",
+          "silhouette_kit": "forge_kit_lv10: Apex infernal blast-works",
+          "material_tier": "apex_monolithic_infernal_alloy",
+          "prerequisite_research": "res_apex_engineering",
+          "upgrade_cost_milli": {
+            "gold": 1872000,
+            "stone": 936000,
+            "ore": 416000,
+            "arcane_essence": 156000
+          },
+          "upgrade_duration_sec": 362,
+          "staff_required": 5,
+          "capacity_per_tile": 6,
+          "throughput_multiplier": 3.55,
+          "maintenance_gold_per_cycle": 68000,
+          "functional_unlock": "forge_tier_10_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_forge_lv10_bed / vfx_forge_lv10_ambient"
+        }
+      ]
+    },
+    {
+      "room_id": "infirmary",
+      "display_name": "Infirmary",
+      "purpose": "Treatment, recovery, disease quarantine, and casualty management",
+      "min_tiles": 4,
+      "protected": false,
+      "levels": [
+        {
+          "level": 0,
+          "visual_stage": "Designated footprint only",
+          "silhouette_kit": "infirmary_kit_lv00: Cot grid chalk marks",
+          "material_tier": "cleared_earth_chalk_stakes",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 0,
+            "stone": 0,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 0,
+          "staff_required": 0,
+          "capacity_per_tile": 0,
+          "throughput_multiplier": 0.0,
+          "maintenance_gold_per_cycle": 0,
+          "functional_unlock": "infirmary_tier_0_designated",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_infirmary_lv00_bed / vfx_infirmary_lv00_ambient"
+        },
+        {
+          "level": 1,
+          "visual_stage": "Basic single operation",
+          "silhouette_kit": "infirmary_kit_lv01: Stone slabs & linen",
+          "material_tier": "primitive_dressed_limestone",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 190000,
+            "stone": 95000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 16,
+          "staff_required": 1,
+          "capacity_per_tile": 1,
+          "throughput_multiplier": 1.0,
+          "maintenance_gold_per_cycle": 12000,
+          "functional_unlock": "infirmary_tier_1_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_infirmary_lv01_bed / vfx_infirmary_lv01_ambient"
+        },
+        {
+          "level": 2,
+          "visual_stage": "Organized storage & capacity",
+          "silhouette_kit": "infirmary_kit_lv02: Apothecary shelves",
+          "material_tier": "organized_ashlar_slate",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 256000,
+            "stone": 128000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 26,
+          "staff_required": 1,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.2,
+          "maintenance_gold_per_cycle": 16000,
+          "functional_unlock": "infirmary_tier_2_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_infirmary_lv02_bed / vfx_infirmary_lv02_ambient"
+        },
+        {
+          "level": 3,
+          "visual_stage": "Reinforced lighting & 2nd role",
+          "silhouette_kit": "infirmary_kit_lv03: Wash basins & curtains",
+          "material_tier": "reinforced_banded_masonry",
+          "prerequisite_research": "res_masonry_i",
+          "upgrade_cost_milli": {
+            "gold": 332000,
+            "stone": 166000,
+            "ore": 45000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 44,
+          "staff_required": 2,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.42,
+          "maintenance_gold_per_cycle": 20000,
+          "functional_unlock": "infirmary_tier_3_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_infirmary_lv03_bed / vfx_infirmary_lv03_ambient"
+        },
+        {
+          "level": 4,
+          "visual_stage": "Dedicated apparatus & waste reduction",
+          "silhouette_kit": "infirmary_kit_lv04: Surgical iron table",
+          "material_tier": "iron_trimmed_basalt",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 418000,
+            "stone": 209000,
+            "ore": 66000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 68,
+          "staff_required": 2,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.66,
+          "maintenance_gold_per_cycle": 24000,
+          "functional_unlock": "infirmary_tier_4_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_infirmary_lv04_bed / vfx_infirmary_lv04_ambient"
+        },
+        {
+          "level": 5,
+          "visual_stage": "Specialization choice & new ability",
+          "silhouette_kit": "infirmary_kit_lv05: Quarantine iron screens",
+          "material_tier": "monumental_gothic_ribbed",
+          "prerequisite_research": "res_ironwork_ii",
+          "upgrade_cost_milli": {
+            "gold": 522000,
+            "stone": 261000,
+            "ore": 93000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 100,
+          "staff_required": 2,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.92,
+          "maintenance_gold_per_cycle": 29000,
+          "functional_unlock": "infirmary_tier_5_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_infirmary_lv05_bed / vfx_infirmary_lv05_ambient"
+        },
+        {
+          "level": 6,
+          "visual_stage": "Integrated conduits & staff resilience",
+          "silhouette_kit": "infirmary_kit_lv06: Distillation copper pipes",
+          "material_tier": "pitted_black_iron_conduits",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 646000,
+            "stone": 323000,
+            "ore": 123000,
+            "arcane_essence": 23000
+          },
+          "upgrade_duration_sec": 138,
+          "staff_required": 3,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.2,
+          "maintenance_gold_per_cycle": 33000,
+          "functional_unlock": "infirmary_tier_6_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_infirmary_lv06_bed / vfx_infirmary_lv06_ambient"
+        },
+        {
+          "level": 7,
+          "visual_stage": "Specialist automation & ritual engraving",
+          "silhouette_kit": "infirmary_kit_lv07: Ward-lit stasis beds",
+          "material_tier": "rune_engraved_obsidian",
+          "prerequisite_research": "res_ritual_engraving",
+          "upgrade_cost_milli": {
+            "gold": 789000,
+            "stone": 394000,
+            "ore": 159000,
+            "arcane_essence": 46000
+          },
+          "upgrade_duration_sec": 184,
+          "staff_required": 3,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.5,
+          "maintenance_gold_per_cycle": 37000,
+          "functional_unlock": "infirmary_tier_7_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_infirmary_lv07_bed / vfx_infirmary_lv07_ambient"
+        },
+        {
+          "level": 8,
+          "visual_stage": "Cross-room synergy & defensive framing",
+          "silhouette_kit": "infirmary_kit_lv08: Triage gallery & lamps",
+          "material_tier": "rare_brass_obsidian_composite",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 950000,
+            "stone": 475000,
+            "ore": 200000,
+            "arcane_essence": 68000
+          },
+          "upgrade_duration_sec": 236,
+          "staff_required": 3,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 2.82,
+          "maintenance_gold_per_cycle": 41000,
+          "functional_unlock": "infirmary_tier_8_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_infirmary_lv08_bed / vfx_infirmary_lv08_ambient"
+        },
+        {
+          "level": 9,
+          "visual_stage": "Elite vaulted operations",
+          "silhouette_kit": "infirmary_kit_lv09: Grand surgical theater",
+          "material_tier": "ornate_vaulted_iron_brass",
+          "prerequisite_research": "res_sovereign_architecture",
+          "upgrade_cost_milli": {
+            "gold": 1140000,
+            "stone": 570000,
+            "ore": 247000,
+            "arcane_essence": 91000
+          },
+          "upgrade_duration_sec": 296,
+          "staff_required": 4,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 3.16,
+          "maintenance_gold_per_cycle": 45000,
+          "functional_unlock": "infirmary_tier_9_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_infirmary_lv09_bed / vfx_infirmary_lv09_ambient"
+        },
+        {
+          "level": 10,
+          "visual_stage": "Apex centerpiece with upkeep tradeoffs",
+          "silhouette_kit": "infirmary_kit_lv10: Apex flesh-mend sanctum",
+          "material_tier": "apex_monolithic_infernal_alloy",
+          "prerequisite_research": "res_apex_engineering",
+          "upgrade_cost_milli": {
+            "gold": 1368000,
+            "stone": 684000,
+            "ore": 304000,
+            "arcane_essence": 114000
+          },
+          "upgrade_duration_sec": 362,
+          "staff_required": 4,
+          "capacity_per_tile": 6,
+          "throughput_multiplier": 3.55,
+          "maintenance_gold_per_cycle": 49000,
+          "functional_unlock": "infirmary_tier_10_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_infirmary_lv10_bed / vfx_infirmary_lv10_ambient"
+        }
+      ]
+    },
+    {
+      "room_id": "guard_post",
+      "display_name": "Guard Post",
+      "purpose": "Patrol staging, alert readiness, and defensive choke supply",
+      "min_tiles": 4,
+      "protected": false,
+      "levels": [
+        {
+          "level": 0,
+          "visual_stage": "Designated footprint only",
+          "silhouette_kit": "guard_post_kit_lv00: Watch post markers",
+          "material_tier": "cleared_earth_chalk_stakes",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 0,
+            "stone": 0,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 0,
+          "staff_required": 0,
+          "capacity_per_tile": 0,
+          "throughput_multiplier": 0.0,
+          "maintenance_gold_per_cycle": 0,
+          "functional_unlock": "guard_post_tier_0_designated",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_guard_post_lv00_bed / vfx_guard_post_lv00_ambient"
+        },
+        {
+          "level": 1,
+          "visual_stage": "Basic single operation",
+          "silhouette_kit": "guard_post_kit_lv01: Brazier & spear rack",
+          "material_tier": "primitive_dressed_limestone",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 170000,
+            "stone": 85000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 16,
+          "staff_required": 1,
+          "capacity_per_tile": 1,
+          "throughput_multiplier": 1.0,
+          "maintenance_gold_per_cycle": 11000,
+          "functional_unlock": "guard_post_tier_1_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_guard_post_lv01_bed / vfx_guard_post_lv01_ambient"
+        },
+        {
+          "level": 2,
+          "visual_stage": "Organized storage & capacity",
+          "silhouette_kit": "guard_post_kit_lv02: Signal bell & bench",
+          "material_tier": "organized_ashlar_slate",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 230000,
+            "stone": 115000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 26,
+          "staff_required": 1,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.2,
+          "maintenance_gold_per_cycle": 14000,
+          "functional_unlock": "guard_post_tier_2_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_guard_post_lv02_bed / vfx_guard_post_lv02_ambient"
+        },
+        {
+          "level": 3,
+          "visual_stage": "Reinforced lighting & 2nd role",
+          "silhouette_kit": "guard_post_kit_lv03: Arrow-slit parapet",
+          "material_tier": "reinforced_banded_masonry",
+          "prerequisite_research": "res_masonry_i",
+          "upgrade_cost_milli": {
+            "gold": 298000,
+            "stone": 149000,
+            "ore": 40000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 44,
+          "staff_required": 2,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.42,
+          "maintenance_gold_per_cycle": 18000,
+          "functional_unlock": "guard_post_tier_3_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_guard_post_lv03_bed / vfx_guard_post_lv03_ambient"
+        },
+        {
+          "level": 4,
+          "visual_stage": "Dedicated apparatus & waste reduction",
+          "silhouette_kit": "guard_post_kit_lv04: Alarm chain pull",
+          "material_tier": "iron_trimmed_basalt",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 374000,
+            "stone": 187000,
+            "ore": 60000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 68,
+          "staff_required": 2,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.66,
+          "maintenance_gold_per_cycle": 22000,
+          "functional_unlock": "guard_post_tier_4_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_guard_post_lv04_bed / vfx_guard_post_lv04_ambient"
+        },
+        {
+          "level": 5,
+          "visual_stage": "Specialization choice & new ability",
+          "silhouette_kit": "guard_post_kit_lv05: Raised iron walkway",
+          "material_tier": "monumental_gothic_ribbed",
+          "prerequisite_research": "res_ironwork_ii",
+          "upgrade_cost_milli": {
+            "gold": 468000,
+            "stone": 234000,
+            "ore": 83000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 100,
+          "staff_required": 2,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.92,
+          "maintenance_gold_per_cycle": 26000,
+          "functional_unlock": "guard_post_tier_5_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_guard_post_lv05_bed / vfx_guard_post_lv05_ambient"
+        },
+        {
+          "level": 6,
+          "visual_stage": "Integrated conduits & staff resilience",
+          "silhouette_kit": "guard_post_kit_lv06: Integrated trap levers",
+          "material_tier": "pitted_black_iron_conduits",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 578000,
+            "stone": 289000,
+            "ore": 110000,
+            "arcane_essence": 20000
+          },
+          "upgrade_duration_sec": 138,
+          "staff_required": 3,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.2,
+          "maintenance_gold_per_cycle": 29000,
+          "functional_unlock": "guard_post_tier_6_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_guard_post_lv06_bed / vfx_guard_post_lv06_ambient"
+        },
+        {
+          "level": 7,
+          "visual_stage": "Specialist automation & ritual engraving",
+          "silhouette_kit": "guard_post_kit_lv07: Scrying warning mirror",
+          "material_tier": "rune_engraved_obsidian",
+          "prerequisite_research": "res_ritual_engraving",
+          "upgrade_cost_milli": {
+            "gold": 706000,
+            "stone": 353000,
+            "ore": 142000,
+            "arcane_essence": 41000
+          },
+          "upgrade_duration_sec": 184,
+          "staff_required": 3,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.5,
+          "maintenance_gold_per_cycle": 33000,
+          "functional_unlock": "guard_post_tier_7_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_guard_post_lv07_bed / vfx_guard_post_lv07_ambient"
+        },
+        {
+          "level": 8,
+          "visual_stage": "Cross-room synergy & defensive framing",
+          "silhouette_kit": "guard_post_kit_lv08: Armored bastion hub",
+          "material_tier": "rare_brass_obsidian_composite",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 850000,
+            "stone": 425000,
+            "ore": 178000,
+            "arcane_essence": 61000
+          },
+          "upgrade_duration_sec": 236,
+          "staff_required": 3,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 2.82,
+          "maintenance_gold_per_cycle": 37000,
+          "functional_unlock": "guard_post_tier_8_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_guard_post_lv08_bed / vfx_guard_post_lv08_ambient"
+        },
+        {
+          "level": 9,
+          "visual_stage": "Elite vaulted operations",
+          "silhouette_kit": "guard_post_kit_lv09: Multi-arc watchtower",
+          "material_tier": "ornate_vaulted_iron_brass",
+          "prerequisite_research": "res_sovereign_architecture",
+          "upgrade_cost_milli": {
+            "gold": 1020000,
+            "stone": 510000,
+            "ore": 221000,
+            "arcane_essence": 82000
+          },
+          "upgrade_duration_sec": 296,
+          "staff_required": 4,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 3.16,
+          "maintenance_gold_per_cycle": 40000,
+          "functional_unlock": "guard_post_tier_9_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_guard_post_lv09_bed / vfx_guard_post_lv09_ambient"
+        },
+        {
+          "level": 10,
+          "visual_stage": "Apex centerpiece with upkeep tradeoffs",
+          "silhouette_kit": "guard_post_kit_lv10: Apex command citadel-post",
+          "material_tier": "apex_monolithic_infernal_alloy",
+          "prerequisite_research": "res_apex_engineering",
+          "upgrade_cost_milli": {
+            "gold": 1224000,
+            "stone": 612000,
+            "ore": 272000,
+            "arcane_essence": 102000
+          },
+          "upgrade_duration_sec": 362,
+          "staff_required": 4,
+          "capacity_per_tile": 6,
+          "throughput_multiplier": 3.55,
+          "maintenance_gold_per_cycle": 44000,
+          "functional_unlock": "guard_post_tier_10_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_guard_post_lv10_bed / vfx_guard_post_lv10_ambient"
+        }
+      ]
+    },
+    {
+      "room_id": "ritual_chamber",
+      "display_name": "Ritual Chamber",
+      "purpose": "Arcane essence channeling, wards, risky pacts, and buffs",
+      "min_tiles": 6,
+      "protected": false,
+      "levels": [
+        {
+          "level": 0,
+          "visual_stage": "Designated footprint only",
+          "silhouette_kit": "ritual_chamber_kit_lv00: Chalk ring outline",
+          "material_tier": "cleared_earth_chalk_stakes",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 0,
+            "stone": 0,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 0,
+          "staff_required": 0,
+          "capacity_per_tile": 0,
+          "throughput_multiplier": 0.0,
+          "maintenance_gold_per_cycle": 0,
+          "functional_unlock": "ritual_chamber_tier_0_designated",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_ritual_chamber_lv00_bed / vfx_ritual_chamber_lv00_ambient"
+        },
+        {
+          "level": 1,
+          "visual_stage": "Basic single operation",
+          "silhouette_kit": "ritual_chamber_kit_lv01: Basalt altar slab",
+          "material_tier": "primitive_dressed_limestone",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 280000,
+            "stone": 140000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 16,
+          "staff_required": 1,
+          "capacity_per_tile": 1,
+          "throughput_multiplier": 1.0,
+          "maintenance_gold_per_cycle": 17000,
+          "functional_unlock": "ritual_chamber_tier_1_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_ritual_chamber_lv01_bed / vfx_ritual_chamber_lv01_ambient"
+        },
+        {
+          "level": 2,
+          "visual_stage": "Organized storage & capacity",
+          "silhouette_kit": "ritual_chamber_kit_lv02: Censer tripod ring",
+          "material_tier": "organized_ashlar_slate",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 378000,
+            "stone": 189000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 26,
+          "staff_required": 1,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.2,
+          "maintenance_gold_per_cycle": 24000,
+          "functional_unlock": "ritual_chamber_tier_2_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_ritual_chamber_lv02_bed / vfx_ritual_chamber_lv02_ambient"
+        },
+        {
+          "level": 3,
+          "visual_stage": "Reinforced lighting & 2nd role",
+          "silhouette_kit": "ritual_chamber_kit_lv03: Etched floor channel",
+          "material_tier": "reinforced_banded_masonry",
+          "prerequisite_research": "res_masonry_i",
+          "upgrade_cost_milli": {
+            "gold": 490000,
+            "stone": 245000,
+            "ore": 66000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 44,
+          "staff_required": 2,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.42,
+          "maintenance_gold_per_cycle": 30000,
+          "functional_unlock": "ritual_chamber_tier_3_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_ritual_chamber_lv03_bed / vfx_ritual_chamber_lv03_ambient"
+        },
+        {
+          "level": 4,
+          "visual_stage": "Dedicated apparatus & waste reduction",
+          "silhouette_kit": "ritual_chamber_kit_lv04: Brass blood-conduits",
+          "material_tier": "iron_trimmed_basalt",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 616000,
+            "stone": 308000,
+            "ore": 98000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 68,
+          "staff_required": 2,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.66,
+          "maintenance_gold_per_cycle": 36000,
+          "functional_unlock": "ritual_chamber_tier_4_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_ritual_chamber_lv04_bed / vfx_ritual_chamber_lv04_ambient"
+        },
+        {
+          "level": 5,
+          "visual_stage": "Specialization choice & new ability",
+          "silhouette_kit": "ritual_chamber_kit_lv05: Hanging iron sigil cage",
+          "material_tier": "monumental_gothic_ribbed",
+          "prerequisite_research": "res_forbidden_seals",
+          "upgrade_cost_milli": {
+            "gold": 770000,
+            "stone": 385000,
+            "ore": 136000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 100,
+          "staff_required": 2,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.92,
+          "maintenance_gold_per_cycle": 42000,
+          "functional_unlock": "ritual_chamber_tier_5_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_ritual_chamber_lv05_bed / vfx_ritual_chamber_lv05_ambient"
+        },
+        {
+          "level": 6,
+          "visual_stage": "Integrated conduits & staff resilience",
+          "silhouette_kit": "ritual_chamber_kit_lv06: Suspended pendulum focus",
+          "material_tier": "pitted_black_iron_conduits",
+          "prerequisite_research": "res_forbidden_seals",
+          "upgrade_cost_milli": {
+            "gold": 952000,
+            "stone": 476000,
+            "ore": 182000,
+            "arcane_essence": 34000
+          },
+          "upgrade_duration_sec": 138,
+          "staff_required": 3,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.2,
+          "maintenance_gold_per_cycle": 48000,
+          "functional_unlock": "ritual_chamber_tier_6_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_ritual_chamber_lv06_bed / vfx_ritual_chamber_lv06_ambient"
+        },
+        {
+          "level": 7,
+          "visual_stage": "Specialist automation & ritual engraving",
+          "silhouette_kit": "ritual_chamber_kit_lv07: Deep-carved glyph well",
+          "material_tier": "rune_engraved_obsidian",
+          "prerequisite_research": "res_forbidden_seals",
+          "upgrade_cost_milli": {
+            "gold": 1162000,
+            "stone": 581000,
+            "ore": 235000,
+            "arcane_essence": 67000
+          },
+          "upgrade_duration_sec": 184,
+          "staff_required": 3,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.5,
+          "maintenance_gold_per_cycle": 54000,
+          "functional_unlock": "ritual_chamber_tier_7_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_ritual_chamber_lv07_bed / vfx_ritual_chamber_lv07_ambient"
+        },
+        {
+          "level": 8,
+          "visual_stage": "Cross-room synergy & defensive framing",
+          "silhouette_kit": "ritual_chamber_kit_lv08: Obsidian resonance ring",
+          "material_tier": "rare_brass_obsidian_composite",
+          "prerequisite_research": "res_forbidden_seals",
+          "upgrade_cost_milli": {
+            "gold": 1400000,
+            "stone": 700000,
+            "ore": 294000,
+            "arcane_essence": 101000
+          },
+          "upgrade_duration_sec": 236,
+          "staff_required": 3,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 2.82,
+          "maintenance_gold_per_cycle": 60000,
+          "functional_unlock": "ritual_chamber_tier_8_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_ritual_chamber_lv08_bed / vfx_ritual_chamber_lv08_ambient"
+        },
+        {
+          "level": 9,
+          "visual_stage": "Elite vaulted operations",
+          "silhouette_kit": "ritual_chamber_kit_lv09: Towering choir-ring altar",
+          "material_tier": "ornate_vaulted_iron_brass",
+          "prerequisite_research": "res_forbidden_seals",
+          "upgrade_cost_milli": {
+            "gold": 1680000,
+            "stone": 840000,
+            "ore": 364000,
+            "arcane_essence": 134000
+          },
+          "upgrade_duration_sec": 296,
+          "staff_required": 4,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 3.16,
+          "maintenance_gold_per_cycle": 67000,
+          "functional_unlock": "ritual_chamber_tier_9_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_ritual_chamber_lv09_bed / vfx_ritual_chamber_lv09_ambient"
+        },
+        {
+          "level": 10,
+          "visual_stage": "Apex centerpiece with upkeep tradeoffs",
+          "silhouette_kit": "ritual_chamber_kit_lv10: Apex breach-crown sanctum",
+          "material_tier": "apex_monolithic_infernal_alloy",
+          "prerequisite_research": "res_forbidden_seals",
+          "upgrade_cost_milli": {
+            "gold": 2016000,
+            "stone": 1008000,
+            "ore": 448000,
+            "arcane_essence": 168000
+          },
+          "upgrade_duration_sec": 362,
+          "staff_required": 4,
+          "capacity_per_tile": 6,
+          "throughput_multiplier": 3.55,
+          "maintenance_gold_per_cycle": 73000,
+          "functional_unlock": "ritual_chamber_tier_10_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_ritual_chamber_lv10_bed / vfx_ritual_chamber_lv10_ambient"
+        }
+      ]
+    },
+    {
+      "room_id": "gatehouse",
+      "display_name": "Barricade / Gatehouse",
+      "purpose": "Harden chokepoints, doors, traps, and access control",
+      "min_tiles": 3,
+      "protected": false,
+      "levels": [
+        {
+          "level": 0,
+          "visual_stage": "Designated footprint only",
+          "silhouette_kit": "gatehouse_kit_lv00: Threshold stake line",
+          "material_tier": "cleared_earth_chalk_stakes",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 0,
+            "stone": 0,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 0,
+          "staff_required": 0,
+          "capacity_per_tile": 0,
+          "throughput_multiplier": 0.0,
+          "maintenance_gold_per_cycle": 0,
+          "functional_unlock": "gatehouse_tier_0_designated",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_gatehouse_lv00_bed / vfx_gatehouse_lv00_ambient"
+        },
+        {
+          "level": 1,
+          "visual_stage": "Basic single operation",
+          "silhouette_kit": "gatehouse_kit_lv01: Timber-iron barricade",
+          "material_tier": "primitive_dressed_limestone",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 200000,
+            "stone": 100000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 16,
+          "staff_required": 1,
+          "capacity_per_tile": 1,
+          "throughput_multiplier": 1.0,
+          "maintenance_gold_per_cycle": 12000,
+          "functional_unlock": "gatehouse_tier_1_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_gatehouse_lv01_bed / vfx_gatehouse_lv01_ambient"
+        },
+        {
+          "level": 2,
+          "visual_stage": "Organized storage & capacity",
+          "silhouette_kit": "gatehouse_kit_lv02: Reinforced hinged door",
+          "material_tier": "organized_ashlar_slate",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 270000,
+            "stone": 135000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 26,
+          "staff_required": 1,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.2,
+          "maintenance_gold_per_cycle": 17000,
+          "functional_unlock": "gatehouse_tier_2_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_gatehouse_lv02_bed / vfx_gatehouse_lv02_ambient"
+        },
+        {
+          "level": 3,
+          "visual_stage": "Reinforced lighting & 2nd role",
+          "silhouette_kit": "gatehouse_kit_lv03: Portcullis frame",
+          "material_tier": "reinforced_banded_masonry",
+          "prerequisite_research": "res_masonry_i",
+          "upgrade_cost_milli": {
+            "gold": 350000,
+            "stone": 175000,
+            "ore": 48000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 44,
+          "staff_required": 2,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.42,
+          "maintenance_gold_per_cycle": 21000,
+          "functional_unlock": "gatehouse_tier_3_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_gatehouse_lv03_bed / vfx_gatehouse_lv03_ambient"
+        },
+        {
+          "level": 4,
+          "visual_stage": "Dedicated apparatus & waste reduction",
+          "silhouette_kit": "gatehouse_kit_lv04: Murder-hole arch",
+          "material_tier": "iron_trimmed_basalt",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 440000,
+            "stone": 220000,
+            "ore": 70000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 68,
+          "staff_required": 2,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.66,
+          "maintenance_gold_per_cycle": 26000,
+          "functional_unlock": "gatehouse_tier_4_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_gatehouse_lv04_bed / vfx_gatehouse_lv04_ambient"
+        },
+        {
+          "level": 5,
+          "visual_stage": "Specialization choice & new ability",
+          "silhouette_kit": "gatehouse_kit_lv05: Double airlock gates",
+          "material_tier": "monumental_gothic_ribbed",
+          "prerequisite_research": "res_ironwork_ii",
+          "upgrade_cost_milli": {
+            "gold": 550000,
+            "stone": 275000,
+            "ore": 98000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 100,
+          "staff_required": 2,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.92,
+          "maintenance_gold_per_cycle": 30000,
+          "functional_unlock": "gatehouse_tier_5_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_gatehouse_lv05_bed / vfx_gatehouse_lv05_ambient"
+        },
+        {
+          "level": 6,
+          "visual_stage": "Integrated conduits & staff resilience",
+          "silhouette_kit": "gatehouse_kit_lv06: Counterweight chain drop",
+          "material_tier": "pitted_black_iron_conduits",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 680000,
+            "stone": 340000,
+            "ore": 130000,
+            "arcane_essence": 24000
+          },
+          "upgrade_duration_sec": 138,
+          "staff_required": 3,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.2,
+          "maintenance_gold_per_cycle": 34000,
+          "functional_unlock": "gatehouse_tier_6_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_gatehouse_lv06_bed / vfx_gatehouse_lv06_ambient"
+        },
+        {
+          "level": 7,
+          "visual_stage": "Specialist automation & ritual engraving",
+          "silhouette_kit": "gatehouse_kit_lv07: Warded iron portcullis",
+          "material_tier": "rune_engraved_obsidian",
+          "prerequisite_research": "res_ritual_engraving",
+          "upgrade_cost_milli": {
+            "gold": 830000,
+            "stone": 415000,
+            "ore": 168000,
+            "arcane_essence": 48000
+          },
+          "upgrade_duration_sec": 184,
+          "staff_required": 3,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.5,
+          "maintenance_gold_per_cycle": 39000,
+          "functional_unlock": "gatehouse_tier_7_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_gatehouse_lv07_bed / vfx_gatehouse_lv07_ambient"
+        },
+        {
+          "level": 8,
+          "visual_stage": "Cross-room synergy & defensive framing",
+          "silhouette_kit": "gatehouse_kit_lv08: Spiked kill-corridor",
+          "material_tier": "rare_brass_obsidian_composite",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 1000000,
+            "stone": 500000,
+            "ore": 210000,
+            "arcane_essence": 72000
+          },
+          "upgrade_duration_sec": 236,
+          "staff_required": 3,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 2.82,
+          "maintenance_gold_per_cycle": 43000,
+          "functional_unlock": "gatehouse_tier_8_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_gatehouse_lv08_bed / vfx_gatehouse_lv08_ambient"
+        },
+        {
+          "level": 9,
+          "visual_stage": "Elite vaulted operations",
+          "silhouette_kit": "gatehouse_kit_lv09: Triple-lock bastion gate",
+          "material_tier": "ornate_vaulted_iron_brass",
+          "prerequisite_research": "res_sovereign_architecture",
+          "upgrade_cost_milli": {
+            "gold": 1200000,
+            "stone": 600000,
+            "ore": 260000,
+            "arcane_essence": 96000
+          },
+          "upgrade_duration_sec": 296,
+          "staff_required": 4,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 3.16,
+          "maintenance_gold_per_cycle": 48000,
+          "functional_unlock": "gatehouse_tier_9_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_gatehouse_lv09_bed / vfx_gatehouse_lv09_ambient"
+        },
+        {
+          "level": 10,
+          "visual_stage": "Apex centerpiece with upkeep tradeoffs",
+          "silhouette_kit": "gatehouse_kit_lv10: Apex colossal spiked gatehouse",
+          "material_tier": "apex_monolithic_infernal_alloy",
+          "prerequisite_research": "res_apex_engineering",
+          "upgrade_cost_milli": {
+            "gold": 1440000,
+            "stone": 720000,
+            "ore": 320000,
+            "arcane_essence": 120000
+          },
+          "upgrade_duration_sec": 362,
+          "staff_required": 4,
+          "capacity_per_tile": 6,
+          "throughput_multiplier": 3.55,
+          "maintenance_gold_per_cycle": 52000,
+          "functional_unlock": "gatehouse_tier_10_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_gatehouse_lv10_bed / vfx_gatehouse_lv10_ambient"
+        }
+      ]
+    },
+    {
+      "room_id": "recruitment_portal",
+      "display_name": "Recruitment Portal",
+      "purpose": "Attract and admit creature species matching empire reputation",
+      "min_tiles": 6,
+      "protected": false,
+      "levels": [
+        {
+          "level": 0,
+          "visual_stage": "Designated footprint only",
+          "silhouette_kit": "recruitment_portal_kit_lv00: Floor ring markings",
+          "material_tier": "cleared_earth_chalk_stakes",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 0,
+            "stone": 0,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 0,
+          "staff_required": 0,
+          "capacity_per_tile": 0,
+          "throughput_multiplier": 0.0,
+          "maintenance_gold_per_cycle": 0,
+          "functional_unlock": "recruitment_portal_tier_0_designated",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_recruitment_portal_lv00_bed / vfx_recruitment_portal_lv00_ambient"
+        },
+        {
+          "level": 1,
+          "visual_stage": "Basic single operation",
+          "silhouette_kit": "recruitment_portal_kit_lv01: Cracked threshold arch",
+          "material_tier": "primitive_dressed_limestone",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 250000,
+            "stone": 125000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 16,
+          "staff_required": 1,
+          "capacity_per_tile": 1,
+          "throughput_multiplier": 1.0,
+          "maintenance_gold_per_cycle": 16000,
+          "functional_unlock": "recruitment_portal_tier_1_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_recruitment_portal_lv01_bed / vfx_recruitment_portal_lv01_ambient"
+        },
+        {
+          "level": 2,
+          "visual_stage": "Organized storage & capacity",
+          "silhouette_kit": "recruitment_portal_kit_lv02: Signal braziers",
+          "material_tier": "organized_ashlar_slate",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 338000,
+            "stone": 169000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 26,
+          "staff_required": 1,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.2,
+          "maintenance_gold_per_cycle": 21000,
+          "functional_unlock": "recruitment_portal_tier_2_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_recruitment_portal_lv02_bed / vfx_recruitment_portal_lv02_ambient"
+        },
+        {
+          "level": 3,
+          "visual_stage": "Reinforced lighting & 2nd role",
+          "silhouette_kit": "recruitment_portal_kit_lv03: Chiseled summoning frame",
+          "material_tier": "reinforced_banded_masonry",
+          "prerequisite_research": "res_masonry_i",
+          "upgrade_cost_milli": {
+            "gold": 438000,
+            "stone": 219000,
+            "ore": 59000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 44,
+          "staff_required": 2,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.42,
+          "maintenance_gold_per_cycle": 27000,
+          "functional_unlock": "recruitment_portal_tier_3_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_recruitment_portal_lv03_bed / vfx_recruitment_portal_lv03_ambient"
+        },
+        {
+          "level": 4,
+          "visual_stage": "Dedicated apparatus & waste reduction",
+          "silhouette_kit": "recruitment_portal_kit_lv04: Iron tuning pylons",
+          "material_tier": "iron_trimmed_basalt",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 550000,
+            "stone": 275000,
+            "ore": 88000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 68,
+          "staff_required": 2,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.66,
+          "maintenance_gold_per_cycle": 32000,
+          "functional_unlock": "recruitment_portal_tier_4_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_recruitment_portal_lv04_bed / vfx_recruitment_portal_lv04_ambient"
+        },
+        {
+          "level": 5,
+          "visual_stage": "Specialization choice & new ability",
+          "silhouette_kit": "recruitment_portal_kit_lv05: Twin beacon obelisks",
+          "material_tier": "monumental_gothic_ribbed",
+          "prerequisite_research": "res_ironwork_ii",
+          "upgrade_cost_milli": {
+            "gold": 688000,
+            "stone": 344000,
+            "ore": 122000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 100,
+          "staff_required": 2,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.92,
+          "maintenance_gold_per_cycle": 38000,
+          "functional_unlock": "recruitment_portal_tier_5_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_recruitment_portal_lv05_bed / vfx_recruitment_portal_lv05_ambient"
+        },
+        {
+          "level": 6,
+          "visual_stage": "Integrated conduits & staff resilience",
+          "silhouette_kit": "recruitment_portal_kit_lv06: Chained conduit arch",
+          "material_tier": "pitted_black_iron_conduits",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 850000,
+            "stone": 425000,
+            "ore": 162000,
+            "arcane_essence": 30000
+          },
+          "upgrade_duration_sec": 138,
+          "staff_required": 3,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.2,
+          "maintenance_gold_per_cycle": 43000,
+          "functional_unlock": "recruitment_portal_tier_6_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_recruitment_portal_lv06_bed / vfx_recruitment_portal_lv06_ambient"
+        },
+        {
+          "level": 7,
+          "visual_stage": "Specialist automation & ritual engraving",
+          "silhouette_kit": "recruitment_portal_kit_lv07: Etched planar seal",
+          "material_tier": "rune_engraved_obsidian",
+          "prerequisite_research": "res_ritual_engraving",
+          "upgrade_cost_milli": {
+            "gold": 1038000,
+            "stone": 519000,
+            "ore": 209000,
+            "arcane_essence": 60000
+          },
+          "upgrade_duration_sec": 184,
+          "staff_required": 3,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.5,
+          "maintenance_gold_per_cycle": 49000,
+          "functional_unlock": "recruitment_portal_tier_7_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_recruitment_portal_lv07_bed / vfx_recruitment_portal_lv07_ambient"
+        },
+        {
+          "level": 8,
+          "visual_stage": "Cross-room synergy & defensive framing",
+          "silhouette_kit": "recruitment_portal_kit_lv08: Obsidian stabilizer fins",
+          "material_tier": "rare_brass_obsidian_composite",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 1250000,
+            "stone": 625000,
+            "ore": 262000,
+            "arcane_essence": 90000
+          },
+          "upgrade_duration_sec": 236,
+          "staff_required": 3,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 2.82,
+          "maintenance_gold_per_cycle": 54000,
+          "functional_unlock": "recruitment_portal_tier_8_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_recruitment_portal_lv08_bed / vfx_recruitment_portal_lv08_ambient"
+        },
+        {
+          "level": 9,
+          "visual_stage": "Elite vaulted operations",
+          "silhouette_kit": "recruitment_portal_kit_lv09: Monumental pact gateway",
+          "material_tier": "ornate_vaulted_iron_brass",
+          "prerequisite_research": "res_sovereign_architecture",
+          "upgrade_cost_milli": {
+            "gold": 1500000,
+            "stone": 750000,
+            "ore": 325000,
+            "arcane_essence": 120000
+          },
+          "upgrade_duration_sec": 296,
+          "staff_required": 4,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 3.16,
+          "maintenance_gold_per_cycle": 60000,
+          "functional_unlock": "recruitment_portal_tier_9_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_recruitment_portal_lv09_bed / vfx_recruitment_portal_lv09_ambient"
+        },
+        {
+          "level": 10,
+          "visual_stage": "Apex centerpiece with upkeep tradeoffs",
+          "silhouette_kit": "recruitment_portal_kit_lv10: Apex rift-lock monolith",
+          "material_tier": "apex_monolithic_infernal_alloy",
+          "prerequisite_research": "res_apex_engineering",
+          "upgrade_cost_milli": {
+            "gold": 1800000,
+            "stone": 900000,
+            "ore": 400000,
+            "arcane_essence": 150000
+          },
+          "upgrade_duration_sec": 362,
+          "staff_required": 4,
+          "capacity_per_tile": 6,
+          "throughput_multiplier": 3.55,
+          "maintenance_gold_per_cycle": 65000,
+          "functional_unlock": "recruitment_portal_tier_10_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_recruitment_portal_lv10_bed / vfx_recruitment_portal_lv10_ambient"
+        }
+      ]
+    },
+    {
+      "room_id": "prison",
+      "display_name": "Prison / Containment",
+      "purpose": "Hold captured enemies, security, interrogation, and story flags",
+      "min_tiles": 4,
+      "protected": false,
+      "levels": [
+        {
+          "level": 0,
+          "visual_stage": "Designated footprint only",
+          "silhouette_kit": "prison_kit_lv00: Shackle ring marks",
+          "material_tier": "cleared_earth_chalk_stakes",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 0,
+            "stone": 0,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 0,
+          "staff_required": 0,
+          "capacity_per_tile": 0,
+          "throughput_multiplier": 0.0,
+          "maintenance_gold_per_cycle": 0,
+          "functional_unlock": "prison_tier_0_designated",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_prison_lv00_bed / vfx_prison_lv00_ambient"
+        },
+        {
+          "level": 1,
+          "visual_stage": "Basic single operation",
+          "silhouette_kit": "prison_kit_lv01: Iron-barred pit cell",
+          "material_tier": "primitive_dressed_limestone",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 210000,
+            "stone": 105000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 16,
+          "staff_required": 1,
+          "capacity_per_tile": 1,
+          "throughput_multiplier": 1.0,
+          "maintenance_gold_per_cycle": 13000,
+          "functional_unlock": "prison_tier_1_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_prison_lv01_bed / vfx_prison_lv01_ambient"
+        },
+        {
+          "level": 2,
+          "visual_stage": "Organized storage & capacity",
+          "silhouette_kit": "prison_kit_lv02: Chain post & guard chair",
+          "material_tier": "organized_ashlar_slate",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 284000,
+            "stone": 142000,
+            "ore": 0,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 26,
+          "staff_required": 1,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.2,
+          "maintenance_gold_per_cycle": 18000,
+          "functional_unlock": "prison_tier_2_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_prison_lv02_bed / vfx_prison_lv02_ambient"
+        },
+        {
+          "level": 3,
+          "visual_stage": "Reinforced lighting & 2nd role",
+          "silhouette_kit": "prison_kit_lv03: Reinforced stone cells",
+          "material_tier": "reinforced_banded_masonry",
+          "prerequisite_research": "res_masonry_i",
+          "upgrade_cost_milli": {
+            "gold": 368000,
+            "stone": 184000,
+            "ore": 50000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 44,
+          "staff_required": 2,
+          "capacity_per_tile": 2,
+          "throughput_multiplier": 1.42,
+          "maintenance_gold_per_cycle": 22000,
+          "functional_unlock": "prison_tier_3_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_prison_lv03_bed / vfx_prison_lv03_ambient"
+        },
+        {
+          "level": 4,
+          "visual_stage": "Dedicated apparatus & waste reduction",
+          "silhouette_kit": "prison_kit_lv04: Heavy locking corridors",
+          "material_tier": "iron_trimmed_basalt",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 462000,
+            "stone": 231000,
+            "ore": 74000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 68,
+          "staff_required": 2,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.66,
+          "maintenance_gold_per_cycle": 27000,
+          "functional_unlock": "prison_tier_4_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_prison_lv04_bed / vfx_prison_lv04_ambient"
+        },
+        {
+          "level": 5,
+          "visual_stage": "Specialization choice & new ability",
+          "silhouette_kit": "prison_kit_lv05: Observation catwalk",
+          "material_tier": "monumental_gothic_ribbed",
+          "prerequisite_research": "res_ironwork_ii",
+          "upgrade_cost_milli": {
+            "gold": 578000,
+            "stone": 289000,
+            "ore": 102000,
+            "arcane_essence": 0
+          },
+          "upgrade_duration_sec": 100,
+          "staff_required": 2,
+          "capacity_per_tile": 3,
+          "throughput_multiplier": 1.92,
+          "maintenance_gold_per_cycle": 32000,
+          "functional_unlock": "prison_tier_5_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_prison_lv05_bed / vfx_prison_lv05_ambient"
+        },
+        {
+          "level": 6,
+          "visual_stage": "Integrated conduits & staff resilience",
+          "silhouette_kit": "prison_kit_lv06: Weighted dampener chains",
+          "material_tier": "pitted_black_iron_conduits",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 714000,
+            "stone": 357000,
+            "ore": 136000,
+            "arcane_essence": 25000
+          },
+          "upgrade_duration_sec": 138,
+          "staff_required": 3,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.2,
+          "maintenance_gold_per_cycle": 36000,
+          "functional_unlock": "prison_tier_6_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_prison_lv06_bed / vfx_prison_lv06_ambient"
+        },
+        {
+          "level": 7,
+          "visual_stage": "Specialist automation & ritual engraving",
+          "silhouette_kit": "prison_kit_lv07: Anti-arcane rune bars",
+          "material_tier": "rune_engraved_obsidian",
+          "prerequisite_research": "res_ritual_engraving",
+          "upgrade_cost_milli": {
+            "gold": 872000,
+            "stone": 436000,
+            "ore": 176000,
+            "arcane_essence": 50000
+          },
+          "upgrade_duration_sec": 184,
+          "staff_required": 3,
+          "capacity_per_tile": 4,
+          "throughput_multiplier": 2.5,
+          "maintenance_gold_per_cycle": 41000,
+          "functional_unlock": "prison_tier_7_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_prison_lv07_bed / vfx_prison_lv07_ambient"
+        },
+        {
+          "level": 8,
+          "visual_stage": "Cross-room synergy & defensive framing",
+          "silhouette_kit": "prison_kit_lv08: Interrogation iron bay",
+          "material_tier": "rare_brass_obsidian_composite",
+          "prerequisite_research": null,
+          "upgrade_cost_milli": {
+            "gold": 1050000,
+            "stone": 525000,
+            "ore": 220000,
+            "arcane_essence": 76000
+          },
+          "upgrade_duration_sec": 236,
+          "staff_required": 3,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 2.82,
+          "maintenance_gold_per_cycle": 45000,
+          "functional_unlock": "prison_tier_8_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_prison_lv08_bed / vfx_prison_lv08_ambient"
+        },
+        {
+          "level": 9,
+          "visual_stage": "Elite vaulted operations",
+          "silhouette_kit": "prison_kit_lv09: Layered dungeon keep",
+          "material_tier": "ornate_vaulted_iron_brass",
+          "prerequisite_research": "res_sovereign_architecture",
+          "upgrade_cost_milli": {
+            "gold": 1260000,
+            "stone": 630000,
+            "ore": 273000,
+            "arcane_essence": 101000
+          },
+          "upgrade_duration_sec": 296,
+          "staff_required": 4,
+          "capacity_per_tile": 5,
+          "throughput_multiplier": 3.16,
+          "maintenance_gold_per_cycle": 50000,
+          "functional_unlock": "prison_tier_9_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_prison_lv09_bed / vfx_prison_lv09_ambient"
+        },
+        {
+          "level": 10,
+          "visual_stage": "Apex centerpiece with upkeep tradeoffs",
+          "silhouette_kit": "prison_kit_lv10: Apex sovereign oubliette",
+          "material_tier": "apex_monolithic_infernal_alloy",
+          "prerequisite_research": "res_apex_engineering",
+          "upgrade_cost_milli": {
+            "gold": 1512000,
+            "stone": 756000,
+            "ore": 336000,
+            "arcane_essence": 126000
+          },
+          "upgrade_duration_sec": 362,
+          "staff_required": 4,
+          "capacity_per_tile": 6,
+          "throughput_multiplier": 3.55,
+          "maintenance_gold_per_cycle": 55000,
+          "functional_unlock": "prison_tier_10_active",
+          "damage_behavior": "Retains level and partial upgrade progress; reduced efficiency proportional to missing structural condition; repairable without reset",
+          "sfx_vfx_profile": "sfx_prison_lv10_bed / vfx_prison_lv10_ambient"
+        }
+      ]
+    }
+  ]
+}

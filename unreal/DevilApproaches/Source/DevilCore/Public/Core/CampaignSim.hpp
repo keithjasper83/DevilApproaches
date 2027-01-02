@@ -17,16 +17,6 @@
 
 namespace devil::core {
 
-struct RoomAuraUpgrade {
-    std::string id = "upg_delver_heart_swiftness";
-    bool researched = false;
-    bool purchased = false;
-    int32_t goldCost = 200;
-    float speedMultiplier = 1.15f;
-    float radiusTiles = 10.0f;
-    bool heartCentered = true;
-};
-
 struct SimConfig {
     uint64_t seed = 1337;
     int32_t width = 128;
@@ -114,6 +104,7 @@ public:
     // Development-only spatial enemy placement & Dungeon Gate mission objective
     bool spawnDevEnemy(HostileRole role, TileCoord coord);
     const std::vector<SpatialEnemy>& spatialEnemies() const noexcept { return spatialEnemies_; }
+    const std::vector<EnemyPortal>& enemyPortals() const noexcept { return enemyPortals_; }
     void setDungeonGate(TileCoord coord) noexcept { dungeonGateCoord_ = coord; dungeonGateClaimed_ = false; }
     bool claimDungeonGate(TileCoord coord);
     TileCoord dungeonGateCoord() const noexcept { return dungeonGateCoord_; }
@@ -128,6 +119,7 @@ public:
     bool damageBoss(int32_t amount, TileCoord attackerTile);
     void withdrawFromBossArena();
     bool revealNextBossHint();
+    bool interactBossArenaNode(uint64_t nodeId, TileCoord actorTile);
     const BossEncounterRuntime& bossEncounter() const noexcept { return bossEncounter_; }
 
     const RoomAuraUpgrade& delverSpeedUpgrade() const noexcept { return delverSpeedUpgrade_; }
@@ -151,6 +143,36 @@ public:
     FixedMilli foodConsumptionPerMinMilli() const noexcept;
     double foodRunwaySeconds() const noexcept;
     const std::map<EntityId, int32_t>& workerCarryGold() const noexcept { return workerCarryGold_; }
+    void setWorkerTilePosition(EntityId id, TileCoord tile) { workerTilePositions_[id] = tile; }
+    void clearWorkerTilePosition(EntityId id) { workerTilePositions_.erase(id); }
+    TileCoord workerTilePosition(EntityId id) const noexcept {
+        auto it = workerTilePositions_.find(id);
+        return (it != workerTilePositions_.end()) ? it->second : genReport_.heartCoord;
+    }
+    const std::map<EntityId, TileCoord>& workerTilePositions() const noexcept { return workerTilePositions_; }
+
+    // Workshop (Forge) crafting, Doors (Lv 1..10, lockable), Traps, Wall HP & Attack Alerts
+    bool hasWorkshop(FactionId owner = FactionId::Player) const noexcept;
+    bool craftDoor(FactionId owner = FactionId::Player);
+    bool craftTrap(TrapKind kind, FactionId owner = FactionId::Player);
+    int32_t craftedDoorCount() const noexcept { return craftedDoors_; }
+    int32_t craftedTrapCount(TrapKind kind) const noexcept;
+
+    bool placeDoor(TileCoord coord, FactionId owner = FactionId::Player);
+    bool toggleDoorLock(TileCoord coord);
+    bool upgradeDoor(TileCoord coord);
+    bool damageDoor(TileCoord coord, int32_t damage);
+    bool isDoorBlockingFor(TileCoord coord, FactionId faction) const noexcept;
+    const DoorInstance* doorAt(TileCoord coord) const noexcept;
+    const std::map<TileCoord, DoorInstance>& doors() const noexcept { return doors_; }
+
+    bool placeTrap(TrapKind kind, TileCoord coord, FactionId owner = FactionId::Player);
+    const TrapInstance* trapAt(TileCoord coord) const noexcept;
+    const std::map<TileCoord, TrapInstance>& traps() const noexcept { return traps_; }
+
+    bool damageWallAt(TileCoord coord, int32_t damage);
+    void emitAttackAlert(AttackAlertKind kind, TileCoord tile, const std::string& message);
+    std::vector<AttackAlertEvent> consumeAttackAlerts();
     bool pickUpCrew(EntityId id);
     bool dropCrew(TileCoord coord);
     EntityId heldCrew() const noexcept { return heldCrew_; }
@@ -197,6 +219,7 @@ private:
     void tickCreatures(double dt);
     void tickEncounters();
     void tickCombat(float dt);
+    void tickBossEncounter(float dt);
     void evaluateOutcome();
     void syncDirtyChunks();
     TileCoord findNearestTreasuryOrHeart(TileCoord from) const;
@@ -219,13 +242,26 @@ private:
     EntityId heldCrew_ = 0;
     EntityId controlledCrew_ = 0;
     std::map<EntityId, float> workerWorkAccum_;
+    std::map<EntityId, float> workerMoveAccum_;
+    std::map<EntityId, TileCoord> workerWanderTargets_;
+    std::map<EntityId, float> workerWanderPauseSec_;
     std::map<EntityId, double> creatureFoodAccumMilli_;
     std::map<EntityId, int32_t> workerCarryGold_;
+    std::map<EntityId, TileCoord> workerTilePositions_;
+    int32_t craftedDoors_ = 0;
+    std::map<TrapKind, int32_t> craftedTraps_;
+    std::map<TileCoord, DoorInstance> doors_;
+    std::map<TileCoord, TrapInstance> traps_;
+    uint64_t nextDefenseId_ = 1;
+    std::vector<AttackAlertEvent> pendingAttackAlerts_;
+    std::map<AttackAlertKind, double> lastAttackAlertSec_;
     std::vector<SpawnQueueEntry> spawnQueue_;
     uint64_t nextSpawnQueueId_ = 1;
     std::vector<EntityId> recentlyEmergedIds_;
     std::vector<SpatialEnemy> spatialEnemies_;
     EntityId nextSpatialEnemyId_ = 1;
+    std::vector<EnemyPortal> enemyPortals_;
+    uint64_t nextPortalId_ = 1;
     TileCoord dungeonGateCoord_{-1, -1};
     bool dungeonGateClaimed_ = false;
     RoomAuraUpgrade delverSpeedUpgrade_{};

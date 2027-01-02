@@ -1,0 +1,482 @@
+{
+  "BOSS_100_HOLLOW_SOVEREIGN": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/BOSS_100_HOLLOW_SOVEREIGN/BOSS_100_HOLLOW_SOVEREIGN.BOSS_100_HOLLOW_SOVEREIGN",
+    "bounds_cm": [
+      334.4,
+      215.0,
+      360.2
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/BOSS_100_HOLLOW_SOVEREIGN/BOSS_100_HOLLOW_SOVEREIGNBOSS_100_HOLLOW_SOVEREIGN_Armature_Idle.BOSS_100_HOLLOW_SOVEREIGNBOSS_100_HOLLOW_SOVEREIGN_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/BOSS_100_HOLLOW_SOVEREIGN/BOSS_100_HOLLOW_SOVEREIGNBOSS_100_HOLLOW_SOVEREIGN_Armature_Walk.BOSS_100_HOLLOW_SOVEREIGNBOSS_100_HOLLOW_SOVEREIGN_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/BOSS_100_HOLLOW_SOVEREIGN/BOSS_100_HOLLOW_SOVEREIGNBOSS_100_HOLLOW_SOVEREIGN_Armature_Attack.BOSS_100_HOLLOW_SOVEREIGNBOSS_100_HOLLOW_SOVEREIGN_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/BOSS_100_HOLLOW_SOVEREIGN/BOSS_100_HOLLOW_SOVEREIGNBOSS_100_HOLLOW_SOVEREIGN_Armature_Death.BOSS_100_HOLLOW_SOVEREIGNBOSS_100_HOLLOW_SOVEREIGN_Armature_Death"
+    },
+    "material": "/Game/DevilApproaches/Characters/BOSS_100_HOLLOW_SOVEREIGN/M_BOSS_100_HOLLOW_SOVEREIGN.M_BOSS_100_HOLLOW_SOVEREIGN"
+  },
+  "BOSS_10_BELLBACK": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/BOSS_10_BELLBACK/BOSS_10_BELLBACK.BOSS_10_BELLBACK",
+    "bounds_cm": [
+      221.7,
+      322.7,
+      260.4
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/BOSS_10_BELLBACK/BOSS_10_BELLBACKBOSS_10_BELLBACK_Armature_Idle.BOSS_10_BELLBACKBOSS_10_BELLBACK_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/BOSS_10_BELLBACK/BOSS_10_BELLBACKBOSS_10_BELLBACK_Armature_Walk.BOSS_10_BELLBACKBOSS_10_BELLBACK_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/BOSS_10_BELLBACK/BOSS_10_BELLBACKBOSS_10_BELLBACK_Armature_Attack.BOSS_10_BELLBACKBOSS_10_BELLBACK_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/BOSS_10_BELLBACK/BOSS_10_BELLBACKBOSS_10_BELLBACK_Armature_Death.BOSS_10_BELLBACKBOSS_10_BELLBACK_Armature_Death"
+    },
+    "material": "/Game/DevilApproaches/Characters/BOSS_10_BELLBACK/M_BOSS_10_BELLBACK.M_BOSS_10_BELLBACK"
+  },
+  "BOSS_20_ROOT_WIDOW": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/BOSS_20_ROOT_WIDOW/BOSS_20_ROOT_WIDOW.BOSS_20_ROOT_WIDOW",
+    "bounds_cm": [
+      421.4,
+      417.8,
+      280.7
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/BOSS_20_ROOT_WIDOW/BOSS_20_ROOT_WIDOWBOSS_20_ROOT_WIDOW_Armature_Idle.BOSS_20_ROOT_WIDOWBOSS_20_ROOT_WIDOW_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/BOSS_20_ROOT_WIDOW/BOSS_20_ROOT_WIDOWBOSS_20_ROOT_WIDOW_Armature_Walk.BOSS_20_ROOT_WIDOWBOSS_20_ROOT_WIDOW_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/BOSS_20_ROOT_WIDOW/BOSS_20_ROOT_WIDOWBOSS_20_ROOT_WIDOW_Armature_Attack.BOSS_20_ROOT_WIDOWBOSS_20_ROOT_WIDOW_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/BOSS_20_ROOT_WIDOW/BOSS_20_ROOT_WIDOWBOSS_20_ROOT_WIDOW_Armature_Death.BOSS_20_ROOT_WIDOWBOSS_20_ROOT_WIDOW_Armature_Death"
+    },
+    "material": "/Game/DevilApproaches/Characters/BOSS_20_ROOT_WIDOW/M_BOSS_20_ROOT_WIDOW.M_BOSS_20_ROOT_WIDOW"
+  },
+  "BOSS_30_CINDER_GRAZER": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/BOSS_30_CINDER_GRAZER/BOSS_30_CINDER_GRAZER.BOSS_30_CINDER_GRAZER",
+    "bounds_cm": [
+      245.2,
+      429.5,
+      275.2
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/BOSS_30_CINDER_GRAZER/BOSS_30_CINDER_GRAZERBOSS_30_CINDER_GRAZER_Armature_Idle.BOSS_30_CINDER_GRAZERBOSS_30_CINDER_GRAZER_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/BOSS_30_CINDER_GRAZER/BOSS_30_CINDER_GRAZERBOSS_30_CINDER_GRAZER_Armature_Walk.BOSS_30_CINDER_GRAZERBOSS_30_CINDER_GRAZER_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/BOSS_30_CINDER_GRAZER/BOSS_30_CINDER_GRAZERBOSS_30_CINDER_GRAZER_Armature_Attack.BOSS_30_CINDER_GRAZERBOSS_30_CINDER_GRAZER_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/BOSS_30_CINDER_GRAZER/BOSS_30_CINDER_GRAZERBOSS_30_CINDER_GRAZER_Armature_Death.BOSS_30_CINDER_GRAZERBOSS_30_CINDER_GRAZER_Armature_Death"
+    },
+    "material": "/Game/DevilApproaches/Characters/BOSS_30_CINDER_GRAZER/M_BOSS_30_CINDER_GRAZER.M_BOSS_30_CINDER_GRAZER"
+  },
+  "BOSS_40_CHOIR_OF_TEETH": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/BOSS_40_CHOIR_OF_TEETH/BOSS_40_CHOIR_OF_TEETH.BOSS_40_CHOIR_OF_TEETH",
+    "bounds_cm": [
+      324.0,
+      323.2,
+      291.7
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/BOSS_40_CHOIR_OF_TEETH/BOSS_40_CHOIR_OF_TEETHBOSS_40_CHOIR_OF_TEETH_Armature_Idle.BOSS_40_CHOIR_OF_TEETHBOSS_40_CHOIR_OF_TEETH_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/BOSS_40_CHOIR_OF_TEETH/BOSS_40_CHOIR_OF_TEETHBOSS_40_CHOIR_OF_TEETH_Armature_Walk.BOSS_40_CHOIR_OF_TEETHBOSS_40_CHOIR_OF_TEETH_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/BOSS_40_CHOIR_OF_TEETH/BOSS_40_CHOIR_OF_TEETHBOSS_40_CHOIR_OF_TEETH_Armature_Attack.BOSS_40_CHOIR_OF_TEETHBOSS_40_CHOIR_OF_TEETH_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/BOSS_40_CHOIR_OF_TEETH/BOSS_40_CHOIR_OF_TEETHBOSS_40_CHOIR_OF_TEETH_Armature_Death.BOSS_40_CHOIR_OF_TEETHBOSS_40_CHOIR_OF_TEETH_Armature_Death"
+    },
+    "material": "/Game/DevilApproaches/Characters/BOSS_40_CHOIR_OF_TEETH/M_BOSS_40_CHOIR_OF_TEETH.M_BOSS_40_CHOIR_OF_TEETH"
+  },
+  "BOSS_50_SALT_REGENT": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/BOSS_50_SALT_REGENT/BOSS_50_SALT_REGENT.BOSS_50_SALT_REGENT",
+    "bounds_cm": [
+      343.0,
+      460.4,
+      284.7
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/BOSS_50_SALT_REGENT/BOSS_50_SALT_REGENTBOSS_50_SALT_REGENT_Armature_Idle.BOSS_50_SALT_REGENTBOSS_50_SALT_REGENT_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/BOSS_50_SALT_REGENT/BOSS_50_SALT_REGENTBOSS_50_SALT_REGENT_Armature_Walk.BOSS_50_SALT_REGENTBOSS_50_SALT_REGENT_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/BOSS_50_SALT_REGENT/BOSS_50_SALT_REGENTBOSS_50_SALT_REGENT_Armature_Attack.BOSS_50_SALT_REGENTBOSS_50_SALT_REGENT_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/BOSS_50_SALT_REGENT/BOSS_50_SALT_REGENTBOSS_50_SALT_REGENT_Armature_Death.BOSS_50_SALT_REGENTBOSS_50_SALT_REGENT_Armature_Death"
+    },
+    "material": "/Game/DevilApproaches/Characters/BOSS_50_SALT_REGENT/M_BOSS_50_SALT_REGENT.M_BOSS_50_SALT_REGENT"
+  },
+  "BOSS_60_LANTERN_MAW": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/BOSS_60_LANTERN_MAW/BOSS_60_LANTERN_MAW.BOSS_60_LANTERN_MAW",
+    "bounds_cm": [
+      452.1,
+      598.8,
+      295.2
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/BOSS_60_LANTERN_MAW/BOSS_60_LANTERN_MAWBOSS_60_LANTERN_MAW_Armature_Idle.BOSS_60_LANTERN_MAWBOSS_60_LANTERN_MAW_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/BOSS_60_LANTERN_MAW/BOSS_60_LANTERN_MAWBOSS_60_LANTERN_MAW_Armature_Walk.BOSS_60_LANTERN_MAWBOSS_60_LANTERN_MAW_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/BOSS_60_LANTERN_MAW/BOSS_60_LANTERN_MAWBOSS_60_LANTERN_MAW_Armature_Attack.BOSS_60_LANTERN_MAWBOSS_60_LANTERN_MAW_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/BOSS_60_LANTERN_MAW/BOSS_60_LANTERN_MAWBOSS_60_LANTERN_MAW_Armature_Death.BOSS_60_LANTERN_MAWBOSS_60_LANTERN_MAW_Armature_Death"
+    },
+    "material": "/Game/DevilApproaches/Characters/BOSS_60_LANTERN_MAW/M_BOSS_60_LANTERN_MAW.M_BOSS_60_LANTERN_MAW"
+  },
+  "BOSS_70_OSSUARY_ENGINE": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/BOSS_70_OSSUARY_ENGINE/BOSS_70_OSSUARY_ENGINE.BOSS_70_OSSUARY_ENGINE",
+    "bounds_cm": [
+      247.3,
+      271.4,
+      310.4
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/BOSS_70_OSSUARY_ENGINE/BOSS_70_OSSUARY_ENGINEBOSS_70_OSSUARY_ENGINE_Armature_Idle.BOSS_70_OSSUARY_ENGINEBOSS_70_OSSUARY_ENGINE_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/BOSS_70_OSSUARY_ENGINE/BOSS_70_OSSUARY_ENGINEBOSS_70_OSSUARY_ENGINE_Armature_Walk.BOSS_70_OSSUARY_ENGINEBOSS_70_OSSUARY_ENGINE_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/BOSS_70_OSSUARY_ENGINE/BOSS_70_OSSUARY_ENGINEBOSS_70_OSSUARY_ENGINE_Armature_Attack.BOSS_70_OSSUARY_ENGINEBOSS_70_OSSUARY_ENGINE_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/BOSS_70_OSSUARY_ENGINE/BOSS_70_OSSUARY_ENGINEBOSS_70_OSSUARY_ENGINE_Armature_Death.BOSS_70_OSSUARY_ENGINEBOSS_70_OSSUARY_ENGINE_Armature_Death"
+    },
+    "material": "/Game/DevilApproaches/Characters/BOSS_70_OSSUARY_ENGINE/M_BOSS_70_OSSUARY_ENGINE.M_BOSS_70_OSSUARY_ENGINE"
+  },
+  "BOSS_80_CROWN_OF_MOTHS": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/BOSS_80_CROWN_OF_MOTHS/BOSS_80_CROWN_OF_MOTHS.BOSS_80_CROWN_OF_MOTHS",
+    "bounds_cm": [
+      417.3,
+      112.9,
+      300.0
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/BOSS_80_CROWN_OF_MOTHS/BOSS_80_CROWN_OF_MOTHSBOSS_80_CROWN_OF_MOTHS_Armature_Idle.BOSS_80_CROWN_OF_MOTHSBOSS_80_CROWN_OF_MOTHS_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/BOSS_80_CROWN_OF_MOTHS/BOSS_80_CROWN_OF_MOTHSBOSS_80_CROWN_OF_MOTHS_Armature_Walk.BOSS_80_CROWN_OF_MOTHSBOSS_80_CROWN_OF_MOTHS_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/BOSS_80_CROWN_OF_MOTHS/BOSS_80_CROWN_OF_MOTHSBOSS_80_CROWN_OF_MOTHS_Armature_Attack.BOSS_80_CROWN_OF_MOTHSBOSS_80_CROWN_OF_MOTHS_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/BOSS_80_CROWN_OF_MOTHS/BOSS_80_CROWN_OF_MOTHSBOSS_80_CROWN_OF_MOTHS_Armature_Death.BOSS_80_CROWN_OF_MOTHSBOSS_80_CROWN_OF_MOTHS_Armature_Death"
+    },
+    "material": "/Game/DevilApproaches/Characters/BOSS_80_CROWN_OF_MOTHS/M_BOSS_80_CROWN_OF_MOTHS.M_BOSS_80_CROWN_OF_MOTHS"
+  },
+  "BOSS_90_UNDERTOW_SAINT": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/BOSS_90_UNDERTOW_SAINT/BOSS_90_UNDERTOW_SAINT.BOSS_90_UNDERTOW_SAINT",
+    "bounds_cm": [
+      254.5,
+      216.5,
+      320.7
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/BOSS_90_UNDERTOW_SAINT/BOSS_90_UNDERTOW_SAINTBOSS_90_UNDERTOW_SAINT_Armature_Idle.BOSS_90_UNDERTOW_SAINTBOSS_90_UNDERTOW_SAINT_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/BOSS_90_UNDERTOW_SAINT/BOSS_90_UNDERTOW_SAINTBOSS_90_UNDERTOW_SAINT_Armature_Walk.BOSS_90_UNDERTOW_SAINTBOSS_90_UNDERTOW_SAINT_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/BOSS_90_UNDERTOW_SAINT/BOSS_90_UNDERTOW_SAINTBOSS_90_UNDERTOW_SAINT_Armature_Attack.BOSS_90_UNDERTOW_SAINTBOSS_90_UNDERTOW_SAINT_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/BOSS_90_UNDERTOW_SAINT/BOSS_90_UNDERTOW_SAINTBOSS_90_UNDERTOW_SAINT_Armature_Death.BOSS_90_UNDERTOW_SAINTBOSS_90_UNDERTOW_SAINT_Armature_Death"
+    },
+    "material": "/Game/DevilApproaches/Characters/BOSS_90_UNDERTOW_SAINT/M_BOSS_90_UNDERTOW_SAINT.M_BOSS_90_UNDERTOW_SAINT"
+  },
+  "CREW_01_DELVER": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/CREW_01_DELVER/CREW_01_DELVER.CREW_01_DELVER",
+    "bounds_cm": [
+      91.0,
+      68.1,
+      145.2
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/CREW_01_DELVER/CREW_01_DELVERCREW_01_DELVER_Armature_Idle.CREW_01_DELVERCREW_01_DELVER_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/CREW_01_DELVER/CREW_01_DELVERCREW_01_DELVER_Armature_Walk.CREW_01_DELVERCREW_01_DELVER_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/CREW_01_DELVER/CREW_01_DELVERCREW_01_DELVER_Armature_Attack.CREW_01_DELVERCREW_01_DELVER_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/CREW_01_DELVER/CREW_01_DELVERCREW_01_DELVER_Armature_Death.CREW_01_DELVERCREW_01_DELVER_Armature_Death",
+      "Dig": "/Game/DevilApproaches/Characters/CREW_01_DELVER/CREW_01_DELVERCREW_01_DELVER_Armature_Dig.CREW_01_DELVERCREW_01_DELVER_Armature_Dig",
+      "Celebrate": "/Game/DevilApproaches/Characters/CREW_01_DELVER/CREW_01_DELVERCREW_01_DELVER_Armature_Celebrate.CREW_01_DELVERCREW_01_DELVER_Armature_Celebrate"
+    },
+    "material": "/Game/DevilApproaches/Characters/CREW_01_DELVER/M_CREW_01_DELVER.M_CREW_01_DELVER"
+  },
+  "CREW_02_IRONCLAD": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/CREW_02_IRONCLAD/CREW_02_IRONCLAD.CREW_02_IRONCLAD",
+    "bounds_cm": [
+      170.9,
+      83.0,
+      225.6
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/CREW_02_IRONCLAD/CREW_02_IRONCLADCREW_02_IRONCLAD_Armature_Idle.CREW_02_IRONCLADCREW_02_IRONCLAD_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/CREW_02_IRONCLAD/CREW_02_IRONCLADCREW_02_IRONCLAD_Armature_Walk.CREW_02_IRONCLADCREW_02_IRONCLAD_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/CREW_02_IRONCLAD/CREW_02_IRONCLADCREW_02_IRONCLAD_Armature_Attack.CREW_02_IRONCLADCREW_02_IRONCLAD_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/CREW_02_IRONCLAD/CREW_02_IRONCLADCREW_02_IRONCLAD_Armature_Death.CREW_02_IRONCLADCREW_02_IRONCLAD_Armature_Death",
+      "Dig": "/Game/DevilApproaches/Characters/CREW_02_IRONCLAD/CREW_02_IRONCLADCREW_02_IRONCLAD_Armature_Dig.CREW_02_IRONCLADCREW_02_IRONCLAD_Armature_Dig",
+      "Celebrate": "/Game/DevilApproaches/Characters/CREW_02_IRONCLAD/CREW_02_IRONCLADCREW_02_IRONCLAD_Armature_Celebrate.CREW_02_IRONCLADCREW_02_IRONCLAD_Armature_Celebrate"
+    },
+    "material": "/Game/DevilApproaches/Characters/CREW_02_IRONCLAD/M_CREW_02_IRONCLAD.M_CREW_02_IRONCLAD"
+  },
+  "CREW_03_VEIN_STALKER": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/CREW_03_VEIN_STALKER/CREW_03_VEIN_STALKER.CREW_03_VEIN_STALKER",
+    "bounds_cm": [
+      89.3,
+      61.1,
+      175.1
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/CREW_03_VEIN_STALKER/CREW_03_VEIN_STALKERCREW_03_VEIN_STALKER_Armature_Idle.CREW_03_VEIN_STALKERCREW_03_VEIN_STALKER_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/CREW_03_VEIN_STALKER/CREW_03_VEIN_STALKERCREW_03_VEIN_STALKER_Armature_Walk.CREW_03_VEIN_STALKERCREW_03_VEIN_STALKER_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/CREW_03_VEIN_STALKER/CREW_03_VEIN_STALKERCREW_03_VEIN_STALKER_Armature_Attack.CREW_03_VEIN_STALKERCREW_03_VEIN_STALKER_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/CREW_03_VEIN_STALKER/CREW_03_VEIN_STALKERCREW_03_VEIN_STALKER_Armature_Death.CREW_03_VEIN_STALKERCREW_03_VEIN_STALKER_Armature_Death",
+      "Dig": "/Game/DevilApproaches/Characters/CREW_03_VEIN_STALKER/CREW_03_VEIN_STALKERCREW_03_VEIN_STALKER_Armature_Dig.CREW_03_VEIN_STALKERCREW_03_VEIN_STALKER_Armature_Dig",
+      "Celebrate": "/Game/DevilApproaches/Characters/CREW_03_VEIN_STALKER/CREW_03_VEIN_STALKERCREW_03_VEIN_STALKER_Armature_Celebrate.CREW_03_VEIN_STALKERCREW_03_VEIN_STALKER_Armature_Celebrate"
+    },
+    "material": "/Game/DevilApproaches/Characters/CREW_03_VEIN_STALKER/M_CREW_03_VEIN_STALKER.M_CREW_03_VEIN_STALKER"
+  },
+  "CREW_04_GLYPH_SCRIBE": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/CREW_04_GLYPH_SCRIBE/CREW_04_GLYPH_SCRIBE.CREW_04_GLYPH_SCRIBE",
+    "bounds_cm": [
+      78.2,
+      67.2,
+      180.1
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/CREW_04_GLYPH_SCRIBE/CREW_04_GLYPH_SCRIBECREW_04_GLYPH_SCRIBE_Armature_Idle.CREW_04_GLYPH_SCRIBECREW_04_GLYPH_SCRIBE_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/CREW_04_GLYPH_SCRIBE/CREW_04_GLYPH_SCRIBECREW_04_GLYPH_SCRIBE_Armature_Walk.CREW_04_GLYPH_SCRIBECREW_04_GLYPH_SCRIBE_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/CREW_04_GLYPH_SCRIBE/CREW_04_GLYPH_SCRIBECREW_04_GLYPH_SCRIBE_Armature_Attack.CREW_04_GLYPH_SCRIBECREW_04_GLYPH_SCRIBE_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/CREW_04_GLYPH_SCRIBE/CREW_04_GLYPH_SCRIBECREW_04_GLYPH_SCRIBE_Armature_Death.CREW_04_GLYPH_SCRIBECREW_04_GLYPH_SCRIBE_Armature_Death",
+      "Dig": "/Game/DevilApproaches/Characters/CREW_04_GLYPH_SCRIBE/CREW_04_GLYPH_SCRIBECREW_04_GLYPH_SCRIBE_Armature_Dig.CREW_04_GLYPH_SCRIBECREW_04_GLYPH_SCRIBE_Armature_Dig",
+      "Celebrate": "/Game/DevilApproaches/Characters/CREW_04_GLYPH_SCRIBE/CREW_04_GLYPH_SCRIBECREW_04_GLYPH_SCRIBE_Armature_Celebrate.CREW_04_GLYPH_SCRIBECREW_04_GLYPH_SCRIBE_Armature_Celebrate"
+    },
+    "material": "/Game/DevilApproaches/Characters/CREW_04_GLYPH_SCRIBE/M_CREW_04_GLYPH_SCRIBE.M_CREW_04_GLYPH_SCRIBE"
+  },
+  "CREW_05_CINDER_ARBALEST": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/CREW_05_CINDER_ARBALEST/CREW_05_CINDER_ARBALEST.CREW_05_CINDER_ARBALEST",
+    "bounds_cm": [
+      91.7,
+      184.5,
+      178.0
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/CREW_05_CINDER_ARBALEST/CREW_05_CINDER_ARBALESTCREW_05_CINDER_ARBALEST_Armature_Idle.CREW_05_CINDER_ARBALESTCREW_05_CINDER_ARBALEST_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/CREW_05_CINDER_ARBALEST/CREW_05_CINDER_ARBALESTCREW_05_CINDER_ARBALEST_Armature_Walk.CREW_05_CINDER_ARBALESTCREW_05_CINDER_ARBALEST_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/CREW_05_CINDER_ARBALEST/CREW_05_CINDER_ARBALESTCREW_05_CINDER_ARBALEST_Armature_Attack.CREW_05_CINDER_ARBALESTCREW_05_CINDER_ARBALEST_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/CREW_05_CINDER_ARBALEST/CREW_05_CINDER_ARBALESTCREW_05_CINDER_ARBALEST_Armature_Death.CREW_05_CINDER_ARBALESTCREW_05_CINDER_ARBALEST_Armature_Death",
+      "Dig": "/Game/DevilApproaches/Characters/CREW_05_CINDER_ARBALEST/CREW_05_CINDER_ARBALESTCREW_05_CINDER_ARBALEST_Armature_Dig.CREW_05_CINDER_ARBALESTCREW_05_CINDER_ARBALEST_Armature_Dig",
+      "Celebrate": "/Game/DevilApproaches/Characters/CREW_05_CINDER_ARBALEST/CREW_05_CINDER_ARBALESTCREW_05_CINDER_ARBALEST_Armature_Celebrate.CREW_05_CINDER_ARBALESTCREW_05_CINDER_ARBALEST_Armature_Celebrate"
+    },
+    "material": "/Game/DevilApproaches/Characters/CREW_05_CINDER_ARBALEST/M_CREW_05_CINDER_ARBALEST.M_CREW_05_CINDER_ARBALEST"
+  },
+  "CREW_06_ASH_MARSHAL": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/CREW_06_ASH_MARSHAL/CREW_06_ASH_MARSHAL.CREW_06_ASH_MARSHAL",
+    "bounds_cm": [
+      72.7,
+      62.8,
+      195.1
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/CREW_06_ASH_MARSHAL/CREW_06_ASH_MARSHALCREW_06_ASH_MARSHAL_Armature_Idle.CREW_06_ASH_MARSHALCREW_06_ASH_MARSHAL_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/CREW_06_ASH_MARSHAL/CREW_06_ASH_MARSHALCREW_06_ASH_MARSHAL_Armature_Walk.CREW_06_ASH_MARSHALCREW_06_ASH_MARSHAL_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/CREW_06_ASH_MARSHAL/CREW_06_ASH_MARSHALCREW_06_ASH_MARSHAL_Armature_Attack.CREW_06_ASH_MARSHALCREW_06_ASH_MARSHAL_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/CREW_06_ASH_MARSHAL/CREW_06_ASH_MARSHALCREW_06_ASH_MARSHAL_Armature_Death.CREW_06_ASH_MARSHALCREW_06_ASH_MARSHAL_Armature_Death",
+      "Dig": "/Game/DevilApproaches/Characters/CREW_06_ASH_MARSHAL/CREW_06_ASH_MARSHALCREW_06_ASH_MARSHAL_Armature_Dig.CREW_06_ASH_MARSHALCREW_06_ASH_MARSHAL_Armature_Dig",
+      "Celebrate": "/Game/DevilApproaches/Characters/CREW_06_ASH_MARSHAL/CREW_06_ASH_MARSHALCREW_06_ASH_MARSHAL_Armature_Celebrate.CREW_06_ASH_MARSHALCREW_06_ASH_MARSHAL_Armature_Celebrate"
+    },
+    "material": "/Game/DevilApproaches/Characters/CREW_06_ASH_MARSHAL/M_CREW_06_ASH_MARSHAL.M_CREW_06_ASH_MARSHAL"
+  },
+  "CREW_07_DEEP_SAPPER": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/CREW_07_DEEP_SAPPER/CREW_07_DEEP_SAPPER.CREW_07_DEEP_SAPPER",
+    "bounds_cm": [
+      101.4,
+      74.8,
+      160.2
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/CREW_07_DEEP_SAPPER/CREW_07_DEEP_SAPPERCREW_07_DEEP_SAPPER_Armature_Idle.CREW_07_DEEP_SAPPERCREW_07_DEEP_SAPPER_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/CREW_07_DEEP_SAPPER/CREW_07_DEEP_SAPPERCREW_07_DEEP_SAPPER_Armature_Walk.CREW_07_DEEP_SAPPERCREW_07_DEEP_SAPPER_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/CREW_07_DEEP_SAPPER/CREW_07_DEEP_SAPPERCREW_07_DEEP_SAPPER_Armature_Attack.CREW_07_DEEP_SAPPERCREW_07_DEEP_SAPPER_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/CREW_07_DEEP_SAPPER/CREW_07_DEEP_SAPPERCREW_07_DEEP_SAPPER_Armature_Death.CREW_07_DEEP_SAPPERCREW_07_DEEP_SAPPER_Armature_Death",
+      "Dig": "/Game/DevilApproaches/Characters/CREW_07_DEEP_SAPPER/CREW_07_DEEP_SAPPERCREW_07_DEEP_SAPPER_Armature_Dig.CREW_07_DEEP_SAPPERCREW_07_DEEP_SAPPER_Armature_Dig",
+      "Celebrate": "/Game/DevilApproaches/Characters/CREW_07_DEEP_SAPPER/CREW_07_DEEP_SAPPERCREW_07_DEEP_SAPPER_Armature_Celebrate.CREW_07_DEEP_SAPPERCREW_07_DEEP_SAPPER_Armature_Celebrate"
+    },
+    "material": "/Game/DevilApproaches/Characters/CREW_07_DEEP_SAPPER/M_CREW_07_DEEP_SAPPER.M_CREW_07_DEEP_SAPPER"
+  },
+  "CREW_08_RUNESMITH": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/CREW_08_RUNESMITH/CREW_08_RUNESMITH.CREW_08_RUNESMITH",
+    "bounds_cm": [
+      98.2,
+      82.6,
+      185.6
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/CREW_08_RUNESMITH/CREW_08_RUNESMITHCREW_08_RUNESMITH_Armature_Idle.CREW_08_RUNESMITHCREW_08_RUNESMITH_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/CREW_08_RUNESMITH/CREW_08_RUNESMITHCREW_08_RUNESMITH_Armature_Walk.CREW_08_RUNESMITHCREW_08_RUNESMITH_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/CREW_08_RUNESMITH/CREW_08_RUNESMITHCREW_08_RUNESMITH_Armature_Attack.CREW_08_RUNESMITHCREW_08_RUNESMITH_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/CREW_08_RUNESMITH/CREW_08_RUNESMITHCREW_08_RUNESMITH_Armature_Death.CREW_08_RUNESMITHCREW_08_RUNESMITH_Armature_Death",
+      "Dig": "/Game/DevilApproaches/Characters/CREW_08_RUNESMITH/CREW_08_RUNESMITHCREW_08_RUNESMITH_Armature_Dig.CREW_08_RUNESMITHCREW_08_RUNESMITH_Armature_Dig",
+      "Celebrate": "/Game/DevilApproaches/Characters/CREW_08_RUNESMITH/CREW_08_RUNESMITHCREW_08_RUNESMITH_Armature_Celebrate.CREW_08_RUNESMITHCREW_08_RUNESMITH_Armature_Celebrate"
+    },
+    "material": "/Game/DevilApproaches/Characters/CREW_08_RUNESMITH/M_CREW_08_RUNESMITH.M_CREW_08_RUNESMITH"
+  },
+  "CREW_09_BLIGHT_ALCHEMIST": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/CREW_09_BLIGHT_ALCHEMIST/CREW_09_BLIGHT_ALCHEMIST.CREW_09_BLIGHT_ALCHEMIST",
+    "bounds_cm": [
+      75.2,
+      88.0,
+      176.3
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/CREW_09_BLIGHT_ALCHEMIST/CREW_09_BLIGHT_ALCHEMISTCREW_09_BLIGHT_ALCHEMIST_Armature_Idle.CREW_09_BLIGHT_ALCHEMISTCREW_09_BLIGHT_ALCHEMIST_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/CREW_09_BLIGHT_ALCHEMIST/CREW_09_BLIGHT_ALCHEMISTCREW_09_BLIGHT_ALCHEMIST_Armature_Walk.CREW_09_BLIGHT_ALCHEMISTCREW_09_BLIGHT_ALCHEMIST_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/CREW_09_BLIGHT_ALCHEMIST/CREW_09_BLIGHT_ALCHEMISTCREW_09_BLIGHT_ALCHEMIST_Armature_Attack.CREW_09_BLIGHT_ALCHEMISTCREW_09_BLIGHT_ALCHEMIST_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/CREW_09_BLIGHT_ALCHEMIST/CREW_09_BLIGHT_ALCHEMISTCREW_09_BLIGHT_ALCHEMIST_Armature_Death.CREW_09_BLIGHT_ALCHEMISTCREW_09_BLIGHT_ALCHEMIST_Armature_Death",
+      "Dig": "/Game/DevilApproaches/Characters/CREW_09_BLIGHT_ALCHEMIST/CREW_09_BLIGHT_ALCHEMISTCREW_09_BLIGHT_ALCHEMIST_Armature_Dig.CREW_09_BLIGHT_ALCHEMISTCREW_09_BLIGHT_ALCHEMIST_Armature_Dig",
+      "Celebrate": "/Game/DevilApproaches/Characters/CREW_09_BLIGHT_ALCHEMIST/CREW_09_BLIGHT_ALCHEMISTCREW_09_BLIGHT_ALCHEMIST_Armature_Celebrate.CREW_09_BLIGHT_ALCHEMISTCREW_09_BLIGHT_ALCHEMIST_Armature_Celebrate"
+    },
+    "material": "/Game/DevilApproaches/Characters/CREW_09_BLIGHT_ALCHEMIST/M_CREW_09_BLIGHT_ALCHEMIST.M_CREW_09_BLIGHT_ALCHEMIST"
+  },
+  "CREW_10_CRYPT_WARDEN": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/CREW_10_CRYPT_WARDEN/CREW_10_CRYPT_WARDEN.CREW_10_CRYPT_WARDEN",
+    "bounds_cm": [
+      132.2,
+      92.0,
+      210.3
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/CREW_10_CRYPT_WARDEN/CREW_10_CRYPT_WARDENCREW_10_CRYPT_WARDEN_Armature_Idle.CREW_10_CRYPT_WARDENCREW_10_CRYPT_WARDEN_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/CREW_10_CRYPT_WARDEN/CREW_10_CRYPT_WARDENCREW_10_CRYPT_WARDEN_Armature_Walk.CREW_10_CRYPT_WARDENCREW_10_CRYPT_WARDEN_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/CREW_10_CRYPT_WARDEN/CREW_10_CRYPT_WARDENCREW_10_CRYPT_WARDEN_Armature_Attack.CREW_10_CRYPT_WARDENCREW_10_CRYPT_WARDEN_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/CREW_10_CRYPT_WARDEN/CREW_10_CRYPT_WARDENCREW_10_CRYPT_WARDEN_Armature_Death.CREW_10_CRYPT_WARDENCREW_10_CRYPT_WARDEN_Armature_Death",
+      "Dig": "/Game/DevilApproaches/Characters/CREW_10_CRYPT_WARDEN/CREW_10_CRYPT_WARDENCREW_10_CRYPT_WARDEN_Armature_Dig.CREW_10_CRYPT_WARDENCREW_10_CRYPT_WARDEN_Armature_Dig",
+      "Celebrate": "/Game/DevilApproaches/Characters/CREW_10_CRYPT_WARDEN/CREW_10_CRYPT_WARDENCREW_10_CRYPT_WARDEN_Armature_Celebrate.CREW_10_CRYPT_WARDENCREW_10_CRYPT_WARDEN_Armature_Celebrate"
+    },
+    "material": "/Game/DevilApproaches/Characters/CREW_10_CRYPT_WARDEN/M_CREW_10_CRYPT_WARDEN.M_CREW_10_CRYPT_WARDEN"
+  },
+  "CREW_11_HOUND_MASTER": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/CREW_11_HOUND_MASTER/CREW_11_HOUND_MASTER.CREW_11_HOUND_MASTER",
+    "bounds_cm": [
+      81.0,
+      55.1,
+      182.3
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/CREW_11_HOUND_MASTER/CREW_11_HOUND_MASTERCREW_11_HOUND_MASTER_Armature_Idle.CREW_11_HOUND_MASTERCREW_11_HOUND_MASTER_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/CREW_11_HOUND_MASTER/CREW_11_HOUND_MASTERCREW_11_HOUND_MASTER_Armature_Walk.CREW_11_HOUND_MASTERCREW_11_HOUND_MASTER_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/CREW_11_HOUND_MASTER/CREW_11_HOUND_MASTERCREW_11_HOUND_MASTER_Armature_Attack.CREW_11_HOUND_MASTERCREW_11_HOUND_MASTER_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/CREW_11_HOUND_MASTER/CREW_11_HOUND_MASTERCREW_11_HOUND_MASTER_Armature_Death.CREW_11_HOUND_MASTERCREW_11_HOUND_MASTER_Armature_Death",
+      "Dig": "/Game/DevilApproaches/Characters/CREW_11_HOUND_MASTER/CREW_11_HOUND_MASTERCREW_11_HOUND_MASTER_Armature_Dig.CREW_11_HOUND_MASTERCREW_11_HOUND_MASTER_Armature_Dig",
+      "Celebrate": "/Game/DevilApproaches/Characters/CREW_11_HOUND_MASTER/CREW_11_HOUND_MASTERCREW_11_HOUND_MASTER_Armature_Celebrate.CREW_11_HOUND_MASTERCREW_11_HOUND_MASTER_Armature_Celebrate"
+    },
+    "material": "/Game/DevilApproaches/Characters/CREW_11_HOUND_MASTER/M_CREW_11_HOUND_MASTER.M_CREW_11_HOUND_MASTER"
+  },
+  "CREW_12_VEIL_WEAVER": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/CREW_12_VEIL_WEAVER/CREW_12_VEIL_WEAVER.CREW_12_VEIL_WEAVER",
+    "bounds_cm": [
+      95.7,
+      77.9,
+      180.2
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/CREW_12_VEIL_WEAVER/CREW_12_VEIL_WEAVERCREW_12_VEIL_WEAVER_Armature_Idle.CREW_12_VEIL_WEAVERCREW_12_VEIL_WEAVER_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/CREW_12_VEIL_WEAVER/CREW_12_VEIL_WEAVERCREW_12_VEIL_WEAVER_Armature_Walk.CREW_12_VEIL_WEAVERCREW_12_VEIL_WEAVER_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/CREW_12_VEIL_WEAVER/CREW_12_VEIL_WEAVERCREW_12_VEIL_WEAVER_Armature_Attack.CREW_12_VEIL_WEAVERCREW_12_VEIL_WEAVER_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/CREW_12_VEIL_WEAVER/CREW_12_VEIL_WEAVERCREW_12_VEIL_WEAVER_Armature_Death.CREW_12_VEIL_WEAVERCREW_12_VEIL_WEAVER_Armature_Death",
+      "Dig": "/Game/DevilApproaches/Characters/CREW_12_VEIL_WEAVER/CREW_12_VEIL_WEAVERCREW_12_VEIL_WEAVER_Armature_Dig.CREW_12_VEIL_WEAVERCREW_12_VEIL_WEAVER_Armature_Dig",
+      "Celebrate": "/Game/DevilApproaches/Characters/CREW_12_VEIL_WEAVER/CREW_12_VEIL_WEAVERCREW_12_VEIL_WEAVER_Armature_Celebrate.CREW_12_VEIL_WEAVERCREW_12_VEIL_WEAVER_Armature_Celebrate"
+    },
+    "material": "/Game/DevilApproaches/Characters/CREW_12_VEIL_WEAVER/M_CREW_12_VEIL_WEAVER.M_CREW_12_VEIL_WEAVER"
+  },
+  "CREW_13_IRON_PIONIER": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/CREW_13_IRON_PIONIER/CREW_13_IRON_PIONIER.CREW_13_IRON_PIONIER",
+    "bounds_cm": [
+      101.2,
+      69.1,
+      185.3
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/CREW_13_IRON_PIONIER/CREW_13_IRON_PIONIERCREW_13_IRON_PIONIER_Armature_Idle.CREW_13_IRON_PIONIERCREW_13_IRON_PIONIER_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/CREW_13_IRON_PIONIER/CREW_13_IRON_PIONIERCREW_13_IRON_PIONIER_Armature_Walk.CREW_13_IRON_PIONIERCREW_13_IRON_PIONIER_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/CREW_13_IRON_PIONIER/CREW_13_IRON_PIONIERCREW_13_IRON_PIONIER_Armature_Attack.CREW_13_IRON_PIONIERCREW_13_IRON_PIONIER_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/CREW_13_IRON_PIONIER/CREW_13_IRON_PIONIERCREW_13_IRON_PIONIER_Armature_Death.CREW_13_IRON_PIONIERCREW_13_IRON_PIONIER_Armature_Death",
+      "Dig": "/Game/DevilApproaches/Characters/CREW_13_IRON_PIONIER/CREW_13_IRON_PIONIERCREW_13_IRON_PIONIER_Armature_Dig.CREW_13_IRON_PIONIERCREW_13_IRON_PIONIER_Armature_Dig",
+      "Celebrate": "/Game/DevilApproaches/Characters/CREW_13_IRON_PIONIER/CREW_13_IRON_PIONIERCREW_13_IRON_PIONIER_Armature_Celebrate.CREW_13_IRON_PIONIERCREW_13_IRON_PIONIER_Armature_Celebrate"
+    },
+    "material": "/Game/DevilApproaches/Characters/CREW_13_IRON_PIONIER/M_CREW_13_IRON_PIONIER.M_CREW_13_IRON_PIONIER"
+  },
+  "CREW_14_OMEN_SEER": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/CREW_14_OMEN_SEER/CREW_14_OMEN_SEER.CREW_14_OMEN_SEER",
+    "bounds_cm": [
+      100.3,
+      61.1,
+      182.0
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/CREW_14_OMEN_SEER/CREW_14_OMEN_SEERCREW_14_OMEN_SEER_Armature_Idle.CREW_14_OMEN_SEERCREW_14_OMEN_SEER_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/CREW_14_OMEN_SEER/CREW_14_OMEN_SEERCREW_14_OMEN_SEER_Armature_Walk.CREW_14_OMEN_SEERCREW_14_OMEN_SEER_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/CREW_14_OMEN_SEER/CREW_14_OMEN_SEERCREW_14_OMEN_SEER_Armature_Attack.CREW_14_OMEN_SEERCREW_14_OMEN_SEER_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/CREW_14_OMEN_SEER/CREW_14_OMEN_SEERCREW_14_OMEN_SEER_Armature_Death.CREW_14_OMEN_SEERCREW_14_OMEN_SEER_Armature_Death",
+      "Dig": "/Game/DevilApproaches/Characters/CREW_14_OMEN_SEER/CREW_14_OMEN_SEERCREW_14_OMEN_SEER_Armature_Dig.CREW_14_OMEN_SEERCREW_14_OMEN_SEER_Armature_Dig",
+      "Celebrate": "/Game/DevilApproaches/Characters/CREW_14_OMEN_SEER/CREW_14_OMEN_SEERCREW_14_OMEN_SEER_Armature_Celebrate.CREW_14_OMEN_SEERCREW_14_OMEN_SEER_Armature_Celebrate"
+    },
+    "material": "/Game/DevilApproaches/Characters/CREW_14_OMEN_SEER/M_CREW_14_OMEN_SEER.M_CREW_14_OMEN_SEER"
+  },
+  "CREW_15_PYRE_EXECUTIONER": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/CREW_15_PYRE_EXECUTIONER/CREW_15_PYRE_EXECUTIONER.CREW_15_PYRE_EXECUTIONER",
+    "bounds_cm": [
+      131.2,
+      102.8,
+      230.4
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/CREW_15_PYRE_EXECUTIONER/CREW_15_PYRE_EXECUTIONERCREW_15_PYRE_EXECUTIONER_Armature_Idle.CREW_15_PYRE_EXECUTIONERCREW_15_PYRE_EXECUTIONER_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/CREW_15_PYRE_EXECUTIONER/CREW_15_PYRE_EXECUTIONERCREW_15_PYRE_EXECUTIONER_Armature_Walk.CREW_15_PYRE_EXECUTIONERCREW_15_PYRE_EXECUTIONER_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/CREW_15_PYRE_EXECUTIONER/CREW_15_PYRE_EXECUTIONERCREW_15_PYRE_EXECUTIONER_Armature_Attack.CREW_15_PYRE_EXECUTIONERCREW_15_PYRE_EXECUTIONER_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/CREW_15_PYRE_EXECUTIONER/CREW_15_PYRE_EXECUTIONERCREW_15_PYRE_EXECUTIONER_Armature_Death.CREW_15_PYRE_EXECUTIONERCREW_15_PYRE_EXECUTIONER_Armature_Death",
+      "Dig": "/Game/DevilApproaches/Characters/CREW_15_PYRE_EXECUTIONER/CREW_15_PYRE_EXECUTIONERCREW_15_PYRE_EXECUTIONER_Armature_Dig.CREW_15_PYRE_EXECUTIONERCREW_15_PYRE_EXECUTIONER_Armature_Dig",
+      "Celebrate": "/Game/DevilApproaches/Characters/CREW_15_PYRE_EXECUTIONER/CREW_15_PYRE_EXECUTIONERCREW_15_PYRE_EXECUTIONER_Armature_Celebrate.CREW_15_PYRE_EXECUTIONERCREW_15_PYRE_EXECUTIONER_Armature_Celebrate"
+    },
+    "material": "/Game/DevilApproaches/Characters/CREW_15_PYRE_EXECUTIONER/M_CREW_15_PYRE_EXECUTIONER.M_CREW_15_PYRE_EXECUTIONER"
+  },
+  "DEVIL_OVERLORD": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/DEVIL_OVERLORD/DEVIL_OVERLORD.DEVIL_OVERLORD",
+    "bounds_cm": [
+      654.7,
+      185.4,
+      400.4
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/DEVIL_OVERLORD/DEVIL_OVERLORDDEVIL_OVERLORD_Armature_Idle.DEVIL_OVERLORDDEVIL_OVERLORD_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/DEVIL_OVERLORD/DEVIL_OVERLORDDEVIL_OVERLORD_Armature_Walk.DEVIL_OVERLORDDEVIL_OVERLORD_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/DEVIL_OVERLORD/DEVIL_OVERLORDDEVIL_OVERLORD_Armature_Attack.DEVIL_OVERLORDDEVIL_OVERLORD_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/DEVIL_OVERLORD/DEVIL_OVERLORDDEVIL_OVERLORD_Armature_Death.DEVIL_OVERLORDDEVIL_OVERLORD_Armature_Death"
+    },
+    "material": "/Game/DevilApproaches/Characters/DEVIL_OVERLORD/M_DEVIL_OVERLORD.M_DEVIL_OVERLORD"
+  },
+  "ENEMY_ARCHER": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/ENEMY_ARCHER/ENEMY_ARCHER.ENEMY_ARCHER",
+    "bounds_cm": [
+      87.4,
+      121.2,
+      175.2
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/ENEMY_ARCHER/ENEMY_ARCHERENEMY_ARCHER_Armature_Idle.ENEMY_ARCHERENEMY_ARCHER_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/ENEMY_ARCHER/ENEMY_ARCHERENEMY_ARCHER_Armature_Walk.ENEMY_ARCHERENEMY_ARCHER_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/ENEMY_ARCHER/ENEMY_ARCHERENEMY_ARCHER_Armature_Attack.ENEMY_ARCHERENEMY_ARCHER_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/ENEMY_ARCHER/ENEMY_ARCHERENEMY_ARCHER_Armature_Death.ENEMY_ARCHERENEMY_ARCHER_Armature_Death"
+    },
+    "material": "/Game/DevilApproaches/Characters/ENEMY_ARCHER/M_ENEMY_ARCHER.M_ENEMY_ARCHER"
+  },
+  "ENEMY_SOLDIER": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/ENEMY_SOLDIER/ENEMY_SOLDIER.ENEMY_SOLDIER",
+    "bounds_cm": [
+      102.2,
+      126.7,
+      182.1
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/ENEMY_SOLDIER/ENEMY_SOLDIERENEMY_SOLDIER_Armature_Idle.ENEMY_SOLDIERENEMY_SOLDIER_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/ENEMY_SOLDIER/ENEMY_SOLDIERENEMY_SOLDIER_Armature_Walk.ENEMY_SOLDIERENEMY_SOLDIER_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/ENEMY_SOLDIER/ENEMY_SOLDIERENEMY_SOLDIER_Armature_Attack.ENEMY_SOLDIERENEMY_SOLDIER_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/ENEMY_SOLDIER/ENEMY_SOLDIERENEMY_SOLDIER_Armature_Death.ENEMY_SOLDIERENEMY_SOLDIER_Armature_Death"
+    },
+    "material": "/Game/DevilApproaches/Characters/ENEMY_SOLDIER/M_ENEMY_SOLDIER.M_ENEMY_SOLDIER"
+  },
+  "ENEMY_SPELLCASTER": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/ENEMY_SPELLCASTER/ENEMY_SPELLCASTER.ENEMY_SPELLCASTER",
+    "bounds_cm": [
+      73.0,
+      65.2,
+      180.0
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/ENEMY_SPELLCASTER/ENEMY_SPELLCASTERENEMY_SPELLCASTER_Armature_Idle.ENEMY_SPELLCASTERENEMY_SPELLCASTER_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/ENEMY_SPELLCASTER/ENEMY_SPELLCASTERENEMY_SPELLCASTER_Armature_Walk.ENEMY_SPELLCASTERENEMY_SPELLCASTER_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/ENEMY_SPELLCASTER/ENEMY_SPELLCASTERENEMY_SPELLCASTER_Armature_Attack.ENEMY_SPELLCASTERENEMY_SPELLCASTER_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/ENEMY_SPELLCASTER/ENEMY_SPELLCASTERENEMY_SPELLCASTER_Armature_Death.ENEMY_SPELLCASTERENEMY_SPELLCASTER_Armature_Death"
+    },
+    "material": "/Game/DevilApproaches/Characters/ENEMY_SPELLCASTER/M_ENEMY_SPELLCASTER.M_ENEMY_SPELLCASTER"
+  },
+  "ENEMY_TANK": {
+    "skeletal_mesh": "/Game/DevilApproaches/Characters/ENEMY_TANK/ENEMY_TANK.ENEMY_TANK",
+    "bounds_cm": [
+      131.1,
+      112.8,
+      225.1
+    ],
+    "anims": {
+      "Idle": "/Game/DevilApproaches/Characters/ENEMY_TANK/ENEMY_TANKENEMY_TANK_Armature_Idle.ENEMY_TANKENEMY_TANK_Armature_Idle",
+      "Walk": "/Game/DevilApproaches/Characters/ENEMY_TANK/ENEMY_TANKENEMY_TANK_Armature_Walk.ENEMY_TANKENEMY_TANK_Armature_Walk",
+      "Attack": "/Game/DevilApproaches/Characters/ENEMY_TANK/ENEMY_TANKENEMY_TANK_Armature_Attack.ENEMY_TANKENEMY_TANK_Armature_Attack",
+      "Death": "/Game/DevilApproaches/Characters/ENEMY_TANK/ENEMY_TANKENEMY_TANK_Armature_Death.ENEMY_TANKENEMY_TANK_Armature_Death"
+    },
+    "material": "/Game/DevilApproaches/Characters/ENEMY_TANK/M_ENEMY_TANK.M_ENEMY_TANK"
+  }
+}

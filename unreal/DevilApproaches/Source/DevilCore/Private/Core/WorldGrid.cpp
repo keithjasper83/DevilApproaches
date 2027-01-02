@@ -118,6 +118,42 @@ bool WorldGrid::digTile(int32_t x, int32_t y, int32_t* outExtractedReserve) {
     return true;
 }
 
+bool WorldGrid::mineGoldSeamChunk(int32_t x, int32_t y, int32_t maxExtract, int32_t* outExtracted, bool* outExhausted) {
+    if (!inBounds(x, y)) return false;
+    CellState& cell = cells_[idx(x, y)];
+    if (cell.material != Material::GoldSeam) {
+        return false;
+    }
+
+    const int32_t chunk = std::max(1, maxExtract);
+    const int32_t extracted = std::min(cell.reserve, chunk);
+    cell.reserve = std::max(0, cell.reserve - extracted);
+    if (outExtracted) *outExtracted = extracted;
+
+    const bool exhausted = (cell.reserve <= 0);
+    if (outExhausted) *outExhausted = exhausted;
+
+    cell.visibility = Visibility::Visible;
+    if (exhausted) {
+        cell.fortified = false;
+        cell.wallLevel = 0;
+        cell.material = Material::Empty;
+
+        constexpr int32_t dx[4] = {1, -1, 0, 0};
+        constexpr int32_t dy[4] = {0, 0, 1, -1};
+        for (int i = 0; i < 4; ++i) {
+            const int32_t nx = x + dx[i];
+            const int32_t ny = y + dy[i];
+            if (inBounds(nx, ny) && cells_[idx(nx, ny)].visibility == Visibility::Unexplored) {
+                cells_[idx(nx, ny)].visibility = Visibility::Visible;
+                markDirty(nx, ny);
+            }
+        }
+    }
+    markDirty(x, y);
+    return true;
+}
+
 bool WorldGrid::digWorldCm(float worldXCm, float worldYCm, int32_t* outExtractedReserve) {
     TileCoord tc = worldCmToTile(worldXCm, worldYCm);
     return digTile(tc.x, tc.y, outExtractedReserve);
@@ -137,8 +173,9 @@ bool WorldGrid::hasOwnedNeighbor(int32_t x, int32_t y, FactionId faction) const 
 bool WorldGrid::claimTile(int32_t x, int32_t y, FactionId faction, bool requireAdjacency) {
     if (!inBounds(x, y) || faction == FactionId::Neutral) return false;
     CellState& cell = cells_[idx(x, y)];
-    if (cell.material == Material::Bedrock || cell.material == Material::SolidRock || cell.material == Material::Lava) {
-        return false;
+    if (cell.material == Material::Bedrock || cell.material == Material::SolidRock ||
+        cell.material == Material::Lava || cell.material == Material::WaterSeep) {
+        return false; // Water pockets and unbreakable stone can never be claimed
     }
     if (requireAdjacency && !hasOwnedNeighbor(x, y, faction)) {
         return false;
@@ -152,6 +189,7 @@ bool WorldGrid::fortifyTile(int32_t x, int32_t y, FactionId faction) {
     if (!inBounds(x, y) || faction == FactionId::Neutral) return false;
     CellState& cell = cells_[idx(x, y)];
     if (cell.material == Material::Empty ||
+        cell.material == Material::WaterSeep ||
         cell.material == Material::Bedrock ||
         cell.material == Material::SolidRock ||
         cell.material == Material::Lava) {
@@ -165,6 +203,8 @@ bool WorldGrid::fortifyTile(int32_t x, int32_t y, FactionId faction) {
     }
     cell.fortified = true;
     cell.wallLevel = std::max<uint8_t>(1, std::min<uint8_t>(10, cell.wallLevel));
+    cell.wallMaxHp = wallMaxHpForLevel(cell.wallLevel);
+    cell.wallHp = cell.wallMaxHp;
     cell.condition = 1000;
     markDirty(x, y);
     return true;
@@ -175,6 +215,7 @@ bool WorldGrid::upgradeWallTile(int32_t x, int32_t y, FactionId faction) {
     CellState& cell = cells_[idx(x, y)];
     if (!cell.fortified || cell.owner != faction || cell.wallLevel >= 10) return false;
     if (cell.material == Material::Empty ||
+        cell.material == Material::WaterSeep ||
         cell.material == Material::Bedrock ||
         cell.material == Material::SolidRock ||
         cell.material == Material::Lava) {
@@ -184,7 +225,38 @@ bool WorldGrid::upgradeWallTile(int32_t x, int32_t y, FactionId faction) {
         cell.wallLevel = 1;
     }
     ++cell.wallLevel;
+    cell.wallMaxHp = wallMaxHpForLevel(cell.wallLevel);
+    cell.wallHp = cell.wallMaxHp;
     cell.condition = 1000;
+    markDirty(x, y);
+    return true;
+}
+
+bool WorldGrid::damageWallTile(int32_t x, int32_t y, int32_t damage, bool* outDestroyed) {
+    if (outDestroyed) *outDestroyed = false;
+    if (!inBounds(x, y) || damage <= 0) return false;
+    CellState& cell = cells_[idx(x, y)];
+    if (cell.material == Material::Empty || cell.material == Material::WaterSeep ||
+        cell.material == Material::Bedrock || cell.material == Material::SolidRock ||
+        cell.material == Material::Lava) {
+        return false;
+    }
+    if (cell.wallMaxHp <= 0) {
+        cell.wallMaxHp = wallMaxHpForLevel(cell.wallLevel);
+        cell.wallHp = cell.wallMaxHp;
+    }
+    cell.wallHp = std::max(0, cell.wallHp - damage);
+    cell.condition = static_cast<uint16_t>((cell.wallHp * 1000) / std::max(1, cell.wallMaxHp));
+    if (cell.wallHp <= 0) {
+        cell.material = Material::Empty;
+        cell.fortified = false;
+        cell.wallLevel = 0;
+        cell.owner = FactionId::Neutral;
+        cell.wallHp = 0;
+        cell.condition = 0;
+        cell.visibility = Visibility::Visible;
+        if (outDestroyed) *outDestroyed = true;
+    }
     markDirty(x, y);
     return true;
 }
@@ -209,8 +281,15 @@ std::set<ChunkCoord> WorldGrid::consumeDirtyChunks() {
 }
 
 WorldGenReport WorldGrid::generateSeeded(uint64_t seed) {
+    return generateSeededForBiome(seed, BiomeId::Deephold, 1);
+}
+
+WorldGenReport WorldGrid::generateSeededForBiome(uint64_t seed, BiomeId biome, int32_t missionNumber) {
     DeterministicRng rng(DeterministicRng::deriveStreamSeed(seed, rng_streams::kWorldGen));
     dirtyChunks_.clear();
+
+    const double rockChance = (biome == BiomeId::SunkenRoots) ? 0.22 :
+                              (biome == BiomeId::HollowSanctum) ? 0.18 : 0.14;
 
     // Base fill: Bedrock perimeter, Dirt interior, pockets of SolidRock
     for (int32_t y = 0; y < height_; ++y) {
@@ -219,7 +298,7 @@ WorldGenReport WorldGrid::generateSeeded(uint64_t seed) {
             c = CellState{};
             if (x == 0 || y == 0 || x == width_ - 1 || y == height_ - 1) {
                 c.material = Material::Bedrock;
-            } else if (rng.nextUnitDouble() < 0.14) {
+            } else if (rng.nextUnitDouble() < rockChance) {
                 c.material = Material::SolidRock;
             } else {
                 c.material = Material::Dirt;
@@ -263,7 +342,7 @@ WorldGenReport WorldGrid::generateSeeded(uint64_t seed) {
     };
 
     placeCluster(Material::OreVein, 6, 4, 10, 300);
-    placeCluster(Material::GoldSeam, 4, 8, 22, 250);
+    placeCluster(Material::GoldSeam, 4, 8, 22, 800);
     placeCluster(Material::FungalGround, 4, 4, 10, 200);
     placeCluster(Material::WaterSeep, 3, 4, 10, 500);
 
@@ -278,8 +357,71 @@ WorldGenReport WorldGrid::generateSeeded(uint64_t seed) {
     }
     if (inBounds(starterGold.x, starterGold.y)) {
         cells_[idx(starterGold.x, starterGold.y)].material = Material::GoldSeam;
-        cells_[idx(starterGold.x, starterGold.y)].reserve = 250;
+        cells_[idx(starterGold.x, starterGold.y)].reserve = 1000;
         cells_[idx(starterGold.x, starterGold.y)].visibility = Visibility::Visible;
+    }
+
+    // Random dead-end cavern pockets & shallow-water pockets (unclaimable 6-inch water or dry alcoves)
+    auto carveDeadEndPocket = [&](int32_t startX, int32_t startY, int32_t steps, bool flooded) {
+        int32_t px = startX;
+        int32_t py = startY;
+        constexpr int32_t kDx[4] = {1, -1, 0, 0};
+        constexpr int32_t kDy[4] = {0, 0, 1, -1};
+        int32_t dir = rng.rangeInt(0, 3);
+        for (int32_t s = 0; s < steps; ++s) {
+            if (px <= 2 || py <= 2 || px >= width_ - 3 || py >= height_ - 3) break;
+            if (std::abs(px - hx) <= 3 && std::abs(py - hy) <= 3) break;
+            CellState& c = cells_[idx(px, py)];
+            if (c.material != Material::GoldSeam && c.material != Material::OreVein) {
+                c.material = flooded ? Material::WaterSeep : Material::Empty;
+                c.owner = FactionId::Neutral;
+                c.fortified = false;
+                c.wallLevel = 0;
+                c.reserve = flooded ? 200 : 0;
+            }
+            if (rng.rangeInt(0, 2) == 0) {
+                dir = rng.rangeInt(0, 3);
+            }
+            px += kDx[dir];
+            py += kDy[dir];
+        }
+    };
+    const int32_t pocketCount = rng.rangeInt(4, 7);
+    for (int32_t p = 0; p < pocketCount; ++p) {
+        const int32_t sx = rng.rangeInt(4, std::max(4, width_ - 5));
+        const int32_t sy = rng.rangeInt(4, std::max(4, height_ - 5));
+        const bool flooded = (p == 0) || (rng.rangeInt(0, 99) < 60);
+        carveDeadEndPocket(sx, sy, rng.rangeInt(4, 8), flooded);
+    }
+    // Guarantee one discoverable shallow-water dead-end pocket ~5-8 tiles south of the Heart
+    if (hy + 6 < height_ - 3) {
+        carveDeadEndPocket(hx, hy + 5, 5, true);
+    }
+
+    // Biome-specific terrain features (beyond Shallow Holds / Deephold)
+    if (biome == BiomeId::SunkenRoots) {
+        // Basalt Warrens: volcanic Lava pockets + extra FungalGround
+        placeCluster(Material::Lava, 4 + (missionNumber % 4), 10, 26, 0);
+        placeCluster(Material::FungalGround, 4, 6, 16, 200);
+    } else if (biome == BiomeId::CinderKilns) {
+        // Flooded Sluices: wide WaterSeep channels + crossing causeways
+        const int32_t chanY = std::clamp(hy - 8, 3, height_ - 4);
+        for (int32_t x = std::max(3, hx - 14); x <= std::min(width_ - 4, hx + 14); ++x) {
+            if (std::abs(x - hx) <= 1) continue; // Dry causeway
+            CellState& wc = cells_[idx(x, chanY)];
+            if (wc.material != Material::Bedrock && wc.material != Material::GoldSeam && wc.material != Material::OreVein) {
+                wc.material = Material::WaterSeep;
+                wc.reserve = 300;
+            }
+        }
+    } else if (biome == BiomeId::SaltCatacombs) {
+        // Ossuary Vaults: Rubble chambers + OreVein/GoldSeam caches
+        placeCluster(Material::Rubble, 8, 8, 28, 0);
+        placeCluster(Material::OreVein, 4, 10, 24, 350);
+    } else if (biome == BiomeId::HollowSanctum) {
+        // Nether Sanctum: Lava/Breach ribs
+        placeCluster(Material::Lava, 5, 12, 30, 0);
+        placeCluster(Material::Breach, 3, 14, 32, 0);
     }
 
     // Ensure clear excavatable corridor rays from heart toward all 4 directions so resources are never rock-sealed
@@ -317,6 +459,113 @@ WorldGenReport WorldGrid::generateSeeded(uint64_t seed) {
     }
 
     return validateStarterConnectivity({hx, hy});
+}
+
+std::vector<TileCoord> WorldGrid::placeEnemyPortals(TileCoord heart, DeterministicRng& rng,
+                                                    int32_t desiredCount, int32_t minStraightLineDist) {
+    std::vector<TileCoord> portals;
+    if (width_ < 12 || height_ < 12 || desiredCount <= 0) return portals;
+
+    const int32_t minX = 3;
+    const int32_t maxX = width_ - 4;
+    const int32_t minY = 3;
+    const int32_t maxY = height_ - 4;
+
+    // Candidate corners/edges sorted by distance from heart
+    std::vector<TileCoord> candidates = {
+        {minX, minY},
+        {maxX, maxY},
+        {maxX, minY},
+        {minX, maxY},
+        {heart.x, minY},
+        {heart.x, maxY},
+        {minX, heart.y},
+        {maxX, heart.y}
+    };
+
+    // Deterministic rotation based on rng
+    const int32_t rot = rng.rangeInt(0, 3);
+    std::rotate(candidates.begin(), candidates.begin() + rot, candidates.end());
+
+    auto distSq = [](TileCoord a, TileCoord b) -> int64_t {
+        const int64_t dx = static_cast<int64_t>(a.x - b.x);
+        const int64_t dy = static_cast<int64_t>(a.y - b.y);
+        return dx * dx + dy * dy;
+    };
+    const int64_t minDSq = static_cast<int64_t>(minStraightLineDist) * static_cast<int64_t>(minStraightLineDist);
+
+    for (const TileCoord& cand : candidates) {
+        if (static_cast<int32_t>(portals.size()) >= desiredCount) break;
+        if (distSq(cand, heart) < minDSq) continue;
+        bool tooCloseToOther = false;
+        for (const TileCoord& existing : portals) {
+            if (distSq(cand, existing) < 100) {
+                tooCloseToOther = true;
+                break;
+            }
+        }
+        if (tooCloseToOther) continue;
+        portals.push_back(cand);
+    }
+
+    // Fallback if grid is too small for minStraightLineDist
+    if (portals.empty()) {
+        TileCoord best = candidates.front();
+        int64_t bestD = -1;
+        for (const TileCoord& cand : candidates) {
+            const int64_t d = distSq(cand, heart);
+            if (d > bestD) {
+                bestD = d;
+                best = cand;
+            }
+        }
+        portals.push_back(best);
+    }
+
+    // Carve 3x3 Nether portal chamber and a 1-tile subterranean approach corridor toward Heart ring
+    for (const TileCoord& p : portals) {
+        for (int32_t dy = -1; dy <= 1; ++dy) {
+            for (int32_t dx = -1; dx <= 1; ++dx) {
+                const int32_t cx = p.x + dx;
+                const int32_t cy = p.y + dy;
+                if (inBounds(cx, cy)) {
+                    CellState& c = cells_[idx(cx, cy)];
+                    if (c.material != Material::Bedrock) {
+                        c.material = Material::Empty;
+                        c.fortified = false;
+                        c.wallLevel = 0;
+                        markDirty(cx, cy);
+                    }
+                }
+            }
+        }
+
+        // Carve 1-tile approach corridor to the edge of the 5x5 Heart cavern
+        int32_t cx = p.x;
+        int32_t cy = p.y;
+        while (std::abs(cx - heart.x) > 2 || std::abs(cy - heart.y) > 2) {
+            if (std::abs(cx - heart.x) >= std::abs(cy - heart.y) && std::abs(cx - heart.x) > 2) {
+                cx += (heart.x > cx) ? 1 : -1;
+            } else if (std::abs(cy - heart.y) > 2) {
+                cy += (heart.y > cy) ? 1 : -1;
+            } else {
+                break;
+            }
+            if (inBounds(cx, cy)) {
+                CellState& c = cells_[idx(cx, cy)];
+                if (c.material != Material::Bedrock && c.owner != FactionId::Player) {
+                    if (c.material != Material::WaterSeep && c.material != Material::GoldSeam && c.material != Material::OreVein) {
+                        c.material = Material::Empty;
+                        c.fortified = false;
+                        c.wallLevel = 0;
+                        markDirty(cx, cy);
+                    }
+                }
+            }
+        }
+    }
+
+    return portals;
 }
 
 WorldGenReport WorldGrid::validateStarterConnectivity(TileCoord heart) const {

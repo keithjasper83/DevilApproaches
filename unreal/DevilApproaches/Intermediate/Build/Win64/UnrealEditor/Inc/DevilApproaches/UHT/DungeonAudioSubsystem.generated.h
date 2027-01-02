@@ -49,7 +49,11 @@ struct FDungeonMusicStateSpec;
 
 // ********** Begin Class UDungeonAudioSubsystem ***************************************************
 #define FID_Dev_DevilApproaches_unreal_DevilApproaches_Source_DevilApproaches_Public_DungeonAudioSubsystem_h_98_RPC_WRAPPERS_NO_PURE_DECLS \
+	DECLARE_FUNCTION(execGetRecentPlayedSfx); \
+	DECLARE_FUNCTION(execGetTotalSfxPlayedCount); \
 	DECLARE_FUNCTION(execPlaySfxAtLocation); \
+	DECLARE_FUNCTION(execPlayCharacterClickSfx); \
+	DECLARE_FUNCTION(execPlaySfxCueVaried); \
 	DECLARE_FUNCTION(execPlaySfxCue); \
 	DECLARE_FUNCTION(execGetEffectiveBusVolume); \
 	DECLARE_FUNCTION(execIsBusMuted); \
